@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Logan's space games</title>
-<meta name="claude:search" content="A toddler learning games app with five big, bright games: find the color, find the shape, ABC letters with pictures, tap-to-count, and animal sounds. Each game talks out loud and cheers with stars and confetti. Built for big touch targets and old iPads, like a preschool educational game.">
+<meta name="claude:search" content="A space-themed learning games app for a toddler with eight big, bright games: letter tracing starting with his name, word-to-picture reading, a solar system with a flying rocket, find-the-planet and planets-in-order, ABC, counting, colors, shapes and animal sounds. Each game talks out loud and rewards with stars and confetti. Built with big touch targets for old iPads, like a preschool educational game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -67,8 +67,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 /* animals */
 .zoo{position:absolute;top:1vmin;left:3vmin;right:3vmin;bottom:4vmin;-webkit-align-content:center;align-content:center}
 .ani{width:22%;height:29%;margin:1%;border-radius:5vmin;background:#fff;box-shadow:0 1vmin 0 rgba(0,0,0,.18);position:relative;text-align:center}
-.ani .em{font-size:13vmin;line-height:1;display:block;margin-top:6%}
-.ani .nm{font-size:4.4vmin;display:block}
+.ani .em{font-size:18vmin;line-height:1;display:block;margin-top:3%}
+.ani .nm{font-size:4vmin;line-height:1;display:block}
 .bub{position:absolute;left:50%;top:-4vmin;width:30vmin;margin-left:-15vmin;background:#ffce00;color:#7a4a00;border-radius:4vmin;font-size:6vmin;padding:1vmin;z-index:9;-webkit-animation:pop .9s ease-out forwards;animation:pop .9s ease-out forwards;pointer-events:none}
 /* tracing */
 #tr{position:absolute;top:1vmin;left:50%;margin-left:-35vmin;width:70vmin;height:70vmin;border-radius:6vmin;background:#18246b;box-shadow:0 1.4vmin 0 #050b26;touch-action:none}
@@ -85,12 +85,19 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .word button{display:inline-block;background:#fff;border-radius:5vmin;padding:1vmin 5vmin;font-size:15vmin;line-height:1.15;letter-spacing:1.5vmin;box-shadow:0 1.2vmin 0 #6a5acd;color:#3b2a8a}
 .word b{font-weight:normal;display:inline-block}
 .word b.lit{color:#ef3b36;-webkit-transform:scale(1.2);transform:scale(1.2)}
-.picks.rd{top:27vmin}
-.pick .em{font-size:19vmin;line-height:30vmin;display:block;text-align:center}
+.picks.rd{top:22vmin}
+.picks.rd .pick{width:38vmin;height:38vmin;margin:2vmin}
+.pick .em{font-size:30vmin;line-height:38vmin;display:block;text-align:center}
 /* planets */
-#sol{position:absolute;top:4vmin;left:0;right:0;bottom:6vmin}
+#sol{position:absolute;top:12vmin;left:0;right:0;bottom:6vmin}
 #sol button{position:absolute;border-radius:50%}
 #sol .lbl{position:absolute;left:50%;width:30vmin;margin-left:-15vmin;text-align:center;color:#fff;font-size:3.8vmin;pointer-events:none}
+.modes{position:absolute;top:0;left:0;right:0;text-align:center;z-index:3}
+.modes button{display:inline-block;margin:0 1.2vmin;padding:1.6vmin 4vmin;border-radius:6vmin;background:#18246b;color:#fff;font-size:5vmin;box-shadow:0 .8vmin 0 #050b26}
+.modes button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
+#rk{position:absolute;font-size:10vmin;line-height:1;z-index:4;pointer-events:none;-webkit-transition:left 1s ease-in-out,top 1s ease-in-out;transition:left 1s ease-in-out,top 1s ease-in-out}
+#sol .pn{position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;margin:-4vmin 0 0 -4vmin;border-radius:50%;background:#ef3b36;color:#fff;font-size:5vmin;line-height:8vmin;text-align:center;display:none;pointer-events:none}
+#sol .done .pn{display:block}
 #fact{position:absolute;left:5%;right:5%;bottom:3vmin;text-align:center;color:#fff;font-size:5.5vmin;min-height:8vmin}
 /* motion */
 .wig{-webkit-animation:wig .5s;animation:wig .5s}
@@ -346,9 +353,9 @@ function traceScreen(){
   var pts = [], st = STROKES[ch];
   for(var s=0;s<st.length;s++){ var line=st[s];
     for(var j=0;j<line.length-1;j++){ var a=line[j], b=line[j+1], d=Math.sqrt((b[0]-a[0])*(b[0]-a[0])+(b[1]-a[1])*(b[1]-a[1])), n=Math.max(1,Math.round(d/3));
-      for(var t=0;t<n;t++) pts.push({x:a[0]+(b[0]-a[0])*t/n, y:a[1]+(b[1]-a[1])*t/n, hit:false});
+      for(var t=0;t<n;t++) pts.push({x:a[0]+(b[0]-a[0])*t/n, y:a[1]+(b[1]-a[1])*t/n, hit:false, s:s, end:(j===0&&t===0)});
     }
-    pts.push({x:line[line.length-1][0], y:line[line.length-1][1], hit:false});
+    pts.push({x:line[line.length-1][0], y:line[line.length-1][1], hit:false, s:s, end:true});
   }
   tr = {ch:ch, cv:cv, cx:cv.getContext('2d'), k:size/100, pts:pts, hits:0, last:null, hue:0, done:false};
   drawGuide();
@@ -385,9 +392,8 @@ function trInk(p){
   c.beginPath(); c.moveTo(a.x*k, a.y*k); c.lineTo(p.x*k+.01, p.y*k); c.stroke();
   tr.last = p;
   for(var i=0;i<tr.pts.length;i++){ var q=tr.pts[i];
-    if(!q.hit && (q.x-p.x)*(q.x-p.x)+(q.y-p.y)*(q.y-p.y) < 100){ q.hit=true; tr.hits++; }
+    if(!q.hit && (q.x-p.x)*(q.x-p.x)+(q.y-p.y)*(q.y-p.y) < 64){ q.hit=true; tr.hits++; }
   }
-  if(!tr.done && tr.hits >= tr.pts.length*0.85) traceDone();
 }
 function traceDone(){
   tr.done = true; busy = true;
@@ -399,7 +405,14 @@ function traceDone(){
 }
 function trDown(e){ if(!tr || tr.done || busy) return; e.preventDefault(); unlock(); tr.last=null; tr.pen=true; trInk(trPoint(e)); }
 function trMove(e){ if(!tr || !tr.pen || tr.done) return; e.preventDefault(); trInk(trPoint(e)); }
-function trUp(){ if(tr){ tr.pen=false; tr.last=null; } }
+/* finished only when the finger lifts, every stroke is ~all covered and both ends of every stroke are reached */
+function traceComplete(){
+  var tot={}, hit={}, i, q;
+  for(i=0;i<tr.pts.length;i++){ q=tr.pts[i]; tot[q.s]=(tot[q.s]||0)+1; if(q.hit) hit[q.s]=(hit[q.s]||0)+1; else if(q.end) return false; }
+  for(var k in tot) if((hit[k]||0) < tot[k]*0.95) return false;
+  return true;
+}
+function trUp(){ if(tr){ var was=tr.pen; tr.pen=false; tr.last=null; if(was && !tr.done && traceComplete()) traceDone(); } }
 stage.addEventListener('touchstart', function(e){ if(e.target.id==='tr') trDown(e); }, false);
 stage.addEventListener('touchmove', function(e){ if(e.target.id==='tr') trMove(e); }, false);
 stage.addEventListener('mousedown', function(e){ if(e.target.id==='tr') trDown(e); }, false);
@@ -435,31 +448,78 @@ function onReadPick(el){
   } else { anim(el,'wig'); boop(); say('That is '+v+'. Find the '+round.answer+'!'); }
 }
 
-/* planets */
-var seen = {};
+/* planets: explore with a rocket, find it, and put them in order */
+var seen = {}, pmode = 'explore', pq = null, ptap = {};
+var MORE = ['All the planets go around the sun.','Mercury is the smallest planet.','Venus is very bright in the night sky.','Earth has water, trees, and people!','Mars has giant red dust storms.','Jupiter has a big red spot. It is a giant storm!','Saturn\u2019s rings are made of ice and rock.','Uranus is blue-green and icy.','Neptune is the farthest planet from the sun.'];
+function planetSvg(p, d){
+  /* Saturn: back half of the ring, then the planet, then the front half */
+  var r = 'stroke="#9fd8ff" stroke-width="7" fill="none" stroke-linecap="round"';
+  return '<svg style="position:absolute;left:-40%;top:-10%;width:180%;height:120%;pointer-events:none;overflow:visible" viewBox="0 0 180 120"><g transform="rotate(-14 90 60)">'+
+    '<path d="M8 60A82 20 0 0 1 172 60" '+r+'/>'+
+    '<circle cx="90" cy="60" r="50" fill="'+p.c+'"/><path d="M128 27A50 50 0 0 1 90 110A50 50 0 0 0 128 27z" fill="'+p.r+'"/>'+
+    '<path d="M48 52h84M42 66h96" stroke="'+p.r+'" stroke-width="4" opacity=".5"/>'+
+    '<path d="M8 60A82 20 0 0 0 172 60" '+r+'/></g></svg>';
+}
 function planetScreen(){
   var W = stage.clientWidth, H = stage.clientHeight, vm = Math.min(window.innerWidth, window.innerHeight)/100;
-  var h = '<div id="sol">', cy = H*0.42, S = 0, i, gap = 2.5*vm;
-  for(i=1;i<PLANETS.length;i++) S += PLANETS[i].s*2*vm;
-  var av = W - 27*vm - 8*gap, sc = Math.min(1, av/S), x = 25*vm;
-  for(var it=0;it<3;it++){ var tot=0; for(i=1;i<PLANETS.length;i++) tot += Math.max(9*vm, PLANETS[i].s*2*vm*sc); if(tot>av) sc *= av/tot; }
-  for(i=0;i<PLANETS.length;i++){ var p=PLANETS[i], d = i===0 ? 60*vm : Math.max(9*vm, p.s*2*vm*sc);
-    var left = i===0 ? -38*vm : x;
-    var style = 'left:'+left+'px;top:'+(cy-d/2)+'px;width:'+d+'px;height:'+d+'px;background:'+p.c+';box-shadow:inset '+(-d*.12)+'px '+(-d*.1)+'px 0 '+p.r+(i===0?',0 0 '+(6*vm)+'px #ff9d00':'');
-    h += '<button data-act="planet" data-v="'+i+'" style="'+style+'" aria-label="'+p.n+'">'+
-      (p.ring?'<svg style="position:absolute;left:-40%;top:-10%;width:180%;height:120%;pointer-events:none" viewBox="0 0 180 120"><ellipse cx="90" cy="62" rx="84" ry="18" fill="none" stroke="#9fd8ff" stroke-width="7" transform="rotate(-12 90 62)"/></svg>':'')+
-      (i>0?'<span class="lbl" style="top:'+(i%2 ? d+2*vm : -7*vm)+'px">'+p.n+'</span>':'')+'</button>';
-    if(i>0) x += d + gap;
+  var h = '<div class="modes">', M = [['explore','Explore'],['find','Find it'],['order','In order']], i;
+  for(i=0;i<M.length;i++) h += '<button data-act="pmode" data-v="'+M[i][0]+'"'+(pmode===M[i][0]?' class="on"':'')+'>'+M[i][1]+'</button>';
+  h += '</div><div id="sol">';
+  var gap = 2.5*vm, rows = H > W ? [[1,2,3,4],[5,6,7,8]] : [[1,2,3,4,5,6,7,8]], cy = H*0.47, sunD = 60*vm;
+  var btn = function(i, left, top, d){ var p = PLANETS[i];
+    var style = 'left:'+left+'px;top:'+top+'px;width:'+d+'px;height:'+d+'px;'+(p.ring ? 'background:transparent' : 'background:'+p.c+';box-shadow:inset '+(-d*.12)+'px '+(-d*.1)+'px 0 '+p.r+(i===0?',0 0 '+(6*vm)+'px #ff9d00':''));
+    return '<button data-act="planet" data-v="'+i+'" data-cx="'+(left+d/2)+'" data-cy="'+top+'" style="'+style+'" aria-label="'+p.n+'">'+
+      (p.ring ? planetSvg(p,d) : '')+
+      (i>0?'<span class="lbl" style="top:'+(i%2 ? d+2*vm : -7*vm)+'px">'+p.n+'</span>':'')+
+      (i>0?'<span class="pn"></span>':'')+'</button>';
+  };
+  h += btn(0, -38*vm, cy-sunD/2, sunD);
+  for(var r=0;r<rows.length;r++){
+    var row = rows[r], S = 0, ry = rows.length>1 ? H*(r ? 0.6 : 0.32) : cy, n = row.length;
+    for(i=0;i<n;i++) S += PLANETS[row[i]].s*2*vm;
+    var av = W - 32*vm - (n-1)*gap, sc = Math.min(rows.length>1 ? 1.6 : 1, av/S), x = 25*vm;
+    for(var it=0;it<3;it++){ var tot=0; for(i=0;i<n;i++) tot += Math.max(9*vm, PLANETS[row[i]].s*2*vm*sc); if(tot>av) sc *= av/tot; }
+    for(i=0;i<n;i++){ var d = Math.max(9*vm, PLANETS[row[i]].s*2*vm*sc); h += btn(row[i], x, ry-d/2, d); x += d + gap; }
   }
-  stage.innerHTML = h+'</div><div id="fact">Tap a planet!</div>';
-  later(function(){ say('Tap a planet, '+NAME+'!'); }, 300);
+  h += '<div id="rk" style="left:'+(14*vm)+'px;top:'+(cy-26*vm)+'px">\uD83D\uDE80</div>';
+  stage.innerHTML = h+'</div><div id="fact"></div>';
+  ptap = {}; pq = null;
+  if(pmode==='explore'){ $('fact').innerHTML='Tap a planet to fly there!'; later(function(){ say('Tap a planet, '+NAME+', and the rocket will fly there!'); }, 300); }
+  else if(pmode==='find') nextFind();
+  else { ptap.n = 1; $('fact').innerHTML='Start next to the Sun!'; later(function(){ say('Tap the planets in order. Start with the one next to the sun!'); }, 300); }
+}
+function fly(el){
+  var r = $('rk'); if(!r) return;
+  r.style.left = (+el.getAttribute('data-cx') - r.offsetWidth/2)+'px';
+  r.style.top = (+el.getAttribute('data-cy') - r.offsetHeight*1.05)+'px';
+}
+function nextFind(){
+  var c; do { c = 1 + Math.floor(Math.random()*(PLANETS.length-1)); } while(pq && c===pq);
+  pq = c; round = {prompt:'Find '+PLANETS[c].n+'!'};
+  $('fact').innerHTML = round.prompt;
+  later(function(){ say(round.prompt); }, 300);
 }
 function onPlanet(el){
+  if(busy) return;
   var i = +el.getAttribute('data-v'), p = PLANETS[i];
-  anim(el,'hop');
-  $('fact').innerHTML = p.n+'! '+p.f;
-  say(p.n+'! '+p.f);
-  if(!seen[i]){ seen[i]=1; addStar(); var k=0; for(var x in seen) k++; if(k===PLANETS.length){ seen={}; later(function(){ party('Space explorer!'); say('You visited the whole solar system, '+NAME+'!'); }, 3000); } }
+  if(pmode==='explore'){
+    anim(el,'hop'); fly(el);
+    var f = seen[i] ? MORE[i] : p.f;
+    $('fact').innerHTML = p.n+'! '+f; say(p.n+'! '+f);
+    if(!seen[i]){ seen[i]=1; addStar(); var k=0; for(var x in seen) k++; if(k===PLANETS.length){ later(function(){ party('Space explorer!'); say('You visited the whole solar system, '+NAME+'!'); }, 3500); } }
+  } else if(pmode==='find'){
+    if(i===pq){ busy=true; anim(el,'hop'); fly(el); var w=pick(PRAISE); party(w); say(w+' That is '+p.n+'!'); $('fact').innerHTML='Yes! '+p.n+'!'; later(function(){ busy=false; nextFind(); }, 2600); }
+    else { anim(el,'wig'); boop(); say('That is '+p.n+'. '+round.prompt); }
+  } else {
+    if(i===0){ say('That is the Sun. Start with the planet next to it!'); anim(el,'wig'); return; }
+    if(ptap[i]) return;
+    if(i===ptap.n){
+      ptap[i]=1; el.className='done'; el.getElementsByTagName('span')[i>0?1:0].innerHTML=i; anim(el,'hop'); fly(el); pip(i);
+      $('fact').innerHTML = i+'. '+p.n; say(NUMS[i]+'. '+p.n+'!');
+      ptap.n++;
+      if(ptap.n===PLANETS.length){ busy=true; later(function(){ party('8 planets!'); say('Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune! You did it, '+NAME+'!'); }, 1200); later(function(){ busy=false; planetScreen(); }, 9000); }
+    } else { anim(el,'wig'); boop(); say('Not yet! Find the one after '+(ptap.n>1?PLANETS[ptap.n-1].n:'the Sun')+'.'); }
+  }
 }
 
 /* letters */
@@ -546,6 +606,7 @@ function act(e){
   else if(a==='word') spellWord(el);
   else if(a==='rpick') onReadPick(el);
   else if(a==='planet') onPlanet(el);
+  else if(a==='pmode'){ pmode = el.getAttribute('data-v'); clearTimers(); planetScreen(); }
   else if(a==='go') show(el.getAttribute('data-v'));
   else if(a==='pick') onPick(el);
   else if(a==='again') say(round ? round.prompt : '');
