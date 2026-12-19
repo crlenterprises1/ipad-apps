@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Family kitchen</title>
+<meta name="claude:search" content="A big-text family recipe book and cooking guide made for an older iPad. Pick a recipe, scale the servings, tick off ingredients, then cook one large step at a time with built-in kitchen timers. Also has quick timers, a measurement and oven temperature cheat sheet, and a form to add your own recipes. Similar to a kitchen display or step-by-step cooking app.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kitchen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:400,700,800,900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0}
+body{background:#fffaf4;color:#2b211d;font:18px/1.5 Nunito,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none;border:0;border-radius:14px;min-height:52px;padding:10px 20px;font-weight:800;background:#efe4d8}
+button:focus,input:focus,textarea:focus{outline:3px solid #f2b705;outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:900}
+
+/* header */
+#top{background:#d9432b;color:#fff;padding:14px 20px 0}
+#top .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+#top h1{font-size:34px;margin-right:auto;padding:4px 0 10px}
+#tabs{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+#tabs a{color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:12px 20px;border-radius:14px 14px 0 0;margin-right:4px}
+#tabs a.on{background:#fffaf4;color:#d9432b}
+main{max-width:1240px;margin:0 auto;padding:20px}
+
+/* timer strip */
+#strip{display:none;background:#2b211d;color:#fff;padding:8px 20px;position:-webkit-sticky;position:sticky;top:0;z-index:5}
+#strip.has{display:block}
+#strip .in{max-width:1240px;margin:0 auto;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.chip{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#463733;border-radius:12px;padding:4px 6px 4px 14px;margin:4px 8px 4px 0;font-weight:800}
+.chip b{font-size:24px;margin:0 12px 0 8px;font-variant-numeric:tabular-nums}
+.chip button{min-height:44px;padding:6px 14px;background:#6b5650;color:#fff}
+.chip.done{background:#f2b705;color:#2b211d}
+
+/* search + filters */
+#find{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin-bottom:16px}
+#q{-webkit-appearance:none;border:2px solid #e3d3c3;border-radius:14px;padding:12px 16px;font-size:20px;width:320px;max-width:100%;margin:0 12px 8px 0;background:#fff}
+.pill{min-height:48px;padding:8px 18px;margin:0 8px 8px 0;background:#fff;border:2px solid #e3d3c3;font-size:17px}
+.pill.on{background:#2b211d;color:#fff;border-color:#2b211d}
+
+/* recipe cards */
+#grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -8px}
+.card{width:33.333%;padding:8px}
+.card a{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 #eadccd}
+.card .pic{height:130px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.card .pic svg{width:96px;height:96px}
+.card .txt{padding:14px 18px 18px}
+.card h3{font-size:23px;margin-bottom:6px}
+.meta{color:#7a6a62;font-size:16px;font-weight:700}
+.fav{color:#d9432b}
+.empty{padding:40px;text-align:center;color:#7a6a62;width:100%}
+@media(max-width:820px){.card{width:50%}}
+@media(max-width:520px){.card{width:100%}}
+
+/* recipe page */
+.back{background:none;padding-left:0;color:#d9432b;font-size:19px}
+.rhead{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px 0 18px}
+.rhead .pic{width:110px;height:110px;border-radius:24px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-right:20px}
+.rhead .pic svg{width:80px;height:80px}
+.rhead h2{font-size:44px;margin-bottom:6px}
+.rhead .t{-webkit-flex:1;flex:1}
+.go{background:#d9432b;color:#fff;font-size:24px;min-height:68px;padding:12px 32px;border-radius:18px}
+.cols{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -12px}
+.cols>div{padding:0 12px}
+.ing{width:38%}.stp{width:62%}
+@media(max-width:820px){.ing,.stp{width:100%}}
+.box{background:#fff;border-radius:20px;padding:20px 22px;margin-bottom:20px}
+.box h3{font-size:26px;margin-bottom:12px}
+.scale{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:12px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.scale span{font-weight:800;margin-right:10px}
+.scale button{min-height:46px;padding:6px 14px;margin:0 6px 6px 0;background:#f4ebe1}
+.scale button.on{background:#f2b705}
+.ilist{list-style:none;margin:0;padding:0}
+.ilist li{border-top:1px solid #f0e4d8}
+.ilist label{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:12px 0;font-size:20px;cursor:pointer}
+.ilist input{width:28px;height:28px;margin:0 14px 0 0;-webkit-flex:none;flex:none}
+.ilist .got{color:#a89990;text-decoration:line-through}
+.slist{margin:0;padding:0;list-style:none;counter-reset:s}
+.slist li{position:relative;padding:12px 0 12px 54px;border-top:1px solid #f0e4d8;font-size:20px}
+.slist li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:19px;background:#2b211d;color:#fff;text-align:center;line-height:38px;font-weight:900}
+.helper{display:inline-block;background:#fde7a6;color:#6b4c00;border-radius:8px;padding:0 8px;font-size:15px;font-weight:800;margin-left:6px;vertical-align:2px}
+.tbtn{display:inline-block;min-height:44px;padding:6px 14px;margin-top:8px;background:#2b211d;color:#fff;font-size:17px}
+.tools{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.tools button{margin:0 10px 10px 0}
+.danger{background:#f6d5cf;color:#8f2614}
+.note{color:#7a6a62;font-size:16px}
+
+/* cook mode */
+#cook{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:#2b211d;color:#fff;z-index:20;-webkit-flex-direction:column;flex-direction:column}
+#cook.open{display:-webkit-flex;display:flex}
+#cook .bar{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:14px 20px;background:#1e1714}
+#cook .bar h2{font-size:24px;-webkit-flex:1;flex:1;padding-right:10px}
+#cook .bar button{background:#463733;color:#fff;margin-left:10px}
+#cook .prog{height:8px;background:#463733}
+#cook .prog i{display:block;height:8px;background:#f2b705;width:0}
+#cook .body{-webkit-flex:1;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:28px 40px}
+#cook .num{color:#f2b705;font-weight:900;font-size:24px;margin-bottom:12px}
+#cook .say{font-size:40px;line-height:1.3;font-weight:800;max-width:900px}
+#cook .acts{margin-top:28px}
+#cook .acts button{font-size:22px;min-height:64px;margin:0 12px 12px 0}
+#cook .tstart{background:#f2b705;color:#2b211d}
+#cook .peek{background:#463733;color:#fff}
+#cook .ings{display:none;background:#3a2e2a;border-radius:16px;padding:16px 22px;margin-top:10px;font-size:21px;max-width:900px}
+#cook .ings.show{display:block}
+#cook .ings div{padding:6px 0;border-bottom:1px solid #4d3f3a}
+#cook .nav{display:-webkit-flex;display:flex;padding:14px 20px 20px;background:#1e1714}
+#cook .nav button{-webkit-flex:1;flex:1;font-size:26px;min-height:80px}
+#cook .prev{background:#463733;color:#fff;margin-right:14px}
+#cook .next{background:#d9432b;color:#fff}
+#cook .fin{text-align:center;padding-top:40px}
+#cook .fin h3{font-size:52px;margin-bottom:12px}
+#cook #cstrip{padding:0 20px}
+#cook #cstrip .chip{margin-top:10px}
+
+/* alarm */
+#alarm{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:#f2b705;color:#2b211d;z-index:40;text-align:center;padding:60px 20px}
+#alarm.open{display:block}
+#alarm h2{font-size:64px;margin:30px 0 10px}
+#alarm p{font-size:30px;font-weight:800;margin:0 0 40px}
+#alarm button{font-size:30px;min-height:90px;padding:16px 50px;background:#2b211d;color:#fff;border-radius:22px;margin:0 8px 12px}
+#alarm .more{background:#fff;color:#2b211d}
+.flash{-webkit-animation:fl 1s infinite;animation:fl 1s infinite}
+@-webkit-keyframes fl{50%{background:#d9432b;color:#fff}}
+@keyframes fl{50%{background:#d9432b;color:#fff}}
+
+/* timers page */
+.quick{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -6px 10px}
+.quick button{width:140px;min-height:100px;margin:6px;font-size:30px;background:#fff;box-shadow:0 2px 0 #eadccd;border-radius:20px}
+.quick button small{display:block;font-size:16px;color:#7a6a62}
+.frow{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:flex-end;align-items:flex-end}
+.frow label{display:block;margin:0 12px 12px 0;font-weight:800}
+.frow input{display:block;-webkit-appearance:none;border:2px solid #e3d3c3;border-radius:12px;padding:10px 14px;font-size:20px;background:#fff;margin-top:4px}
+.big{list-style:none;margin:0;padding:0}
+.big li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#fff;border-radius:18px;padding:12px 16px 12px 22px;margin-bottom:12px;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.big li .nm{-webkit-flex:1;flex:1;font-size:22px;font-weight:800}
+.big li .tm{font-size:46px;font-weight:900;margin:0 20px;font-variant-numeric:tabular-nums}
+.big li.done{background:#f2b705}
+.big li button{margin-left:8px}
+
+/* convert */
+.cgrid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -10px}
+.cgrid>div{width:50%;padding:0 10px}
+@media(max-width:820px){.cgrid>div{width:100%}}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:10px 8px;border-top:1px solid #f0e4d8;font-size:19px}
+th{font-size:16px;color:#7a6a62;border-top:0}
+.calc{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+.calc input,.calc select{-webkit-appearance:none;border:2px solid #e3d3c3;border-radius:12px;padding:10px 14px;font-size:20px;background:#fff;margin:0 10px 10px 0}
+.calc input{width:110px}
+.out{font-size:30px;font-weight:900;color:#d9432b;margin-top:4px}
+
+/* add form */
+.form label{display:block;font-weight:800;margin-bottom:16px}
+.form input,.form textarea,.form select{display:block;width:100%;-webkit-appearance:none;border:2px solid #e3d3c3;border-radius:12px;padding:12px 14px;font-size:19px;background:#fff;margin-top:6px;font-weight:400}
+.form textarea{min-height:180px}
+.form .two{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -8px}
+.form .two label{width:33.333%;padding:0 8px}
+@media(max-width:620px){.form .two label{width:100%}}
+.msg{background:#e3f1d9;border-radius:12px;padding:12px 16px;font-weight:800;margin-bottom:16px;display:none}
+.msg.show{display:block}
+
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) body{background:#1b1512;color:#f4ece6}}
+[data-theme=dark] body{background:#1b1512;color:#f4ece6}
+[data-theme=dark] .card a,[data-theme=dark] .box,[data-theme=dark] .big li,[data-theme=dark] .quick button,[data-theme=dark] .pill,[data-theme=dark] #q,[data-theme=dark] .form input,[data-theme=dark] .form textarea,[data-theme=dark] .form select,[data-theme=dark] .calc input,[data-theme=dark] .calc select,[data-theme=dark] .frow input{background:#2b221e;color:#f4ece6;border-color:#4a3c36;box-shadow:none}
+[data-theme=dark] #tabs a.on{background:#1b1512;color:#ff8a70}
+[data-theme=dark] .pill.on{background:#f4ece6;color:#1b1512}
+[data-theme=dark] button{background:#3a2f2a}
+[data-theme=dark] .go,[data-theme=dark] .chip button{background:#d9432b;color:#fff}
+[data-theme=dark] .scale button.on{background:#f2b705;color:#2b211d}
+[data-theme=dark] .slist li:before{background:#f2b705;color:#2b211d}
+[data-theme=dark] .ilist li,[data-theme=dark] .slist li,[data-theme=dark] td{border-color:#3d322d}
+[data-theme=dark] .meta,[data-theme=dark] .note,[data-theme=dark] th{color:#bfaea5}
+[data-theme=dark] .big li.done{background:#f2b705;color:#2b211d}
+@media (prefers-reduced-motion:reduce){.flash{-webkit-animation:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="row"><h1>Family kitchen</h1></div>
+  <nav id="tabs">
+    <a href="#recipes" data-v="recipes">Recipes</a>
+    <a href="#timers" data-v="timers">Timers</a>
+    <a href="#convert" data-v="convert">Measures</a>
+    <a href="#add" data-v="add">Add a recipe</a>
+  </nav>
+</div>
+<div id="strip"><div class="in" id="stripIn"></div></div>
+<main id="view">Loading recipes&hellip;</main>
+
+<div id="cook">
+  <div class="bar"><h2 id="cTitle"></h2><button id="cIng">Ingredients</button><button id="cClose">Close</button></div>
+  <div class="prog"><i id="cProg"></i></div>
+  <div id="cstrip"></div>
+  <div class="body" id="cBody"></div>
+  <div class="nav"><button class="prev" id="cPrev">&larr; Back</button><button class="next" id="cNext">Next step &rarr;</button></div>
+</div>
+
+<div id="alarm" class="flash">
+  <h2>Time&rsquo;s up!</h2>
+  <p id="aName"></p>
+  <button id="aOk">OK, stop</button><button class="more" id="aMore">+1 minute</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- built-in recipes (a * at the start of a step = a job a little helper can do) ---------- */
+var BUILTIN = [
+ {id:'pancakes',t:'Fluffy pancakes',c:'Breakfast',time:'25 min',serves:4,
+  ing:['1 1/2 cup all-purpose flour','3 1/2 tsp baking powder','1 tbsp sugar','1/4 tsp salt','1 1/4 cup milk','1 egg','3 tbsp butter, melted'],
+  steps:['*Whisk the flour, baking powder, sugar and salt in a big bowl.','In another bowl, whisk the milk, egg and melted butter.','*Pour the wet bowl into the dry bowl and stir until just mixed. Lumps are fine.','Let the batter rest 5 minutes while a pan heats on medium.','Pour about 1/4 cup of batter per pancake. Cook until bubbles pop on top, about 2 minutes.','Flip and cook 1 to 2 minutes more, until golden.','Keep cooked pancakes warm in a 200°F (95°C) oven while you finish.']},
+ {id:'eggs',t:'Soft scrambled eggs',c:'Breakfast',time:'10 min',serves:2,
+  ing:['4 eggs','2 tbsp milk','1 tbsp butter','1 pinch salt'],
+  steps:['*Crack the eggs into a bowl and add the milk and salt.','*Whisk until there are no streaks left.','Melt the butter in a nonstick pan over low heat.','Pour in the eggs. Wait a few seconds, then slowly push them around with a spatula.','Keep stirring gently for about 3 minutes, until just set but still shiny.','Take the pan off the heat right away. The eggs keep cooking on the plate.']},
+ {id:'grilled-cheese',t:'Grilled cheese',c:'Lunch',time:'10 min',serves:1,
+  ing:['2 slice bread','2 slice cheddar cheese','1 tbsp soft butter'],
+  steps:['*Butter one side of each slice of bread.','*Put the cheese between the slices, buttered sides out.','Cook in a pan over medium-low heat for 3 minutes, until golden underneath.','Flip and cook 3 minutes more, until the cheese melts.','Cut into strips or triangles for little hands.']},
+ {id:'mac',t:'Stovetop mac and cheese',c:'Dinner',time:'20 min',serves:4,
+  ing:['8 oz elbow macaroni','2 tbsp butter','2 tbsp all-purpose flour','1 1/2 cup milk','2 cup shredded cheddar','1/4 tsp salt'],
+  steps:['Boil the macaroni in salted water for 8 minutes, then drain.','*Measure the shredded cheese into a bowl.','Melt the butter in the same pot over medium heat.','Whisk in the flour and cook for 1 minute.','Slowly whisk in the milk. Keep stirring until it thickens, about 4 minutes.','Turn the heat to low. Stir in the cheese a handful at a time until smooth.','Stir in the macaroni and salt. Serve warm.']},
+ {id:'spaghetti',t:'Spaghetti with meat sauce',c:'Dinner',time:'45 min',serves:4,
+  ing:['1 lb ground beef','1 onion, diced','2 clove garlic, minced','1 jar (24 oz) marinara sauce','1 tsp dried Italian herbs','1 lb spaghetti','1/2 cup grated parmesan'],
+  steps:['Brown the beef in a large pan over medium-high heat, about 6 minutes. Spoon off the fat.','Add the onion and cook for 4 minutes, until soft.','Add the garlic and stir for 1 minute.','Pour in the sauce and herbs. Simmer on low for 20 minutes.','Meanwhile, bring a big pot of salted water to a boil.','Cook the spaghetti for about 10 minutes, or as the package says. Save 1/2 cup of the pasta water.','Drain the pasta and toss it with the sauce. Add a splash of pasta water if it is thick.','*Sprinkle the parmesan on top at the table.']},
+ {id:'sheet-pan',t:'Sheet-pan chicken and veggies',c:'Dinner',time:'45 min',serves:4,
+  ing:['1 1/2 lb boneless chicken thighs','1 lb baby potatoes, halved','2 carrot, sliced','2 cup broccoli florets','3 tbsp olive oil','1 tsp garlic powder','1 tsp paprika','1 tsp salt'],
+  steps:['Heat the oven to 425°F (220°C).','*Toss the potatoes and carrots on a sheet pan with half the oil and half the spices.','Roast for 15 minutes.','Add the chicken and broccoli. Drizzle with the rest of the oil and spices.','Roast 20 minutes more, until the chicken reads 165°F (74°C) inside.','Let it rest for 5 minutes, then serve.']},
+ {id:'fried-rice',t:'Easy fried rice',c:'Dinner',time:'20 min',serves:4,
+  ing:['3 cup cooked rice, cold','2 eggs','1 cup frozen peas and carrots','2 green onion, sliced','2 tbsp soy sauce','1 tbsp vegetable oil','1 tsp sesame oil'],
+  steps:['*Break up any clumps of cold rice with your hands.','Heat the oil in a big pan over medium-high heat.','Add the peas and carrots and cook for 2 minutes.','Push the veggies aside, crack in the eggs and scramble them for 1 minute.','Add the rice and soy sauce. Stir-fry for 5 minutes, until hot.','Stir in the sesame oil and green onion, then serve.']},
+ {id:'chili',t:'Family chili',c:'Dinner',time:'50 min',serves:6,
+  ing:['1 lb ground beef','1 onion, diced','1 bell pepper, diced','2 clove garlic, minced','2 tbsp mild chili powder','1 tsp ground cumin','1 can (28 oz) crushed tomatoes','2 can (15 oz) kidney beans, drained','1 tsp salt'],
+  steps:['Brown the beef in a big pot over medium-high heat, about 6 minutes. Spoon off the fat.','Add the onion and pepper and cook for 5 minutes.','Stir in the garlic, chili powder and cumin for 1 minute.','*Pour in the tomatoes and the drained beans (with a grown-up holding the pot).','Bring to a bubble, then simmer on low for 30 minutes, stirring now and then.','Taste, add the salt, and serve with cheese or sour cream.']},
+ {id:'muffins',t:'Banana muffins',c:'Baking',time:'35 min',serves:12,unit:'muffins',
+  ing:['3 ripe banana','1/3 cup butter, melted','3/4 cup sugar','1 egg','1 tsp vanilla','1 tsp baking soda','1 pinch salt','1 1/2 cup all-purpose flour'],
+  steps:['Heat the oven to 350°F (175°C). Line a 12-cup muffin tin.','*Mash the bananas in a bowl with a fork.','*Stir in the melted butter, then the sugar, egg and vanilla.','*Sprinkle the baking soda and salt over, then stir in the flour until just mixed.','Fill the muffin cups about three-quarters full.','Bake for 20 minutes, until a toothpick comes out clean.','Cool in the tin for 10 minutes before lifting out.']},
+ {id:'oat-cookies',t:'Banana oat cookies',c:'Snacks',time:'25 min',serves:12,unit:'cookies',
+  ing:['2 ripe banana','1 cup quick oats','1/3 cup raisins or chocolate chips','1/2 tsp cinnamon'],
+  steps:['Heat the oven to 350°F (175°C). Line a baking sheet with paper.','*Mash the bananas in a bowl.','*Stir in the oats, raisins and cinnamon.','*Scoop spoonfuls onto the sheet and press them a little flat.','Bake for 15 minutes, until set.','Cool on the sheet for 5 minutes.']},
+ {id:'smoothie',t:'Berry banana smoothie',c:'Snacks',time:'5 min',serves:2,
+  ing:['1 cup frozen berries','1 banana','1 cup milk','1/2 cup plain yogurt','1 tsp honey (not for babies under 1)'],
+  steps:['*Put everything in the blender.','Blend for 1 minute, until smooth.','*Pour into cups.']}
+];
+
+var CATS = ['All','Favorites','Breakfast','Lunch','Dinner','Baking','Snacks','Mine'];
+var COLORS = {Breakfast:'#f2b705',Lunch:'#f59a6e',Dinner:'#d9432b',Baking:'#c98a4b',Snacks:'#e86f93',Mine:'#5c8fd6'};
+var ICONS = {
+ Breakfast:'<svg viewBox="0 0 100 100"><circle cx="44" cy="54" r="30" fill="#2b211d"/><rect x="70" y="50" width="28" height="9" rx="4" fill="#2b211d"/><ellipse cx="44" cy="54" rx="20" ry="18" fill="#fff"/><circle cx="46" cy="52" r="9" fill="#f2b705"/></svg>',
+ Lunch:'<svg viewBox="0 0 100 100"><path d="M14 52 L50 22 L86 52 Z" fill="#f7d58a"/><rect x="14" y="52" width="72" height="9" fill="#f2b705"/><path d="M14 61 L50 88 L86 61 Z" fill="#f7d58a"/><path d="M14 52 L50 22 L86 52 L50 88 Z" fill="none" stroke="#2b211d" stroke-width="4"/></svg>',
+ Dinner:'<svg viewBox="0 0 100 100"><rect x="18" y="40" width="64" height="44" rx="10" fill="#2b211d"/><rect x="8" y="46" width="14" height="7" rx="3" fill="#2b211d"/><rect x="78" y="46" width="14" height="7" rx="3" fill="#2b211d"/><rect x="14" y="32" width="72" height="10" rx="5" fill="#fff"/><path d="M38 24 q4 -8 0 -14 M50 24 q4 -8 0 -14 M62 24 q4 -8 0 -14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+ Baking:'<svg viewBox="0 0 100 100"><path d="M24 52 L32 88 L68 88 L76 52 Z" fill="#fff"/><path d="M30 56 L36 88 M42 56 L45 88 M58 56 L55 88 M70 56 L64 88" stroke="#e8d2b9" stroke-width="3"/><circle cx="50" cy="44" r="27" fill="#7a4a24"/><circle cx="42" cy="38" r="4" fill="#2b211d"/><circle cx="58" cy="44" r="4" fill="#2b211d"/><circle cx="48" cy="52" r="3" fill="#2b211d"/></svg>',
+ Snacks:'<svg viewBox="0 0 100 100"><path d="M28 30 L72 30 L66 90 L34 90 Z" fill="#fff"/><path d="M31 46 L69 46 L66 90 L34 90 Z" fill="#b8336a"/><rect x="56" y="8" width="7" height="34" rx="3" fill="#2b211d" transform="rotate(14 60 25)"/></svg>',
+ Mine:'<svg viewBox="0 0 100 100"><rect x="22" y="14" width="56" height="72" rx="8" fill="#fff"/><rect x="32" y="30" width="36" height="6" rx="3" fill="#2b211d"/><rect x="32" y="44" width="36" height="6" rx="3" fill="#2b211d"/><rect x="32" y="58" width="24" height="6" rx="3" fill="#2b211d"/></svg>'
+};
+
+/* ---------- storage (kept on this iPad only) ---------- */
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var mine = load('fk.mine',[]);
+var favs = load('fk.favs',{});
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function each(list,fn){for(var i=0;i<list.length;i++)fn(list[i],i);}
+function all(sel,root){return (root||document).querySelectorAll(sel);}
+function allRecipes(){return BUILTIN.concat(mine);}
+function byId(id){var r=allRecipes();for(var i=0;i<r.length;i++)if(r[i].id===id)return r[i];return null;}
+
+var FR=[[0,''],[0.125,'⅛'],[0.25,'¼'],[0.333,'⅓'],[0.5,'½'],[0.667,'⅔'],[0.75,'¾'],[1,'']];
+function fmt(n){
+  var w=Math.floor(n),f=n-w,best=FR[0],bd=9;
+  each(FR,function(p){var d=Math.abs(p[0]-f);if(d<bd){bd=d;best=p;}});
+  if(best[0]===1){w+=1;best=FR[0];}
+  if(bd>0.06&&n<10)return String(Math.round(n*100)/100);
+  if(w===0&&best[1]==='')return String(Math.round(n*100)/100);
+  return (w?String(w):'')+best[1];
+}
+function parseQty(s){
+  var m=s.match(/^\s*(\d+)\s+(\d+)\/(\d+)\s+(.*)$/);
+  if(m)return {q:+m[1]+(+m[2])/(+m[3]),r:m[4]};
+  m=s.match(/^\s*(\d+)\/(\d+)\s+(.*)$/);
+  if(m)return {q:(+m[1])/(+m[2]),r:m[3]};
+  m=s.match(/^\s*(\d+(?:\.\d+)?)\s+(.*)$/);
+  if(m)return {q:+m[1],r:m[2]};
+  return {q:null,r:s};
+}
+function scaled(line,k){
+  var p=parseQty(line);
+  if(p.q===null||k===1)return esc(line).replace(/^(\d+ \d+\/\d+|\d+\/\d+|\d+(\.\d+)?)/,function(x){return '<b>'+x.replace(/(\d+)\/(\d+)/,function(a,b,c){return fmt(b/c);}).replace(/ /,'')+'</b>';});
+  return '<b>'+fmt(p.q*k)+'</b> '+esc(p.r);
+}
+function stepText(s){return s.charAt(0)==='*'?s.slice(1):s;}
+function isHelper(s){return s.charAt(0)==='*';}
+function findMinutes(s){
+  var m=s.match(/(\d+)\s*(?:to\s*(\d+)\s*)?(hours?|hrs?|minutes?|mins?)\b/i);
+  if(!m)return 0;
+  var n=+(m[2]||m[1]);
+  return /^h/i.test(m[3])?n*60:n;
+}
+function mmss(ms){
+  var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x;
+}
+
+/* ---------- sound (iPad needs one tap before sound can play) ---------- */
+var actx=null;
+function unlock(){
+  if(actx)return;
+  try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C();
+    var b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);if(s.start)s.start(0);else s.noteOn(0);}catch(e){actx=null;}
+}
+document.addEventListener('touchend',unlock,false);
+document.addEventListener('click',unlock,false);
+function beep(){
+  if(!actx)return;
+  try{
+    var t=actx.currentTime;
+    for(var i=0;i<3;i++){
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type='square';o.frequency.value=880;g.gain.value=0.25;
+      o.connect(g);g.connect(actx.destination);
+      if(o.start){o.start(t+i*0.25);o.stop(t+i*0.25+0.15);}else{o.noteOn(t+i*0.25);o.noteOff(t+i*0.25+0.15);}
+    }
+  }catch(e){}
+}
+
+/* ---------- timers ---------- */
+var timers=load('fk.timers',[]); /* {id,name,end,done} */
+var nextId=1;each(timers,function(t){if(t.id>=nextId)nextId=t.id+1;});
+function addTimer(name,min){
+  timers.push({id:nextId++,name:name,end:Date.now()+min*60000,done:false});
+  save('fk.timers',timers);tick();renderTimersPage();
+}
+function removeTimer(id){
+  timers=timers.filter(function(t){return t.id!==id;});
+  save('fk.timers',timers);tick();renderTimersPage();
+}
+function plusMinute(id){
+  each(timers,function(t){if(t.id===id){t.end=(t.done?Date.now():t.end)+60000;t.done=false;}});
+  save('fk.timers',timers);tick();renderTimersPage();
+}
+var ringing=null,ringTick=0,lastKey=null;
+function chipsHtml(){
+  var h='';
+  each(timers,function(t){
+    var left=t.end-Date.now();
+    h+='<div class="chip'+(t.done?' done':'')+'">'+esc(t.name)+'<b data-left="'+t.id+'">'+(t.done?'Done':mmss(left))+'</b><button data-stop="'+t.id+'">'+(t.done?'Clear':'Stop')+'</button></div>';
+  });
+  return h;
+}
+function tick(){
+  var now=Date.now(),changed=false;
+  each(timers,function(t){
+    if(!t.done&&t.end<=now){t.done=true;changed=true;ringing=t;}
+  });
+  if(changed){save('fk.timers',timers);showAlarm();}
+  var key='';each(timers,function(t){key+=t.id+(t.done?'d':'r')+',';});
+  if(key!==lastKey){lastKey=key;var h=chipsHtml();$('stripIn').innerHTML=h;$('cstrip').innerHTML=h;}
+  $('strip').className=timers.length&&!cookOpen?'has':'';
+  each(all('[data-left]'),function(el){
+    var id=+el.getAttribute('data-left');
+    each(timers,function(t){if(t.id===id)el.innerHTML=t.done?'Done':mmss(t.end-now);});
+  });
+  if(ringing){ringTick++;if(ringTick%4===1)beep();}
+}
+function showAlarm(){
+  $('aName').innerHTML=esc(ringing.name);
+  $('alarm').className='open flash';
+}
+function stopAlarm(){ringing=null;ringTick=0;$('alarm').className='flash';}
+$('aOk').addEventListener('click',function(){var r=ringing;stopAlarm();if(r)removeTimer(r.id);},false);
+$('aMore').addEventListener('click',function(){var r=ringing;stopAlarm();if(r)plusMinute(r.id);},false);
+document.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==document){
+    if(el.getAttribute&&el.getAttribute('data-stop')){removeTimer(+el.getAttribute('data-stop'));return;}
+    el=el.parentNode;
+  }
+},false);
+setInterval(tick,250);
+
+/* ---------- views ---------- */
+var state={cat:'All',q:'',scale:{},got:{},cook:null};
+var view=$('view');
+
+function setTab(v){each(all('#tabs a'),function(a){a.className=a.getAttribute('data-v')===v?'on':'';});}
+
+function cardHtml(r){
+  var cat=r.mine?'Mine':r.c;
+  return '<div class="card"><a href="#r-'+esc(r.id)+'"><div class="pic" style="background:'+(COLORS[cat]||'#d9432b')+'">'+(ICONS[cat]||ICONS.Mine)+'</div>'+
+    '<div class="txt"><h3>'+esc(r.t)+'</h3><div class="meta">'+esc(r.c)+' · '+esc(r.time||'')+(favs[r.id]?' · <span class="fav">♥ favorite</span>':'')+'</div></div></a></div>';
+}
+
+function renderList(){
+  setTab('recipes');
+  var h='<div id="find"><input id="q" type="search" placeholder="Search recipes" autocomplete="off" value="'+esc(state.q)+'">';
+  each(CATS,function(c){h+='<button class="pill'+(state.cat===c?' on':'')+'" data-cat="'+c+'">'+c+'</button>';});
+  h+='</div><div id="grid"></div>';
+  view.innerHTML=h;
+  drawGrid();
+  $('q').addEventListener('input',function(){state.q=this.value;drawGrid();},false);
+  each(all('[data-cat]'),function(b){b.addEventListener('click',function(){state.cat=b.getAttribute('data-cat');renderList();},false);});
+}
+function drawGrid(){
+  var q=state.q.toLowerCase(),h='';
+  each(allRecipes(),function(r){
+    if(state.cat==='Favorites'&&!favs[r.id])return;
+    if(state.cat==='Mine'&&!r.mine)return;
+    if(state.cat!=='All'&&state.cat!=='Favorites'&&state.cat!=='Mine'&&r.c!==state.cat)return;
+    if(q&&(r.t+' '+r.ing.join(' ')).toLowerCase().indexOf(q)<0)return;
+    h+=cardHtml(r);
+  });
+  if(!h)h='<div class="empty">'+(state.cat==='Mine'?'No recipes of your own yet. Tap <b>Add a recipe</b> at the top.':state.cat==='Favorites'?'No favorites yet. Open a recipe and tap the heart.':'Nothing matches that search.')+'</div>';
+  $('grid').innerHTML=h;
+}
+
+function renderRecipe(id){
+  var r=byId(id);
+  if(!r){location.hash='#recipes';return;}
+  setTab('recipes');
+  var k=state.scale[id]||1,got=state.got[id]||{};snap();
+  var cat=r.mine?'Mine':r.c;
+  var h='<button class="back" id="back">&larr; All recipes</button>'+
+   '<div class="rhead"><div class="pic" style="background:'+(COLORS[cat]||'#d9432b')+'">'+(ICONS[cat]||ICONS.Mine)+'</div><div class="t"><h2>'+esc(r.t)+'</h2><div class="meta">'+esc(r.c)+' · '+esc(r.time||'')+' · '+(r.serves?('makes '+fmt(r.serves*k)+' '+esc(r.unit||'servings')):'')+'</div></div>'+
+   '<button class="go" id="start">Start cooking</button></div>'+
+   '<div class="cols"><div class="ing"><div class="box"><h3>Ingredients</h3><div class="scale"><span>Amount</span>';
+  each([0.5,1,2,3],function(x){h+='<button data-k="'+x+'" class="'+(x===k?'on':'')+'">'+(x===0.5?'Half':x===1?'Normal':'×'+x)+'</button>';});
+  h+='</div><ul class="ilist">';
+  each(r.ing,function(line,i){
+    h+='<li><label class="'+(got[i]?'got':'')+'"><input type="checkbox" id="g'+i+'" data-g="'+i+'"'+(got[i]?' checked':'')+'><span>'+scaled(line,k)+'</span></label></li>';
+  });
+  h+='</ul><p class="note">Tick things off as you get them out.</p></div></div>'+
+   '<div class="stp"><div class="box"><h3>Steps</h3><ol class="slist">';
+  each(r.steps,function(s,i){
+    var m=findMinutes(stepText(s));
+    h+='<li>'+esc(stepText(s))+(isHelper(s)?' <span class="helper">Little helper</span>':'')+
+      (m?'<br><button class="tbtn" data-tm="'+m+'" data-tn="'+esc(r.t+' · step '+(i+1))+'">Start '+(m>=60?(m/60)+' hr':m+' min')+' timer</button>':'')+'</li>';
+  });
+  h+='</ol></div><div class="tools"><button id="fav">'+(favs[id]?'♥ Remove from favorites':'♡ Add to favorites')+'</button><button id="reset">Untick all</button>'+
+   (r.mine?'<button id="edit">Edit</button><button class="danger" id="del">Delete</button>':'')+'</div><div id="confirm"></div></div></div>';
+  view.innerHTML=h;
+  window.scrollTo(0,0);
+  $('back').addEventListener('click',function(){location.hash='#recipes';},false);
+  $('start').addEventListener('click',function(){openCook(id,0);},false);
+  each(all('[data-k]'),function(b){b.addEventListener('click',function(){state.scale[id]=+b.getAttribute('data-k');renderRecipe(id);},false);});
+  each(all('[data-g]'),function(c){c.addEventListener('change',function(){
+    var g=state.got[id]||(state.got[id]={});g[c.getAttribute('data-g')]=c.checked;c.parentNode.className=c.checked?'got':'';snap();},false);});
+  each(all('[data-tm]'),function(b){b.addEventListener('click',function(){addTimer(b.getAttribute('data-tn'),+b.getAttribute('data-tm'));},false);});
+  $('fav').addEventListener('click',function(){if(favs[id])delete favs[id];else favs[id]=1;save('fk.favs',favs);renderRecipe(id);},false);
+  $('reset').addEventListener('click',function(){state.got[id]={};renderRecipe(id);},false);
+  if(r.mine){
+    $('edit').addEventListener('click',function(){editing=id;draft=null;location.hash='#add';},false);
+    $('del').addEventListener('click',function(){
+      $('confirm').innerHTML='<div class="box"><b>Delete '+esc(r.t)+' for good?</b><div class="tools" style="margin-top:12px"><button class="danger" id="yes">Yes, delete</button><button id="no">Keep it</button></div></div>';
+      $('yes').addEventListener('click',function(){mine=mine.filter(function(x){return x.id!==id;});save('fk.mine',mine);location.hash='#recipes';},false);
+      $('no').addEventListener('click',function(){$('confirm').innerHTML='';},false);
+    },false);
+  }
+}
+
+/* ---------- cook mode ---------- */
+var cookOpen=false;
+function openCook(id,step){
+  state.cook={id:id,step:step};cookOpen=true;
+  $('cook').className='open';drawCook();snap();tick();
+}
+function closeCook(){state.cook=null;cookOpen=false;$('cook').className='';snap();tick();}
+function drawCook(){
+  var c=state.cook,r=byId(c.id);if(!r){closeCook();return;}
+  var n=r.steps.length,k=state.scale[c.id]||1;
+  $('cTitle').innerHTML=esc(r.t);
+  $('cProg').style.width=Math.round(Math.min(c.step,n)/n*100)+'%';
+  var ings='<div class="ings" id="cIngs">';
+  each(r.ing,function(l){ings+='<div>'+scaled(l,k)+'</div>';});
+  ings+='</div>';
+  if(c.step>=n){
+    $('cBody').innerHTML='<div class="fin"><h3>All done!</h3><p class="say" style="margin:0 auto">Enjoy your '+esc(r.t.toLowerCase())+'.</p></div>'+ings;
+    $('cNext').innerHTML='Finish';
+  }else{
+    var s=r.steps[c.step],m=findMinutes(stepText(s));
+    $('cBody').innerHTML='<div class="num">Step '+(c.step+1)+' of '+n+(isHelper(s)?' <span class="helper">Little helper can do this</span>':'')+'</div>'+
+      '<div class="say">'+esc(stepText(s))+'</div><div class="acts">'+
+      (m?'<button class="tstart" id="cT">Start '+(m>=60?(m/60)+' hr':m+' min')+' timer</button>':'')+'</div>'+ings;
+    if(m)$('cT').addEventListener('click',function(){addTimer(r.t+' · step '+(c.step+1),m);this.innerHTML='Timer running';},false);
+    $('cNext').innerHTML=c.step===n-1?'Done &#10003;':'Next step &rarr;';
+  }
+  $('cPrev').style.visibility=c.step>0?'visible':'hidden';
+  $('cBody').scrollTop=0;
+}
+function go(d){
+  var c=state.cook,r=byId(c.id);
+  if(c.step>=r.steps.length&&d>0){closeCook();return;}
+  c.step=Math.max(0,Math.min(r.steps.length,c.step+d));drawCook();snap();
+}
+$('cNext').addEventListener('click',function(){go(1);},false);
+$('cPrev').addEventListener('click',function(){go(-1);},false);
+$('cClose').addEventListener('click',closeCook,false);
+$('cIng').addEventListener('click',function(){var el=$('cIngs');if(el)el.className=el.className.indexOf('show')<0?'ings show':'ings';},false);
+var tx=null,ty=null;
+$('cBody').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},false);
+$('cBody').addEventListener('touchend',function(e){
+  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);
+},false);
+document.addEventListener('keydown',function(e){
+  if(!cookOpen)return;
+  if(e.keyCode===39||e.keyCode===32){e.preventDefault();go(1);}else if(e.keyCode===37){go(-1);}else if(e.keyCode===27){closeCook();}
+},false);
+
+/* ---------- timers page ---------- */
+function renderTimers(){
+  setTab('timers');
+  var h='<div class="box"><h3>Quick timers</h3><div class="quick">';
+  each([1,3,5,10,15,20,30,45,60],function(m){h+='<button data-q="'+m+'">'+(m===60?'1 hr':m)+'<small>'+(m===60?'':'minutes')+'</small></button>';});
+  h+='</div><div class="frow"><label>Name<input id="tName" placeholder="Pasta" style="width:220px"></label><label>Minutes<input id="tMin" type="number" inputmode="numeric" pattern="[0-9]*" min="1" value="12" style="width:120px"></label><label><button id="tAdd" class="go" style="font-size:20px;min-height:52px">Start timer</button></label></div></div>'+
+   '<h3 style="font-size:26px;margin:10px 0 12px">Running</h3><ul class="big" id="tList"></ul>'+
+   '<p class="note">Turn the volume up and set Auto-Lock to Never (Settings &gt; General) so the iPad stays awake and you hear the alarm.</p>';
+  view.innerHTML=h;
+  each(all('[data-q]'),function(b){b.addEventListener('click',function(){var m=+b.getAttribute('data-q');addTimer((m===60?'1 hour':m+' minute')+' timer',m);},false);});
+  $('tAdd').addEventListener('click',function(){
+    var m=parseFloat($('tMin').value);if(!(m>0))return;
+    addTimer($('tName').value||(m+' minute timer'),m);$('tName').value='';
+  },false);
+  renderTimersPage();
+}
+function renderTimersPage(){
+  var el=$('tList');if(!el)return;
+  if(!timers.length){el.innerHTML='<li><span class="nm note">No timers running.</span></li>';return;}
+  var h='';
+  each(timers,function(t){
+    h+='<li class="'+(t.done?'done':'')+'"><span class="nm">'+esc(t.name)+'</span><span class="tm" data-left="'+t.id+'">'+(t.done?'Done':mmss(t.end-Date.now()))+'</span><button data-plus="'+t.id+'">+1 min</button><button data-stop="'+t.id+'">'+(t.done?'Clear':'Stop')+'</button></li>';
+  });
+  el.innerHTML=h;
+  each(all('[data-plus]'),function(b){b.addEventListener('click',function(){plusMinute(+b.getAttribute('data-plus'));},false);});
+}
+
+/* ---------- conversions ---------- */
+var VOL={tsp:4.93,tbsp:14.79,cup:236.6,'fl oz':29.57,ml:1,liter:1000};
+var WT={oz:28.35,lb:453.6,g:1,kg:1000};
+function renderConvert(){
+  setTab('convert');
+  var rows=function(list){var h='';each(list,function(r){h+='<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>';});return h;};
+  var units='';for(var u in VOL)units+='<option>'+u+'</option>';for(u in WT)units+='<option>'+u+'</option>';
+  var h='<div class="box"><h3>Convert an amount</h3><div class="calc"><input id="cv" type="number" inputmode="decimal" step="any" value="1"><select id="cf">'+units.replace('<option>cup</option>','<option selected>cup</option>')+'</select><span style="margin:0 10px 10px 0;font-weight:800">to</span><select id="ct">'+units.replace('<option>ml</option>','<option selected>ml</option>')+'</select></div><div class="out" id="co"></div><p class="note" id="cnote"></p></div>'+
+   '<div class="cgrid"><div><div class="box"><h3>Spoons and cups</h3><table><tr><th>Amount</th><th>Same as</th></tr>'+rows([['3 tsp','1 tbsp'],['2 tbsp','⅛ cup · 1 fl oz'],['4 tbsp','¼ cup'],['5 tbsp + 1 tsp','⅓ cup'],['8 tbsp','½ cup'],['16 tbsp','1 cup · 8 fl oz'],['2 cups','1 pint'],['4 cups','1 quart']])+'</table></div>'+
+   '<div class="box"><h3>US to metric</h3><table><tr><th>US</th><th>Metric</th></tr>'+rows([['1 tsp','5 ml'],['1 tbsp','15 ml'],['¼ cup','60 ml'],['½ cup','120 ml'],['1 cup','240 ml'],['1 oz','28 g'],['1 lb','454 g']])+'</table></div></div>'+
+   '<div><div class="box"><h3>Oven temperatures</h3><table><tr><th>°F</th><th>°C</th><th>Gas</th></tr>';
+  each([[250,120,'½'],[300,150,'2'],[325,165,'3'],[350,175,'4'],[375,190,'5'],[400,200,'6'],[425,220,'7'],[450,230,'8']],function(r){h+='<tr><td><b>'+r[0]+'°F</b></td><td>'+r[1]+'°C</td><td>'+r[2]+'</td></tr>';});
+  h+='</table></div><div class="box"><h3>Safe cooked temperatures</h3><table><tr><th>Food</th><th>Inside temp</th></tr>'+rows([['Chicken and turkey','165°F · 74°C'],['Ground beef or pork','160°F · 71°C'],['Pork chops, steaks, roasts','145°F · 63°C, rest 3 min'],['Fish','145°F · 63°C'],['Egg dishes','160°F · 71°C'],['Leftovers','165°F · 74°C']])+'</table><p class="note">From the USDA safe minimum temperature chart.</p></div></div></div>';
+  view.innerHTML=h;
+  function calc(){
+    var v=parseFloat($('cv').value),f=$('cf').value,t=$('ct').value;
+    if(isNaN(v)){$('co').innerHTML='';return;}
+    var A=VOL[f]?VOL:WT,B=VOL[t]?VOL:WT;
+    if(A!==B){$('co').innerHTML='—';$('cnote').innerHTML='Volume (cups, spoons, ml) and weight (oz, lb, g) don&rsquo;t convert directly. It depends on the food.';return;}
+    var r=v*A[f]/A[t];
+    $('co').innerHTML=fmt(v)+' '+esc(f)+' = '+(r>=10?Math.round(r*10)/10:fmt(r))+' '+esc(t);
+    $('cnote').innerHTML='';
+  }
+  each(['cv','cf','ct'],function(i){$(i).addEventListener('input',calc,false);$(i).addEventListener('change',calc,false);});
+  calc();
+}
+
+/* ---------- add / edit ---------- */
+var editing=null,draft=null;
+function renderAdd(){
+  setTab('add');
+  var r=editing?byId(editing):null;
+  var d=draft||{t:r?r.t:'',c:r?r.c:'Dinner',time:r?r.time:'',serves:r?r.serves:4,ing:r?r.ing.join('\n'):'',steps:r?r.steps.join('\n'):''};
+  var opts='';each(['Breakfast','Lunch','Dinner','Baking','Snacks'],function(c){opts+='<option'+(d.c===c?' selected':'')+'>'+c+'</option>';});
+  view.innerHTML='<div class="box form"><h3>'+(r?'Edit '+esc(r.t):'Add your own recipe')+'</h3><div class="msg" id="fmsg"></div>'+
+   '<label>Recipe name<input id="fT" value="'+esc(d.t)+'" placeholder="Grandma&rsquo;s meatballs"></label>'+
+   '<div class="two"><label>Meal<select id="fC">'+opts+'</select></label><label>Time<input id="fTime" value="'+esc(d.time)+'" placeholder="30 min"></label><label>Servings<input id="fS" type="number" inputmode="numeric" pattern="[0-9]*" value="'+esc(d.serves)+'"></label></div>'+
+   '<label>Ingredients, one per line<textarea id="fI" placeholder="1 lb ground beef&#10;1/2 cup breadcrumbs&#10;1 egg">'+esc(d.ing)+'</textarea></label>'+
+   '<label>Steps, one per line<textarea id="fSt" placeholder="Mix everything in a bowl.&#10;Roll into balls.&#10;Bake 20 minutes.">'+esc(d.steps)+'</textarea></label>'+
+   '<p class="note">Write amounts first (like 1 1/2 cup) so the Half and ×2 buttons can scale them. A step that says a time, like &ldquo;bake 20 minutes&rdquo;, gets a timer button. Start a step with * if a little helper can do it.</p>'+
+   '<div class="tools"><button class="go" id="fSave">'+(r?'Save changes':'Save recipe')+'</button>'+(r?'<button id="fCancel">Cancel</button>':'')+'</div></div>'+
+   '<div class="box"><h3>Back up your recipes</h3><p class="note">Your recipes are saved on this iPad only. To keep a copy, tap the box, select all, copy, and paste it into Notes or an email. To restore, paste a copy in and tap Restore.</p>'+
+   '<div class="form"><textarea id="bk" style="min-height:120px">'+esc(mine.length?JSON.stringify(mine):'')+'</textarea></div><div class="tools" style="margin-top:12px"><button id="bkR">Restore from the box</button></div><div class="msg" id="bmsg"></div></div>';
+  function keep(){draft={t:$('fT').value,c:$('fC').value,time:$('fTime').value,serves:$('fS').value,ing:$('fI').value,steps:$('fSt').value};snap();}
+  each(['fT','fC','fTime','fS','fI','fSt'],function(i){$(i).addEventListener('input',keep,false);$(i).addEventListener('change',keep,false);});
+  $('fSave').addEventListener('click',function(){
+    var t=$('fT').value.replace(/^\s+|\s+$/g,''),lines=function(v){return v.split('\n').map(function(x){return x.replace(/^\s+|\s+$/g,'');}).filter(function(x){return x;});};
+    var ing=lines($('fI').value),st=lines($('fSt').value),m=$('fmsg');
+    if(!t||!ing.length||!st.length){m.innerHTML='Add a name, at least one ingredient and at least one step.';m.style.background='#f6d5cf';m.className='msg show';return;}
+    var rec={id:editing||('my-'+Date.now()),mine:true,t:t,c:$('fC').value,time:$('fTime').value,serves:+$('fS').value||0,ing:ing,steps:st};
+    if(editing){for(var i=0;i<mine.length;i++)if(mine[i].id===editing)mine[i]=rec;}else mine.push(rec);
+    save('fk.mine',mine);editing=null;draft=null;snap();
+    location.hash='#r-'+rec.id;
+  },false);
+  if(r)$('fCancel').addEventListener('click',function(){var id=editing;editing=null;draft=null;location.hash='#r-'+id;},false);
+  $('bkR').addEventListener('click',function(){
+    var bm=$('bmsg');
+    try{var list=JSON.parse($('bk').value);if(!(list instanceof Array))throw 0;
+      var n=0;each(list,function(x){if(x&&x.t&&x.ing&&x.steps){x.mine=true;if(!byId(x.id)){mine.push(x);n++;}}});
+      save('fk.mine',mine);bm.innerHTML='Restored '+n+' recipe'+(n===1?'':'s')+'.';bm.style.background='';bm.className='msg show';
+    }catch(e){bm.innerHTML='That doesn&rsquo;t look like a recipe backup.';bm.style.background='#f6d5cf';bm.className='msg show';}
+  },false);
+}
+
+/* ---------- router ---------- */
+function route(){
+  var h=(location.hash||'').replace('#','');
+  if(cookOpen&&h.indexOf('r-')!==0)closeCook();
+  if(h!=='add'&&editing){editing=null;draft=null;}
+  if(h.indexOf('r-')===0)renderRecipe(h.slice(2));
+  else if(h==='timers')renderTimers();
+  else if(h==='convert')renderConvert();
+  else if(h==='add')renderAdd();
+  else renderList();
+  tick();
+}
+window.addEventListener('hashchange',route,false);
+
+/* ---------- keep place across page reloads ---------- */
+function snap(){
+  try{sessionStorage.setItem('fk.state',JSON.stringify({scale:state.scale,got:state.got,cook:state.cook,draft:draft,editing:editing}));}catch(e){}
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot){try{hot.snapshot(function(){return {scale:state.scale,got:state.got,cook:state.cook,draft:draft,editing:editing};});}catch(e){}}
+function start(d){
+  if(!d||!d.scale){try{d=JSON.parse(sessionStorage.getItem('fk.state'))||{};}catch(e){d={};}}
+  if(d.scale)state.scale=d.scale;
+  if(d.got)state.got=d.got;
+  if(d.draft)draft=d.draft;
+  if(d.editing)editing=d.editing;
+  route();
+  if(d.cook&&byId(d.cook.id))openCook(d.cook.id,d.cook.step);
+}
+if(hot&&hot.ready){try{hot.ready(start);}catch(e){start({});}}else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>

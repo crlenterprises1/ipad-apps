@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logan's space games</title>
+<meta name="claude:search" content="A toddler learning games app with five big, bright games: find the color, find the shape, ABC letters with pictures, tap-to-count, and animal sounds. Each game talks out loud and cheers with stars and confetti. Built for big touch targets and old iPads, like a preschool educational game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Logan">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJgAAACYCAIAAACXoLd2AAAED0lEQVR4nO2dS24UMRRFK4hNhDGRsgEklsGcFWTOMhjDCpizDCQ2EKnnsA0GjppSd7qSst/Pt88ZRfnYTz51n6taHffN+29/FpifN9kFgA2IFAGRIiBSBESKgEgRECkCIkVApAiIFAGRIiBSBESKgEgRECkCIkVApAiIFAGRIrxNnPv3j0/bv/Dh88+IOiS4CX7z1YvyLoHUbeJEditcY6Xz8PGdyThO3P3aLSWitZooXA9FOs/xFWmo8HxYdK5xvGt1shg2/lx4iYxZZVwesW+twYtLm20YJzIrIkTTUmTual65S16iE8FMZIVAVKghCxuRdVawTiXBGIistnbV6omBPVKEUZE1L/+aVblCIkUYEln5wq9cmwckUoR+kfUv+foVGkIiRUCkCIgUoVPkLNvPLHWOQyJFQKQIiBQBkSIgUgREioBIERApAiJFQKQInSJneYv+LHWOQyJFQKQIiBShX2T97ad+hYaQSBGGRFa+5CvX5gGJFGFUZM0Lv2ZVrpBIEQxEVrv8q9UTg00i66xdnUqCMWutFVawQg1ZsEeKYCkyNxDXHMfFPJFZq3nlFhePI8zamoa9Vx+FDa89MmZ9sXjE8WbHe5WxuMb34F2nNovCcyKOwjbUicJL8CkDIkSLXMPnfhiSKRIM4SU6ERApAiJFQKQIiBQBkSJkfn7kCYeH27vvf7Or2M39/ZdLP3p8/BpWRpXnyMPDbftiCpcb8i7hLbVQIqegQ+H6D/10lkjkMY6NmqHsVniOh04S+TKGCtcD2urMv2s9ieOz30nE3KLTyMkiLzkr4tLPovn4+Yksi7dF21kyRW7HLjeUMRYN50oT+RpPWS4jLVrNSGs9Jd6iybw5Il8fteBQZlkcn51EipAgcm/IwkKZG8fBGqJF9lkp8lhZGVrrExXi2OirJFTkSLAI5TYkclkqxbHRUU+cyPFIEcoNgkRaOcDlJWitIkSItI2ReSirbZCNvVW5i/RohjTYc2itIviK9IsOoTyBRIrgKNI7NIRyjZfImFXG5RFaqwguIiODQigbJDL0f6Zez96q7EXGR4RQLuYis9YUl7RWESxF5sZiZPZq22RHPWYiKzS3CjVkQWt9ok4o+yqxEVknCnUqCYZE/qdCKLtrMBBZLQTV6olhVGTNVeuuKjeUI7PTWk/Jcjk475DImnFszPVYOT4jiXyeSJcmc/WLrBzHxmCFMS6tZukUWd9io7hLw/FprS/g59J25J6z6GaJ4xGTw+2Kn0W3W+R0FhtWBxUO6vTLN4cK7qOZKHhe675EThrHhtPpoUVOUCaRo1R4qX3Zddc6dRyX+evfZkciax5sDA2eI0VApAiIFAGRIiBSBESKgEgRECkCIkVApAiIFAGRIiBSBESK8A/eskJwgn6taQAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fredoka+One">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1640}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{font-family:"Fredoka One","Avenir Next","Arial Rounded MT Bold",Helvetica,Arial,sans-serif;color:#13324a;position:fixed;top:0;left:0;right:0;bottom:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+#app{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
+#app{background:#0b1640;background-image:-webkit-radial-gradient(80% 10%,circle,#2a2f7a,#0b1640 60%);background-image:radial-gradient(circle at 80% 10%,#2a2f7a,#0b1640 60%)}
+#sky{position:absolute;top:0;left:0;right:0;bottom:0}
+#sky i{position:absolute;background:#fff;border-radius:50%}
+#moon{position:absolute;left:-8%;right:-8%;bottom:-48vmin;height:62vmin;border-radius:50%;background:#e8833a;box-shadow:inset 0 3vmin 0 #f6a85b}
+#moon i{position:absolute;border-radius:50%;background:#c9692a}
+#ring{position:absolute;top:16vmin;right:5vmin;width:16vmin;height:16vmin;border-radius:50%;background:#ffce00;box-shadow:inset -2vmin -2vmin 0 #e0a400}
+#ring:after{content:"";position:absolute;left:-6vmin;right:-6vmin;top:6.2vmin;height:3.6vmin;border-radius:50%;border:1vmin solid #9fd8ff;-webkit-transform:rotate(-14deg);transform:rotate(-14deg)}
+#bar{position:absolute;top:0;left:0;right:0;height:13vmin;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0 3vmin;z-index:5}
+#home{width:11vmin;height:11vmin;border-radius:50%;background:#fff;box-shadow:0 .8vmin 0 #6a5acd;display:none}
+#home svg{width:60%;height:60%;display:block;margin:auto}
+#home.on{display:block}
+#title{-webkit-flex:1;flex:1;text-align:center;color:#fff;font-size:7vmin;text-shadow:0 .5vmin 0 #3b2a8a;white-space:nowrap;overflow:hidden}
+#stars{min-width:11vmin;height:9vmin;line-height:9vmin;border-radius:5vmin;background:#ffce00;color:#7a4a00;padding:0 2.5vmin;font-size:5vmin;text-align:center;box-shadow:0 .8vmin 0 #c48d00}
+#stars svg{width:4.6vmin;height:4.6vmin;vertical-align:-0.6vmin;margin-right:1vmin}
+#stage{position:absolute;top:14vmin;left:0;right:0;bottom:0;z-index:2}
+.row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center}
+/* home tiles */
+#tiles{position:absolute;top:2vmin;left:3vmin;right:3vmin;bottom:4vmin;-webkit-align-content:center;align-content:center}
+.tile{width:22.4%;height:44%;margin:1.2%;border-radius:5vmin;position:relative;color:#fff;box-shadow:0 1.4vmin 0 rgba(0,0,0,.22);overflow:hidden}
+.tile .pic{position:absolute;top:8%;left:0;right:0;height:62%;text-align:center}
+.tile .pic svg{height:100%;width:80%}
+.tile .em{font-size:15vmin;line-height:1;display:block;margin-top:2%}
+.tile .lab{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:5vmin;text-shadow:0 .4vmin 0 rgba(0,0,0,.25)}
+.tile:active,.big:active,.pick:active,.ani:active{-webkit-transform:scale(.95);transform:scale(.95)}
+/* prompt */
+.ask{text-align:center;margin-top:1vmin;height:14vmin}
+.ask button{display:inline-block;background:#fff;border-radius:7vmin;padding:2vmin 5vmin 2vmin 3vmin;font-size:7vmin;line-height:1.1;box-shadow:0 1vmin 0 #6a5acd}
+.ask .spk{display:inline-block;width:7vmin;height:7vmin;vertical-align:-1.2vmin;margin-right:2vmin}
+.picks{position:absolute;top:18vmin;left:0;right:0;bottom:8vmin}
+.pick{width:30vmin;height:30vmin;margin:2.5vmin;border-radius:6vmin;background:#fff;box-shadow:0 1.4vmin 0 rgba(0,0,0,.2);position:relative}
+.pick svg{position:absolute;top:10%;left:10%;width:80%;height:80%}
+.pick .dot{position:absolute;top:9%;left:9%;right:9%;bottom:9%;border-radius:50%}
+.pick .ltr{font-size:24vmin;line-height:30vmin;text-align:center;display:block}
+/* letters */
+.card{position:absolute;top:2vmin;left:50%;width:70vmin;margin-left:-35vmin;bottom:10vmin;border-radius:7vmin;background:#fff;box-shadow:0 1.6vmin 0 rgba(0,0,0,.2);text-align:center}
+.card .L{font-size:28vmin;line-height:1;margin-top:3vmin;display:block}
+.card .P{font-size:20vmin;line-height:1;display:block;margin-top:1vmin}
+.card .W{font-size:8vmin;display:block;margin-top:2vmin}
+.arrow{position:absolute;top:50%;margin-top:-10vmin;width:18vmin;height:18vmin;border-radius:50%;background:#ffce00;box-shadow:0 1.2vmin 0 #c48d00}
+.arrow svg{width:55%;height:55%;display:block;margin:auto}
+.arrow.l{left:4vmin}.arrow.r{right:4vmin}
+/* counting */
+.count{position:absolute;top:17vmin;left:4vmin;right:4vmin;bottom:10vmin;-webkit-align-content:center;align-content:center}
+.thing{width:21vmin;height:21vmin;margin:1.5vmin;border-radius:50%;background:rgba(255,255,255,.18);position:relative;font-size:14vmin;line-height:21vmin;text-align:center}
+.thing.done{background:#fff}
+.thing b{position:absolute;top:-1vmin;right:-1vmin;width:9vmin;height:9vmin;border-radius:50%;background:#ef3b36;color:#fff;font-size:6vmin;line-height:9vmin;font-weight:normal;display:none}
+.thing.done b{display:block}
+#num{position:absolute;right:4vmin;bottom:4vmin;width:22vmin;height:22vmin;border-radius:50%;background:#ffce00;box-shadow:0 1.2vmin 0 #c48d00;color:#7a4a00;font-size:16vmin;line-height:22vmin;text-align:center}
+/* animals */
+.zoo{position:absolute;top:1vmin;left:3vmin;right:3vmin;bottom:4vmin;-webkit-align-content:center;align-content:center}
+.ani{width:22%;height:29%;margin:1%;border-radius:5vmin;background:#fff;box-shadow:0 1vmin 0 rgba(0,0,0,.18);position:relative;text-align:center}
+.ani .em{font-size:13vmin;line-height:1;display:block;margin-top:6%}
+.ani .nm{font-size:4.4vmin;display:block}
+.bub{position:absolute;left:50%;top:-4vmin;width:30vmin;margin-left:-15vmin;background:#ffce00;color:#7a4a00;border-radius:4vmin;font-size:6vmin;padding:1vmin;z-index:9;-webkit-animation:pop .9s ease-out forwards;animation:pop .9s ease-out forwards;pointer-events:none}
+/* tracing */
+#tr{position:absolute;top:1vmin;left:50%;margin-left:-35vmin;width:70vmin;height:70vmin;border-radius:6vmin;background:#18246b;box-shadow:0 1.4vmin 0 #050b26;touch-action:none}
+#name{position:absolute;top:2vmin;left:3vmin;width:14vmin;text-align:center}
+#name span{display:block;width:12vmin;height:12vmin;line-height:12vmin;margin:0 auto 1.5vmin;border-radius:3vmin;background:#18246b;color:#56609e;font-size:8vmin}
+#name span.on{background:#ffce00;color:#7a4a00}
+#name span.now{background:#fff;color:#3b2a8a}
+.side{position:absolute;right:4vmin;width:18vmin;height:18vmin;border-radius:50%;background:#ffce00;box-shadow:0 1.2vmin 0 #c48d00}
+.side svg{width:55%;height:55%;display:block;margin:auto}
+.side.clr{top:4vmin;background:#fff;box-shadow:0 1.2vmin 0 #6a5acd}
+.side.nx{bottom:10vmin}
+/* reading */
+.word{text-align:center;margin-top:1vmin}
+.word button{display:inline-block;background:#fff;border-radius:5vmin;padding:1vmin 5vmin;font-size:15vmin;line-height:1.15;letter-spacing:1.5vmin;box-shadow:0 1.2vmin 0 #6a5acd;color:#3b2a8a}
+.word b{font-weight:normal;display:inline-block}
+.word b.lit{color:#ef3b36;-webkit-transform:scale(1.2);transform:scale(1.2)}
+.picks.rd{top:27vmin}
+.pick .em{font-size:19vmin;line-height:30vmin;display:block;text-align:center}
+/* planets */
+#sol{position:absolute;top:4vmin;left:0;right:0;bottom:6vmin}
+#sol button{position:absolute;border-radius:50%}
+#sol .lbl{position:absolute;left:50%;width:30vmin;margin-left:-15vmin;text-align:center;color:#fff;font-size:3.8vmin;pointer-events:none}
+#fact{position:absolute;left:5%;right:5%;bottom:3vmin;text-align:center;color:#fff;font-size:5.5vmin;min-height:8vmin}
+/* motion */
+.wig{-webkit-animation:wig .5s;animation:wig .5s}
+.hop{-webkit-animation:hop .6s;animation:hop .6s}
+@-webkit-keyframes wig{20%{-webkit-transform:rotate(-9deg)}40%{-webkit-transform:rotate(8deg)}60%{-webkit-transform:rotate(-6deg)}80%{-webkit-transform:rotate(4deg)}}
+@keyframes wig{20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@-webkit-keyframes hop{30%{-webkit-transform:translateY(-5vmin) scale(1.12)}60%{-webkit-transform:translateY(0) scale(.96)}}
+@keyframes hop{30%{transform:translateY(-5vmin) scale(1.12)}60%{transform:translateY(0) scale(.96)}}
+@-webkit-keyframes pop{0%{-webkit-transform:scale(.3);opacity:0}25%{-webkit-transform:scale(1.1);opacity:1}80%{opacity:1}100%{-webkit-transform:translateY(-6vmin);opacity:0}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{transform:translateY(-6vmin);opacity:0}}
+#fx{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:20;overflow:hidden}
+.bit{position:absolute;top:-6vmin;width:3vmin;height:3vmin;-webkit-animation:fall 1.6s linear forwards;animation:fall 1.6s linear forwards}
+@-webkit-keyframes fall{100%{-webkit-transform:translateY(110vh) rotate(540deg)}}
+@keyframes fall{100%{transform:translateY(110vh) rotate(540deg)}}
+.yay{position:absolute;top:40%;left:0;right:0;text-align:center;font-size:14vmin;color:#fff;text-shadow:0 1vmin 0 #e0730a;-webkit-animation:pop 1.4s ease-out forwards;animation:pop 1.4s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.bit,.wig,.hop{-webkit-animation:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="sky"></div><div id="ring"></div>
+  <div id="moon"><i style="left:22%;top:14%;width:9vmin;height:5vmin"></i><i style="left:58%;top:9%;width:6vmin;height:3.5vmin"></i><i style="left:76%;top:22%;width:4vmin;height:2.5vmin"></i></div>
+  <div id="bar">
+    <button id="home" data-act="home" aria-label="Back to games"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#3b2a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="title">Logan’s space games</div>
+    <div id="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff"/></svg><span id="sc">0</span></div>
+  </div>
+  <div id="stage"></div>
+</div>
+<div id="fx"></div>
+<script>
+(function(){
+var $ = function(id){ return document.getElementById(id); };
+var stage = $('stage'), fx = $('fx');
+var state = {screen:'home', stars:0, letter:0};
+var busy = false, timers = [];
+
+/* ---------- data ---------- */
+var COLORS = [
+  {n:'red',c:'#ef3b36'},{n:'blue',c:'#2a6fdb'},{n:'yellow',c:'#ffd400'},{n:'green',c:'#3bb54a'},
+  {n:'orange',c:'#ff8a00'},{n:'purple',c:'#8e44c9'},{n:'pink',c:'#ff6fb5'},{n:'brown',c:'#8b5a2b'},
+  {n:'black',c:'#222222'},{n:'white',c:'#ffffff'}
+];
+var SHAPES = {
+  circle:'<circle cx="50" cy="50" r="44"/>',
+  square:'<rect x="8" y="8" width="84" height="84" rx="4"/>',
+  triangle:'<path d="M50 6 95 90H5z"/>',
+  star:'<path d="M50 4l13 29 32 3-24 22 7 32-28-17-28 17 7-32L5 36l32-3z"/>',
+  heart:'<path d="M50 90C20 68 4 52 4 32 4 16 16 6 29 6c9 0 17 5 21 13 4-8 12-13 21-13 13 0 25 10 25 26 0 20-16 36-46 58z"/>',
+  diamond:'<path d="M50 3 92 50 50 97 8 50z"/>',
+  rectangle:'<rect x="4" y="24" width="92" height="52" rx="4"/>',
+  oval:'<ellipse cx="50" cy="50" rx="46" ry="30"/>'
+};
+var SHAPE_NAMES = ['circle','square','triangle','star','heart','diamond','rectangle','oval'];
+var SHAPE_FILL = ['#ef3b36','#2a6fdb','#ff8a00','#ffc400','#ff6fb5','#8e44c9','#3bb54a','#16a5b8'];
+var LETTERS = [
+  ['A','\uD83C\uDF4E','apple'],['B','\uD83C\uDF4C','banana'],['C','\uD83D\uDC31','cat'],['D','\uD83D\uDC36','dog'],
+  ['E','\uD83D\uDC18','elephant'],['F','\uD83D\uDC1F','fish'],['G','\uD83C\uDF47','grapes'],['H','\uD83C\uDFE0','house'],
+  ['I','\uD83C\uDF66','ice cream'],['J','\uD83D\uDC56','jeans'],['K','\uD83D\uDD11','key'],['L','\uD83E\uDD81','lion'],
+  ['M','\uD83D\uDC35','monkey'],['N','\uD83D\uDC43','nose'],['O','\uD83D\uDC19','octopus'],['P','\uD83D\uDC37','pig'],
+  ['Q','\uD83D\uDC78','queen'],['R','\uD83D\uDC30','rabbit'],['S','\u2B50','star'],['T','\uD83C\uDF33','tree'],
+  ['U','\u2602','umbrella'],['V','\uD83C\uDFBB','violin'],['W','\uD83D\uDC33','whale'],['X','\uD83D\uDCE6','box'],
+  ['Y','\uD83D\uDC9B','yellow'],['Z','\u26A1','zigzag']
+];
+var THINGS = [
+  ['\uD83D\uDE80','rocket','rockets'],['\uD83C\uDF19','moon','moons'],['\uD83D\uDC7D','alien','aliens'],['\uD83C\uDF0D','earth','earths'],
+  ['\uD83C\uDF4E','apple','apples'],['\u2B50','star','stars'],['\uD83D\uDC1F','fish','fish'],
+  ['\uD83C\uDF88','balloon','balloons'],['\uD83D\uDC1E','ladybug','ladybugs'],['\uD83C\uDF38','flower','flowers'],
+  ['\uD83D\uDE97','car','cars'],['\uD83D\uDC22','turtle','turtles']
+];
+var NUMS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+var ANIMALS = [
+  ['\uD83D\uDC2E','cow','Moo!','moo'],['\uD83D\uDC37','pig','Oink!','oink oink'],['\uD83D\uDC36','dog','Woof!','woof woof'],
+  ['\uD83D\uDC31','cat','Meow!','meow'],['\uD83D\uDC11','sheep','Baa!','baa'],['\uD83D\uDC34','horse','Neigh!','neigh'],
+  ['\uD83D\uDC14','chicken','Cluck!','cluck cluck'],['\uD83E\uDD81','lion','Roar!','roar'],['\uD83D\uDC35','monkey','Ooh ooh!','ooh ooh, ah ah'],
+  ['\uD83D\uDC38','frog','Ribbit!','ribbit'],['\uD83D\uDC18','elephant','Toot!','toot toot'],['\uD83D\uDC1D','bee','Buzz!','buzz']
+];
+var NAME = 'Logan';
+var PRAISE = ['Yay!','Great job, '+NAME+'!','You did it!','Super!','Hooray!','Blast off!','Out of this world!'];
+var WORDS = [
+  ['sun','\u2600\uFE0F'],['moon','\uD83C\uDF19'],['star','\u2B50'],['rocket','\uD83D\uDE80'],['earth','\uD83C\uDF0D'],
+  ['cat','\uD83D\uDC31'],['dog','\uD83D\uDC36'],['pig','\uD83D\uDC37'],['cow','\uD83D\uDC2E'],['bee','\uD83D\uDC1D'],
+  ['bus','\uD83D\uDE8C'],['car','\uD83D\uDE97'],['fish','\uD83D\uDC1F'],['hat','\uD83C\uDFA9'],['bed','\uD83D\uDECF'],
+  ['ball','\u26BD'],['tree','\uD83C\uDF33'],['cake','\uD83C\uDF82'],['alien','\uD83D\uDC7D'],['logan','\uD83D\uDC66']
+];
+var PLANETS = [
+  {n:'Sun',f:'The sun is a giant star. It keeps us warm!',c:'#ffc400',r:'#ff8a00',s:30},
+  {n:'Mercury',f:'Mercury is the closest planet to the sun.',c:'#a9a9a9',r:'#7d7d7d',s:6},
+  {n:'Venus',f:'Venus is the hottest planet.',c:'#f3c873',r:'#d29a3c',s:9},
+  {n:'Earth',f:'Earth is our home!',c:'#2a8cf0',r:'#3bb54a',s:9.5},
+  {n:'Mars',f:'Mars is the red planet.',c:'#e0552f',r:'#a83a1c',s:7},
+  {n:'Jupiter',f:'Jupiter is the biggest planet of all!',c:'#e2b07a',r:'#b5734a',s:20},
+  {n:'Saturn',f:'Saturn has beautiful rings.',c:'#f1d48a',r:'#c9a24d',s:16,ring:1},
+  {n:'Uranus',f:'Uranus spins on its side.',c:'#8fe3ea',r:'#56b9c4',s:12},
+  {n:'Neptune',f:'Neptune is very cold and windy.',c:'#3f63e0',r:'#2a40a8',s:11.5}
+];
+/* letter strokes in a 100x100 box, for tracing */
+function arc(cx,cy,rx,ry,a0,a1){ var p=[], n=Math.max(6,Math.round(Math.abs(a1-a0)/12)); for(var i=0;i<=n;i++){ var a=(a0+(a1-a0)*i/n)*Math.PI/180; p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)]); } return p; }
+function cat(){ var o=[]; for(var i=0;i<arguments.length;i++) o=o.concat(arguments[i]); return o; }
+var STROKES = {
+  A:[[[50,10],[20,90]],[[50,10],[80,90]],[[33,62],[67,62]]],
+  B:[[[27,10],[27,90]],cat([[27,10],[52,10]],arc(52,30,20,20,-90,90),[[27,50]]),cat([[27,50],[55,50]],arc(55,70,20,20,-90,90),[[27,90]])],
+  C:[arc(52,50,30,40,-40,-320)],
+  D:[[[27,10],[27,90]],cat([[27,10],[42,10]],arc(42,50,33,40,-90,90),[[27,90]])],
+  E:[[[73,10],[27,10],[27,90],[73,90]],[[27,50],[63,50]]],
+  F:[[[73,10],[27,10],[27,90]],[[27,50],[63,50]]],
+  G:[arc(50,50,31,40,-40,-345),[[56,58],[80,58],[80,88]]],
+  H:[[[25,10],[25,90]],[[75,10],[75,90]],[[25,50],[75,50]]],
+  I:[[[50,10],[50,90]],[[30,10],[70,10]],[[30,90],[70,90]]],
+  J:[cat([[64,10],[64,68]],arc(44,68,20,22,0,170)),[[42,10],[80,10]]],
+  K:[[[27,10],[27,90]],[[75,10],[27,58]],[[42,45],[77,90]]],
+  L:[[[30,10],[30,90],[74,90]]],
+  M:[[[18,90],[18,10],[50,62],[82,10],[82,90]]],
+  N:[[[25,90],[25,10],[75,90],[75,10]]],
+  O:[arc(50,50,30,40,-90,-450)],
+  P:[[[27,90],[27,10]],cat([[27,10],[52,10]],arc(52,30,21,20,-90,90),[[27,50]])],
+  Q:[arc(50,50,30,40,-90,-450),[[58,68],[82,94]]],
+  R:[[[27,90],[27,10]],cat([[27,10],[52,10]],arc(52,30,21,20,-90,90),[[27,50]]),[[46,50],[76,90]]],
+  S:[cat(arc(50,30,24,20,-25,-270),arc(50,70,24,20,-90,155))],
+  T:[[[20,10],[80,10]],[[50,10],[50,90]]],
+  U:[cat([[25,10],[25,64]],arc(50,64,25,26,180,0),[[75,10]])],
+  V:[[[20,10],[50,90],[80,10]]],
+  W:[[[12,10],[31,90],[50,36],[69,90],[88,10]]],
+  X:[[[22,10],[78,90]],[[78,10],[22,90]]],
+  Y:[[[22,10],[50,50]],[[78,10],[50,50],[50,90]]],
+  Z:[[[22,10],[78,10],[22,90],[78,90]]]
+};
+
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+function clearTimers(){ for(var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers=[]; busy=false; }
+
+/* ---------- sound & voice ---------- */
+var ac = null;
+function unlock(){
+  if(ac) return;
+  try{ var A = window.AudioContext || window.webkitAudioContext; if(A){ ac = new A(); var b=ac.createBuffer(1,1,22050), s=ac.createBufferSource(); s.buffer=b; s.connect(ac.destination); s.start ? s.start(0) : s.noteOn(0); } }catch(e){ ac = null; }
+}
+function tone(f, t0, len, type){
+  if(!ac) return;
+  try{
+    var o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+t0;
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+len+0.05);
+  }catch(e){}
+}
+function chime(){ tone(523,0,.25); tone(659,.1,.25); tone(784,.2,.4); tone(1046,.32,.5); }
+function boop(){ tone(220,0,.25,'triangle'); }
+function pip(n){ tone(440+n*60,0,.18,'triangle'); }
+function say(text){
+  try{
+    var s = window.speechSynthesis; if(!s) return;
+    s.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.85; u.pitch = 1.15; u.lang = 'en-US';
+    s.speak(u);
+  }catch(e){}
+}
+
+/* ---------- rewards ---------- */
+function addStar(){ state.stars++; $('sc').innerHTML = state.stars; var st=$('stars'); st.className=''; void st.offsetWidth; st.className='hop'; save(); }
+function party(word){
+  chime(); addStar();
+  var cols=['#ef3b36','#ffd400','#3bb54a','#2a6fdb','#ff6fb5','#ff8a00','#fff'], h='';
+  for(var i=0;i<26;i++){
+    h += '<div class="bit" style="left:'+(Math.random()*100)+'%;background:'+pick(cols)+';border-radius:'+(i%2?'50%':'2px')+';-webkit-animation-delay:'+(Math.random()*.5)+'s;animation-delay:'+(Math.random()*.5)+'s"></div>';
+  }
+  h += '<div class="yay">'+word+'</div>';
+  fx.innerHTML = h;
+  later(function(){ fx.innerHTML=''; }, 2200);
+}
+function anim(el, cls){ if(!el) return; el.className = el.className.replace(/ ?(wig|hop)/g,''); void el.offsetWidth; el.className += ' '+cls; }
+
+/* ---------- screens ---------- */
+var GAMES = [
+  {id:'trace', lab:'Trace', bg:'#ef3b36', pic:'<svg viewBox="0 0 100 70"><path d="M30 6v56h40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 13"/><circle cx="30" cy="6" r="6" fill="#ffd400"/></svg>'},
+  {id:'read', lab:'Read', bg:'#2a6fdb', pic:'<span class="em" style="font-size:11vmin;color:#fff;margin-top:8%">cat</span>'},
+  {id:'planets', lab:'Planets', bg:'#3b2a8a', pic:'<svg viewBox="0 0 100 70"><circle cx="50" cy="35" r="22" fill="#f1d48a"/><ellipse cx="50" cy="37" rx="42" ry="9" fill="none" stroke="#9fd8ff" stroke-width="5" transform="rotate(-12 50 37)"/></svg>'},
+  {id:'letters', lab:'ABC', bg:'#8e44c9', pic:'<span class="em" style="font-size:12vmin;color:#fff;margin-top:6%">A b C</span>'},
+  {id:'count', lab:'Count', bg:'#ff8a00', pic:'<span class="em" style="font-size:12vmin;color:#fff;margin-top:6%">1 2 3</span>'},
+  {id:'colors', lab:'Colors', bg:'#e2407e', pic:'<svg viewBox="0 0 100 70"><circle cx="28" cy="30" r="20" fill="#ffd400"/><circle cx="58" cy="24" r="18" fill="#2a6fdb"/><circle cx="74" cy="48" r="18" fill="#3bb54a"/><circle cx="38" cy="54" r="14" fill="#fff"/></svg>'},
+  {id:'shapes', lab:'Shapes', bg:'#16a5b8', pic:'<svg viewBox="0 0 100 70"><path d="M24 6 44 40H4z" fill="#ffd400"/><rect x="54" y="8" width="32" height="32" rx="3" fill="#fff"/><circle cx="34" cy="54" r="14" fill="#ff6fb5"/><path d="M70 44l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#ff8a00"/></svg>'},
+  {id:'animals', lab:'Animals', bg:'#3bb54a', pic:'<span class="em">\uD83D\uDC2E</span>'}
+];
+function show(screen){
+  clearTimers(); fx.innerHTML='';
+  state.screen = screen;
+  $('home').className = screen==='home' ? '' : 'on';
+  $('ring').style.display = screen==='home' ? 'block' : 'none';
+  var g=null; for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===screen) g=GAMES[i];
+  $('title').innerHTML = g ? g.lab : NAME+'\u2019s space games';
+  ({trace:traceScreen, read:readGame, planets:planetScreen, home:homeScreen, colors:colorGame, shapes:shapeGame, letters:letterScreen, count:countGame, animals:animalScreen})[screen]();
+  save();
+}
+function homeScreen(){
+  var h='<div id="tiles" class="row">';
+  for(var i=0;i<GAMES.length;i++){ var g=GAMES[i];
+    h+='<button class="tile" data-act="go" data-v="'+g.id+'" style="background:'+g.bg+'"><div class="pic">'+g.pic+'</div><div class="lab">'+g.lab+'</div></button>';
+  }
+  stage.innerHTML = h+'</div>';
+}
+
+/* find-the-thing game used by colors and shapes */
+var round = null;
+function findGame(kind){
+  var opts, target, h, i;
+  if(kind==='colors'){
+    opts = shuffle(COLORS).slice(0,3); target = pick(opts);
+    round = {kind:kind, answer:target.n, prompt:'Find '+target.n+'!'};
+    h = '';
+    for(i=0;i<opts.length;i++) h+='<button class="pick" data-act="pick" data-v="'+opts[i].n+'"><span class="dot" style="background:'+opts[i].c+(opts[i].n==='white'?';box-shadow:inset 0 0 0 .6vmin #ccc':'')+'"></span></button>';
+  } else {
+    var names = shuffle(SHAPE_NAMES).slice(0,3), fills = shuffle(SHAPE_FILL);
+    target = pick(names);
+    round = {kind:kind, answer:target, prompt:'Find the '+target+'!'};
+    h = '';
+    for(i=0;i<names.length;i++) h+='<button class="pick" data-act="pick" data-v="'+names[i]+'"><svg viewBox="0 0 100 100" fill="'+fills[i]+'">'+SHAPES[names[i]]+'</svg></button>';
+  }
+  stage.innerHTML = '<div class="ask"><button data-act="again">'+speaker()+round.prompt+'</button></div><div class="picks row">'+h+'</div>';
+  later(function(){ say(round.prompt); }, 350);
+}
+function colorGame(){ findGame('colors'); }
+function shapeGame(){ findGame('shapes'); }
+function speaker(){ return '<svg class="spk" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#3b2a8a"/><path d="M16 8c1.5 1.2 1.5 6.8 0 8M19 5c3 2.5 3 11.5 0 14" fill="none" stroke="#3b2a8a" stroke-width="2" stroke-linecap="round"/></svg>'; }
+function onPick(el){
+  if(busy || !round) return;
+  var v = el.getAttribute('data-v');
+  var noun = round.kind==='colors' ? v : 'the '+v;
+  if(v === round.answer){
+    busy = true; anim(el,'hop');
+    var w = pick(PRAISE); party(w);
+    say(w+' That is '+noun+'!');
+    later(function(){ busy=false; findGame(round.kind); }, 2300);
+  } else {
+    anim(el,'wig'); boop();
+    say('That is '+noun+'. '+round.prompt);
+  }
+}
+
+/* tracing: his name first, then A to Z */
+var TRACE_LIST = NAME.toUpperCase().split('').concat('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+var tr = null;
+function traceScreen(){
+  var i = state.trace || 0, ch = TRACE_LIST[i], inName = i < NAME.length, h = '';
+  if(inName){ h='<div id="name">'; for(var k=0;k<NAME.length;k++) h+='<span class="'+(k<i?'on':(k===i?'now':''))+'">'+NAME.charAt(k).toUpperCase()+'</span>'; h+='</div>'; }
+  stage.innerHTML = h+'<canvas id="tr"></canvas>'+
+    '<button class="side clr" data-act="clear" aria-label="Start over"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 3v4h4" fill="none" stroke="#3b2a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
+    '<button class="side nx" data-act="tnext" aria-label="Next letter"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#7a4a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  var cv = $('tr'), size = cv.clientWidth;
+  cv.width = size; cv.height = size;
+  var pts = [], st = STROKES[ch];
+  for(var s=0;s<st.length;s++){ var line=st[s];
+    for(var j=0;j<line.length-1;j++){ var a=line[j], b=line[j+1], d=Math.sqrt((b[0]-a[0])*(b[0]-a[0])+(b[1]-a[1])*(b[1]-a[1])), n=Math.max(1,Math.round(d/3));
+      for(var t=0;t<n;t++) pts.push({x:a[0]+(b[0]-a[0])*t/n, y:a[1]+(b[1]-a[1])*t/n, hit:false});
+    }
+    pts.push({x:line[line.length-1][0], y:line[line.length-1][1], hit:false});
+  }
+  tr = {ch:ch, cv:cv, cx:cv.getContext('2d'), k:size/100, pts:pts, hits:0, last:null, hue:0, done:false};
+  drawGuide();
+  var p = inName ? (i===0 ? 'Let\u2019s write your name, '+NAME+'! Trace the letter '+ch+'.' : 'Now trace '+ch+'.') : 'Trace the letter '+ch+'.';
+  round = {prompt:p};
+  later(function(){ say(p); }, 350);
+}
+function drawGuide(){
+  var c = tr.cx, k = tr.k, st = STROKES[tr.ch], s, j;
+  c.clearRect(0,0,tr.cv.width,tr.cv.height);
+  c.lineCap='round'; c.lineJoin='round';
+  for(s=0;s<st.length;s++){
+    c.beginPath(); c.moveTo(st[s][0][0]*k, st[s][0][1]*k);
+    for(j=1;j<st[s].length;j++) c.lineTo(st[s][j][0]*k, st[s][j][1]*k);
+    c.strokeStyle='rgba(255,255,255,.16)'; c.lineWidth=16*k; c.stroke();
+    if(c.setLineDash) c.setLineDash([1, 4*k]);
+    c.strokeStyle='#fff'; c.lineWidth=2.2*k; c.stroke();
+    if(c.setLineDash) c.setLineDash([]);
+  }
+  for(s=0;s<st.length;s++){
+    var x=st[s][0][0]*k, y=st[s][0][1]*k;
+    c.beginPath(); c.arc(x,y,5*k,0,Math.PI*2); c.fillStyle='#3bb54a'; c.fill();
+    c.fillStyle='#fff'; c.font=(6*k)+'px Helvetica, Arial'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(s+1, x, y+.3*k);
+  }
+}
+function trPoint(e){
+  var t = e.touches ? e.touches[0] : e, r = tr.cv.getBoundingClientRect();
+  return {x:(t.clientX-r.left)/tr.k, y:(t.clientY-r.top)/tr.k};
+}
+function trInk(p){
+  var c = tr.cx, k = tr.k, a = tr.last || p;
+  tr.hue = (tr.hue + 4) % 360;
+  c.strokeStyle = 'hsl('+tr.hue+',95%,60%)'; c.lineWidth = 9*k; c.lineCap='round';
+  c.beginPath(); c.moveTo(a.x*k, a.y*k); c.lineTo(p.x*k+.01, p.y*k); c.stroke();
+  tr.last = p;
+  for(var i=0;i<tr.pts.length;i++){ var q=tr.pts[i];
+    if(!q.hit && (q.x-p.x)*(q.x-p.x)+(q.y-p.y)*(q.y-p.y) < 100){ q.hit=true; tr.hits++; }
+  }
+  if(!tr.done && tr.hits >= tr.pts.length*0.85) traceDone();
+}
+function traceDone(){
+  tr.done = true; busy = true;
+  var i = state.trace || 0, ch = tr.ch;
+  if(i === NAME.length-1){
+    party('You wrote '+NAME+'!'); say('You wrote your name! '+NAME+'! Hooray!');
+  } else { var w=pick(PRAISE); party(w); say(w+' You traced '+ch+'!'); }
+  later(function(){ busy=false; state.trace = (i+1) % TRACE_LIST.length; save(); traceScreen(); }, 2600);
+}
+function trDown(e){ if(!tr || tr.done || busy) return; e.preventDefault(); unlock(); tr.last=null; tr.pen=true; trInk(trPoint(e)); }
+function trMove(e){ if(!tr || !tr.pen || tr.done) return; e.preventDefault(); trInk(trPoint(e)); }
+function trUp(){ if(tr){ tr.pen=false; tr.last=null; } }
+stage.addEventListener('touchstart', function(e){ if(e.target.id==='tr') trDown(e); }, false);
+stage.addEventListener('touchmove', function(e){ if(e.target.id==='tr') trMove(e); }, false);
+stage.addEventListener('mousedown', function(e){ if(e.target.id==='tr') trDown(e); }, false);
+stage.addEventListener('mousemove', function(e){ if(e.target.id==='tr') trMove(e); }, false);
+document.addEventListener('mouseup', trUp, false);
+document.addEventListener('touchend', trUp, false);
+
+/* reading: read the word, tap its picture */
+var lastWord = '';
+function readGame(){
+  var opts = shuffle(WORDS).slice(0,3), w = pick(opts);
+  if(w[0]===lastWord){ w = opts[(opts.indexOf(w)+1)%3]; }
+  lastWord = w[0];
+  round = {kind:'read', answer:w[0], prompt:'This word says '+w[0]+'. Find the '+w[0]+'!'};
+  var word = w[0]==='logan' ? 'Logan' : w[0], lt = '';
+  for(var i=0;i<word.length;i++) lt += '<b>'+word.charAt(i)+'</b>';
+  var h=''; for(i=0;i<opts.length;i++) h+='<button class="pick" data-act="rpick" data-v="'+opts[i][0]+'"><span class="em">'+opts[i][1]+'</span></button>';
+  stage.innerHTML = '<div class="word"><button data-act="word">'+lt+'</button></div><div class="picks rd row">'+h+'</div>';
+  later(function(){ say(round.prompt); }, 350);
+}
+function spellWord(el){
+  var bs = el.getElementsByTagName('b'), w = round.answer, i = 0;
+  say(w.split('').join(', ')+'. '+w+'!');
+  (function next(){ for(var j=0;j<bs.length;j++) bs[j].className = j===i ? 'lit' : ''; i++; if(i<=bs.length) later(next, 650); })();
+}
+function onReadPick(el){
+  if(busy) return;
+  var v = el.getAttribute('data-v');
+  if(v === round.answer){
+    busy = true; anim(el,'hop'); var w = pick(PRAISE); party(w);
+    say(v==='logan' ? 'That\u2019s you! Logan!' : w+' You read '+v+'!');
+    later(function(){ busy=false; readGame(); }, 2400);
+  } else { anim(el,'wig'); boop(); say('That is '+v+'. Find the '+round.answer+'!'); }
+}
+
+/* planets */
+var seen = {};
+function planetScreen(){
+  var W = stage.clientWidth, H = stage.clientHeight, vm = Math.min(window.innerWidth, window.innerHeight)/100;
+  var h = '<div id="sol">', cy = H*0.42, S = 0, i, gap = 2.5*vm;
+  for(i=1;i<PLANETS.length;i++) S += PLANETS[i].s*2*vm;
+  var av = W - 27*vm - 8*gap, sc = Math.min(1, av/S), x = 25*vm;
+  for(var it=0;it<3;it++){ var tot=0; for(i=1;i<PLANETS.length;i++) tot += Math.max(9*vm, PLANETS[i].s*2*vm*sc); if(tot>av) sc *= av/tot; }
+  for(i=0;i<PLANETS.length;i++){ var p=PLANETS[i], d = i===0 ? 60*vm : Math.max(9*vm, p.s*2*vm*sc);
+    var left = i===0 ? -38*vm : x;
+    var style = 'left:'+left+'px;top:'+(cy-d/2)+'px;width:'+d+'px;height:'+d+'px;background:'+p.c+';box-shadow:inset '+(-d*.12)+'px '+(-d*.1)+'px 0 '+p.r+(i===0?',0 0 '+(6*vm)+'px #ff9d00':'');
+    h += '<button data-act="planet" data-v="'+i+'" style="'+style+'" aria-label="'+p.n+'">'+
+      (p.ring?'<svg style="position:absolute;left:-40%;top:-10%;width:180%;height:120%;pointer-events:none" viewBox="0 0 180 120"><ellipse cx="90" cy="62" rx="84" ry="18" fill="none" stroke="#9fd8ff" stroke-width="7" transform="rotate(-12 90 62)"/></svg>':'')+
+      (i>0?'<span class="lbl" style="top:'+(i%2 ? d+2*vm : -7*vm)+'px">'+p.n+'</span>':'')+'</button>';
+    if(i>0) x += d + gap;
+  }
+  stage.innerHTML = h+'</div><div id="fact">Tap a planet!</div>';
+  later(function(){ say('Tap a planet, '+NAME+'!'); }, 300);
+}
+function onPlanet(el){
+  var i = +el.getAttribute('data-v'), p = PLANETS[i];
+  anim(el,'hop');
+  $('fact').innerHTML = p.n+'! '+p.f;
+  say(p.n+'! '+p.f);
+  if(!seen[i]){ seen[i]=1; addStar(); var k=0; for(var x in seen) k++; if(k===PLANETS.length){ seen={}; later(function(){ party('Space explorer!'); say('You visited the whole solar system, '+NAME+'!'); }, 3000); } }
+}
+
+/* letters */
+function letterScreen(){
+  var L = LETTERS[state.letter];
+  stage.innerHTML = '<button class="card" data-act="letter"><span class="L">'+L[0]+L[0].toLowerCase()+'</span><span class="P">'+L[1]+'</span><span class="W">'+L[2]+'</span></button>'+
+    '<button class="arrow l" data-act="prev" aria-label="Previous letter"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#7a4a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
+    '<button class="arrow r" data-act="next" aria-label="Next letter"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#7a4a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  later(sayLetter, 300);
+}
+function sayLetter(){
+  var L = LETTERS[state.letter];
+  var w = L[2]==='box' ? L[0]+'. Box ends with '+L[0]+'.' : L[0]+'. '+L[0]+' is for '+L[2]+'.';
+  if(NAME.charAt(0).toUpperCase()===L[0]) w += ' And '+L[0]+' is for '+NAME+'!';
+  say(w);
+}
+function stepLetter(d){
+  state.letter = (state.letter + d + LETTERS.length) % LETTERS.length;
+  if(state.letter===0 && d>0){ party('A to Z!'); }
+  letterScreen();
+}
+
+/* counting */
+var cnt = null;
+function countGame(){
+  var t = pick(THINGS), max = state.stars > 12 ? 8 : 5;
+  var n = 1 + Math.floor(Math.random()*max);
+  if(cnt && n===cnt.n) n = n % max + 1;
+  cnt = {n:n, done:0, t:t};
+  var h='';
+  for(var i=0;i<n;i++) h+='<button class="thing" data-act="count">'+t[0]+'<b></b></button>';
+  var p = 'Count the '+t[2]+'!';
+  stage.innerHTML = '<div class="ask"><button data-act="again">'+speaker()+p+'</button></div><div class="count row">'+h+'</div><div id="num">0</div>';
+  round = {prompt:'Tap and count the '+t[2]+'!'};
+  later(function(){ say(round.prompt); }, 350);
+}
+function onCount(el){
+  if(busy || el.className.indexOf('done')>-1) return;
+  cnt.done++;
+  el.className += ' done'; el.getElementsByTagName('b')[0].innerHTML = cnt.done;
+  anim(el,'hop'); pip(cnt.done);
+  $('num').innerHTML = cnt.done; anim($('num'),'hop');
+  if(cnt.done === cnt.n){
+    busy = true;
+    later(function(){
+      party(cnt.n+'!');
+      say(NUMS[cnt.n]+' '+(cnt.n===1?cnt.t[1]:cnt.t[2])+'! Great counting!');
+    }, 500);
+    later(function(){ busy=false; countGame(); }, 3200);
+  } else {
+    say(NUMS[cnt.done]);
+  }
+}
+
+/* animals */
+function animalScreen(){
+  var h='<div class="zoo row">';
+  for(var i=0;i<ANIMALS.length;i++){ var a=ANIMALS[i];
+    h+='<button class="ani" data-act="animal" data-v="'+i+'"><span class="em">'+a[0]+'</span><span class="nm">'+a[1]+'</span></button>';
+  }
+  stage.innerHTML = h+'</div>';
+  later(function(){ say('Tap an animal!'); }, 300);
+}
+var heard = {};
+function onAnimal(el){
+  var a = ANIMALS[+el.getAttribute('data-v')];
+  anim(el,'hop');
+  var old = el.getElementsByClassName('bub'); if(old.length) el.removeChild(old[0]);
+  var b = document.createElement('div'); b.className='bub'; b.innerHTML=a[2]; el.appendChild(b);
+  say('The '+a[1]+' says, '+a[3]+'!');
+  if(!heard[a[1]]){ heard[a[1]]=1; addStar(); var k=0; for(var x in heard) k++; if(k===ANIMALS.length){ heard={}; later(function(){ party('All the animals!'); }, 1600); } }
+}
+
+/* ---------- input: one handler for touch and mouse ---------- */
+function act(e){
+  unlock();
+  var el = e.target;
+  while(el && el!==document && !el.getAttribute('data-act')) el = el.parentNode;
+  if(!el || el===document) return;
+  var a = el.getAttribute('data-act');
+  if(a==='home'){ show('home'); say('Pick a game, '+NAME+'!'); }
+  else if(a==='clear'){ if(!busy) traceScreen(); }
+  else if(a==='tnext'){ if(!busy){ state.trace = ((state.trace||0)+1) % TRACE_LIST.length; save(); traceScreen(); } }
+  else if(a==='word') spellWord(el);
+  else if(a==='rpick') onReadPick(el);
+  else if(a==='planet') onPlanet(el);
+  else if(a==='go') show(el.getAttribute('data-v'));
+  else if(a==='pick') onPick(el);
+  else if(a==='again') say(round ? round.prompt : '');
+  else if(a==='letter'){ anim(el,'hop'); sayLetter(); }
+  else if(a==='next') stepLetter(1);
+  else if(a==='prev') stepLetter(-1);
+  else if(a==='count') onCount(el);
+  else if(a==='animal') onAnimal(el);
+}
+var app = $('app');
+app.addEventListener('touchend', function(e){ if(e.changedTouches && e.changedTouches.length>1) return; e.preventDefault(); act(e); }, false);
+app.addEventListener('click', act, false);
+document.addEventListener('touchmove', function(e){ e.preventDefault(); }, false);
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, false);
+
+/* ---------- remember stars and place ---------- */
+function save(){
+  try{ localStorage.setItem('playlearn', JSON.stringify({stars:state.stars, letter:state.letter, trace:state.trace||0})); }catch(e){}
+}
+function start(d){
+  try{ var s = JSON.parse(localStorage.getItem('playlearn')||'{}'); if(s.stars) state.stars=s.stars; if(s.letter) state.letter=s.letter; if(s.trace) state.trace=s.trace; }catch(e){}
+  var sky=$('sky'), sh=''; for(var i=0;i<70;i++){ var z=Math.random()<.2?3:2; sh+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*80)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.4+Math.random()*.6)+'"></i>'; } sky.innerHTML=sh;
+  if(d && d.stars){ state.stars = d.stars; state.letter = d.letter||0; state.trace = d.trace||0; }
+  $('sc').innerHTML = state.stars;
+  show(d && d.screen ? d.screen : 'home');
+}
+var hot = window.claude && window.claude.hot;
+if(hot && hot.snapshot) hot.snapshot(function(){ return {screen:state.screen, stars:state.stars, letter:state.letter, trace:state.trace||0}; });
+if(hot && hot.ready) hot.ready(start); else start(hot && hot.data ? hot.data : {});
+})();
+</script>
+</body>
+</html>
