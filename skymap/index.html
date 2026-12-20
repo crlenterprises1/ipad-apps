@@ -31,6 +31,8 @@ select.sel { -webkit-appearance: none; border: 0; border-radius: 10px; backgroun
 #toast { display: none; position: absolute; left: 50%; top: 45%; width: 340px; margin-left: -170px; background: rgba(20,24,48,0.95); border: 1px solid #ffcf3f; color: #fff; text-align: center; font-size: 17px; padding: 14px; border-radius: 14px; }
 #card { overflow-y: auto; -webkit-overflow-scrolling: touch; max-height: 55%; display: none; position: absolute; left: 8px; bottom: 62px; width: 330px; background: rgba(14,18,40,0.92); border: 1px solid rgba(120,140,220,0.5); border-radius: 14px; padding: 10px 14px; font-size: 14px; }
 #card h3 { margin: 2px 0 6px; font-size: 22px; }
+#card canvas { position: static; display: block; width: 300px; height: 110px; border-radius: 8px; }
+#card .sub2 { margin: 2px 0 6px; font-size: 11px; color: #8f98c8; }
 #card .fact { margin: 0 0 6px; color: #ffe9a8; font-size: 15px; }
 #card ul { margin: 0; padding-left: 18px; color: #cfd6ff; } #card li { margin: 2px 0; }
 #card .row { margin-top: 8px; } #card .row button { margin-right: 6px; }
@@ -1598,7 +1600,7 @@ function saturnRingTilt(st) {
     var where = aa.alt > 0 ? 'Up now: ' + Math.round(aa.alt) + '\u00b0 high, toward ' + compass(aa.az) : 'Below the horizon right now (toward ' + compass(aa.az) + ')';
     if (s.kind === 'body') {
       var b = s.id, sb = c.st.bodies[b], p = PINFO[b];
-      h += '<h3 style="color:' + p.c + '">' + p.n + '</h3><p class="fact">' + p.f + '</p>';
+      h += '<h3 style="color:' + p.c + '">' + p.n + '</h3><canvas id="cardScope" width="300" height="110"></canvas><p class="sub2">Live telescope view (north up)</p><p class="fact">' + p.f + '</p>';
       if (b === 'moon') { info.push(moonPhaseName(c.st) + ', ' + Math.round(sb.illum * 100) + '% lit'); info.push('Distance ' + fmtNum(sb.distKm) + ' km (' + fmtNum(sb.distKm * 0.621371) + ' miles)'); if (c.umbra) info.push('<b>In Earth\u2019s shadow: lunar eclipse!</b>'); }
       else if (b === 'sun') { info.push('Distance ' + fmtNum(sb.distAU * 149.598) + ' million km'); info.push('Never look straight at the Sun!'); }
       else {
@@ -1653,6 +1655,7 @@ function saturnRingTilt(st) {
     h += '<div class="row"><button id="cardFind">Center it</button><button id="cardClose">Close</button></div>';
     el.innerHTML = h; el.style.display = 'block';
     $('cardFind').onclick = function () { centerOn(S.sel); };
+    drawCardScope();
     $('cardClose').onclick = function () { S.sel = null; S.target = null; dirty = true; };
   }
   var brightCache = {};
@@ -1883,6 +1886,10 @@ function saturnRingTilt(st) {
       if (doRise) $('pr_' + n).innerHTML = esc(riseText(riseSet(d0, n, cfg.lat, cfg.lon)));
       drawScope($('pc_' + n), n, c, moons, ringB);
     }
+  }
+  function drawCardScope() {
+    var cv = $('cardScope'); if (!cv || !S.sel || S.sel.kind !== 'body') return;
+    var c = getState(); drawScope(cv, S.sel.id, c, jupiterMoons(c.st.jd), saturnRingTilt(c.st));
   }
   function phaseDisk(g, x, y, R, col, phaseAngle, litRight) {
     g.save(); g.translate(x, y); if (!litRight) g.rotate(Math.PI);
@@ -2133,7 +2140,7 @@ function saturnRingTilt(st) {
       lastTick = ts;
     } else if (S.live && Date.now() - lastLive > 1000) { S.t = Date.now(); lastLive = Date.now(); dirty = true; }
     if (dirty) render();
-    if (Date.now() - lastPl > 1000) { lastPl = Date.now(); if (plT !== S.t) { plT = S.t; updatePlanets(); } }
+    if (Date.now() - lastPl > 1000) { lastPl = Date.now(); if (plT !== S.t) { plT = S.t; updatePlanets(); drawCardScope(); } }
     raf(loop);
   }
   var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 33); };
