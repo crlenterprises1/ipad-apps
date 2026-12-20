@@ -27,6 +27,14 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 #home{width:11vmin;height:11vmin;border-radius:50%;background:#fff;box-shadow:0 .8vmin 0 #6a5acd;display:none}
 #home svg{width:60%;height:60%;display:block;margin:auto}
 #home.on{display:block}
+#gear{width:11vmin;height:11vmin;border-radius:50%;background:#fff;box-shadow:0 .8vmin 0 #6a5acd;display:none}
+#gear svg{width:60%;height:60%;display:block;margin:auto}
+#gear.on{display:block}
+.set{position:absolute;top:2vmin;left:6vmin;right:6vmin;color:#fff}
+.set h2{font-weight:normal;font-size:6vmin;margin:3vmin 0 2vmin}
+.set button{display:inline-block;margin:0 1.5vmin 2vmin 0;padding:2vmin 4vmin;border-radius:5vmin;background:#18246b;color:#fff;font-size:4.6vmin;box-shadow:0 .8vmin 0 #050b26}
+.set button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
+.set p{font-size:3.6vmin;opacity:.8;margin:0 0 1vmin}
 #title{-webkit-flex:1;flex:1;text-align:center;color:#fff;font-size:7vmin;text-shadow:0 .5vmin 0 #3b2a8a;white-space:nowrap;overflow:hidden}
 #stars{min-width:11vmin;height:9vmin;line-height:9vmin;border-radius:5vmin;background:#ffce00;color:#7a4a00;padding:0 2.5vmin;font-size:5vmin;text-align:center;box-shadow:0 .8vmin 0 #c48d00}
 #stars svg{width:4.6vmin;height:4.6vmin;vertical-align:-0.6vmin;margin-right:1vmin}
@@ -99,11 +107,12 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 #sol .lbl{position:absolute;left:50%;width:30vmin;margin-left:-15vmin;text-align:center;color:#fff;font-size:3.8vmin;pointer-events:none}
 .modes{position:absolute;top:0;left:0;right:0;text-align:center;z-index:3}
 .modes button{display:inline-block;margin:0 1.2vmin;padding:1.6vmin 4vmin;border-radius:6vmin;background:#18246b;color:#fff;font-size:5vmin;box-shadow:0 .8vmin 0 #050b26}
+.modes button.dw{background:#3b2a8a;font-size:4vmin}
 .modes button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
 #rk{position:absolute;font-size:10vmin;line-height:1;z-index:4;pointer-events:none;-webkit-transition:left 1s ease-in-out,top 1s ease-in-out;transition:left 1s ease-in-out,top 1s ease-in-out}
 #sol .pn{position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;margin:-4vmin 0 0 -4vmin;border-radius:50%;background:#ef3b36;color:#fff;font-size:5vmin;line-height:8vmin;text-align:center;display:none;pointer-events:none}
 #sol .done .pn{display:block}
-#fact{position:absolute;left:5%;right:5%;bottom:3vmin;text-align:center;color:#fff;font-size:5.5vmin;min-height:8vmin}
+#fact{position:absolute;left:5%;right:5%;bottom:2vmin;line-height:1.2;text-align:center;color:#fff;font-size:5.5vmin;min-height:8vmin}
 /* motion */
 .wig{-webkit-animation:wig .5s;animation:wig .5s}
 .hop{-webkit-animation:hop .6s;animation:hop .6s}
@@ -127,6 +136,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
   <div id="moon"><i style="left:22%;top:14%;width:9vmin;height:5vmin"></i><i style="left:58%;top:9%;width:6vmin;height:3.5vmin"></i><i style="left:76%;top:22%;width:4vmin;height:2.5vmin"></i></div>
   <div id="bar">
     <button id="home" data-act="home" aria-label="Back to games"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#3b2a8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="gear" data-act="go" data-v="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.6 5.1-2-.3a6.6 6.6 0 0 1-.7 1.6l1.2 1.6-1.9 1.9-1.6-1.2c-.5.3-1 .5-1.6.7l-.3 2h-2.7l-.3-2a6.6 6.6 0 0 1-1.6-.7l-1.6 1.2-1.9-1.9 1.2-1.6a6.6 6.6 0 0 1-.7-1.6l-2-.3v-2.7l2-.3c.2-.6.4-1.1.7-1.6L5.3 6.8l1.9-1.9 1.6 1.2c.5-.3 1-.5 1.6-.7l.3-2h2.7l.3 2c.6.2 1.1.4 1.6.7l1.6-1.2 1.9 1.9-1.2 1.6c.3.5.5 1 .7 1.6l2 .3z" fill="#3b2a8a"/></svg></button>
     <div id="title">Logan’s space games</div>
     <div id="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff"/></svg><span id="sc">0</span></div>
   </div>
@@ -190,19 +200,19 @@ var WORDS = [
 ];
 var PLANETS = [ /* in order from the Sun; d = dwarf planet */
   {n:'Sun',f:'The sun is a giant star. It keeps us warm!',s:30},
-  {n:'Mercury',f:'Mercury is the closest planet to the sun.',s:6},
-  {n:'Venus',f:'Venus is the hottest planet.',s:8.5},
-  {n:'Earth',f:'Earth is our home!',s:9},
-  {n:'Mars',f:'Mars is the red planet.',s:7},
-  {n:'Ceres',f:'Ceres is a dwarf planet in the asteroid belt.',s:4.5,d:1},
-  {n:'Jupiter',f:'Jupiter is the biggest planet of all!',s:17},
-  {n:'Saturn',f:'Saturn has beautiful rings.',s:14,ring:1},
-  {n:'Uranus',f:'Uranus spins on its side.',s:11},
-  {n:'Neptune',f:'Neptune is very cold and windy.',s:10.5},
-  {n:'Pluto',f:'Pluto is a dwarf planet with a big heart on it!',s:5,d:1},
-  {n:'Haumea',f:'Haumea is a dwarf planet shaped like an egg, because it spins so fast!',s:5,d:1},
-  {n:'Makemake',f:'Makemake is a reddish dwarf planet, far past Neptune.',s:4.5,d:1},
-  {n:'Eris',f:'Eris is one of the biggest dwarf planets.',s:5,d:1}
+  {n:'Mercury',f:'Mercury is the closest planet to the sun.',s:4.5},
+  {n:'Venus',f:'Venus is the hottest planet.',s:6.8},
+  {n:'Earth',f:'Earth is our home!',s:7},
+  {n:'Mars',f:'Mars is the red planet.',s:5},
+  {n:'Ceres',f:'Ceres is a dwarf planet in the asteroid belt.',s:3.5,d:1},
+  {n:'Jupiter',f:'Jupiter is the biggest planet of all!',s:21},
+  {n:'Saturn',f:'Saturn has beautiful rings.',s:18,ring:1},
+  {n:'Uranus',f:'Uranus spins on its side.',s:12.5},
+  {n:'Neptune',f:'Neptune is very cold and windy.',s:12},
+  {n:'Pluto',f:'Pluto is a dwarf planet with a big heart on it!',s:4,d:1},
+  {n:'Haumea',f:'Haumea is a dwarf planet shaped like an egg, because it spins so fast!',s:4,d:1},
+  {n:'Makemake',f:'Makemake is a reddish dwarf planet, far past Neptune.',s:3.6,d:1},
+  {n:'Eris',f:'Eris is one of the biggest dwarf planets.',s:4,d:1}
 ];
 /* letter strokes in a 100x100 box, for tracing */
 function arc(cx,cy,rx,ry,a0,a1){ var p=[], n=Math.max(6,Math.round(Math.abs(a1-a0)/12)); for(var i=0;i<=n;i++){ var a=(a0+(a1-a0)*i/n)*Math.PI/180; p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)]); } return p; }
@@ -261,15 +271,16 @@ function chime(){ tone(523,0,.25); tone(659,.1,.25); tone(784,.2,.4); tone(1046,
 function boop(){ tone(220,0,.25,'triangle'); }
 function pip(n){ tone(440+n*60,0,.18,'triangle'); }
 /* voice: recorded clips of a natural voice, one per sentence; falls back to the iPad's own voice */
-var CLIPS = {"a":0,"a is for apple":1,"a l i e n":2,"alien":3,"all the planets go around the sun":4,"and l is for logan":5,"b":6,"b a l l":7,"b e d":8,"b e e":9,"b is for banana":10,"b u s":11,"ball":12,"bed":13,"bee":14,"blast off":15,"box ends with x":16,"bus":17,"c":18,"c a k e":19,"c a r":20,"c a t":21,"c is for cat":22,"c o w":23,"cake":24,"car":25,"cat":26,"ceres":27,"ceres has shiny white spots made of salt":28,"ceres is a dwarf planet in the asteroid belt":29,"cow":30,"d":31,"d is for dog":32,"d o g":33,"dog":34,"e":35,"e a r t h":36,"e is for elephant":37,"earth":38,"earth has water trees and people":39,"earth is our home":40,"eight":41,"eight aliens":42,"eight apples":43,"eight balloons":44,"eight cars":45,"eight earths":46,"eight fish":47,"eight flowers":48,"eight ladybugs":49,"eight moons":50,"eight rockets":51,"eight stars":52,"eight turtles":53,"eleven":54,"eris":55,"eris is one of the biggest dwarf planets":56,"eris is so far away one year there is 559 earth years":57,"f":58,"f i s h":59,"f is for fish":60,"find black":61,"find blue":62,"find brown":63,"find ceres":64,"find earth":65,"find eris":66,"find green":67,"find haumea":68,"find jupiter":69,"find makemake":70,"find mars":71,"find mercury":72,"find neptune":73,"find orange":74,"find pink":75,"find pluto":76,"find purple":77,"find red":78,"find saturn":79,"find sun":80,"find the alien":81,"find the ball":82,"find the bed":83,"find the bee":84,"find the bus":85,"find the cake":86,"find the car":87,"find the cat":88,"find the circle":89,"find the cow":90,"find the diamond":91,"find the dog":92,"find the earth":93,"find the fish":94,"find the hat":95,"find the heart":96,"find the logan":97,"find the moon":98,"find the one after ceres":99,"find the one after earth":100,"find the one after eris":101,"find the one after haumea":102,"find the one after jupiter":103,"find the one after makemake":104,"find the one after mars":105,"find the one after mercury":106,"find the one after neptune":107,"find the one after pluto":108,"find the one after saturn":109,"find the one after sun":110,"find the one after the sun":111,"find the one after uranus":112,"find the one after venus":113,"find the oval":114,"find the pig":115,"find the rectangle":116,"find the rocket":117,"find the square":118,"find the star":119,"find the sun":120,"find the tree":121,"find the triangle":122,"find uranus":123,"find venus":124,"find white":125,"find yellow":126,"fish":127,"five":128,"five aliens":129,"five apples":130,"five balloons":131,"five cars":132,"five earths":133,"five fish":134,"five flowers":135,"five ladybugs":136,"five moons":137,"five rockets":138,"five stars":139,"five turtles":140,"four":141,"four aliens":142,"four apples":143,"four balloons":144,"four cars":145,"four earths":146,"four fish":147,"four flowers":148,"four ladybugs":149,"four moons":150,"four rockets":151,"four stars":152,"four turtles":153,"g":154,"g is for grapes":155,"great counting":156,"great job logan":157,"h":158,"h a t":159,"h is for house":160,"hat":161,"haumea":162,"haumea has two tiny moons":163,"haumea is a dwarf planet shaped like an egg because it spins so fast":164,"hooray":165,"i":166,"i is for ice cream":167,"it is a giant storm":168,"it keeps us warm":169,"j":170,"j is for jeans":171,"jupiter":172,"jupiter has a big red spot":173,"jupiter is the biggest planet of all":174,"k":175,"k is for key":176,"l":177,"l is for lion":178,"l o g a n":179,"let's write your name logan":180,"logan":181,"m":182,"m is for monkey":183,"m o o n":184,"makemake":185,"makemake is a reddish dwarf planet far past neptune":186,"makemake was found just after easter":187,"mars":188,"mars has giant red dust storms":189,"mars is the red planet":190,"mercury":191,"mercury is the closest planet to the sun":192,"mercury is the smallest planet":193,"mercury venus earth mars ceres jupiter saturn uranus neptune pluto haumea makemake eris":194,"moon":195,"n":196,"n is for nose":197,"neptune":198,"neptune is the farthest planet from the sun":199,"neptune is very cold and windy":200,"nine":201,"not yet":202,"now trace a":203,"now trace b":204,"now trace c":205,"now trace d":206,"now trace e":207,"now trace f":208,"now trace g":209,"now trace h":210,"now trace i":211,"now trace j":212,"now trace k":213,"now trace l":214,"now trace m":215,"now trace n":216,"now trace o":217,"now trace p":218,"now trace q":219,"now trace r":220,"now trace s":221,"now trace t":222,"now trace u":223,"now trace v":224,"now trace w":225,"now trace x":226,"now trace y":227,"now trace z":228,"o":229,"o is for octopus":230,"one":231,"one alien":232,"one apple":233,"one balloon":234,"one car":235,"one earth":236,"one fish":237,"one flower":238,"one ladybug":239,"one moon":240,"one rocket":241,"one star":242,"one turtle":243,"out of this world":244,"p":245,"p i g":246,"p is for pig":247,"pick a game logan":248,"pig":249,"pluto":250,"pluto is a dwarf planet with a big heart on it":251,"pluto is very far away and very cold":252,"q":253,"q is for queen":254,"r":255,"r is for rabbit":256,"r o c k e t":257,"rocket":258,"s":259,"s is for star":260,"s t a r":261,"s u n":262,"saturn":263,"saturn has beautiful rings":264,"saturn's rings are made of ice and rock":265,"seven":266,"seven aliens":267,"seven apples":268,"seven balloons":269,"seven cars":270,"seven earths":271,"seven fish":272,"seven flowers":273,"seven ladybugs":274,"seven moons":275,"seven rockets":276,"seven stars":277,"seven turtles":278,"six":279,"six aliens":280,"six apples":281,"six balloons":282,"six cars":283,"six earths":284,"six fish":285,"six flowers":286,"six ladybugs":287,"six moons":288,"six rockets":289,"six stars":290,"six turtles":291,"star":292,"start with the one next to the sun":293,"start with the planet next to it":294,"sun":295,"super":296,"t":297,"t is for tree":298,"t r e e":299,"tap a planet logan and the rocket will fly there":300,"tap an animal":301,"tap and count the aliens":302,"tap and count the apples":303,"tap and count the balloons":304,"tap and count the cars":305,"tap and count the earths":306,"tap and count the fish":307,"tap and count the flowers":308,"tap and count the ladybugs":309,"tap and count the moons":310,"tap and count the rockets":311,"tap and count the stars":312,"tap and count the turtles":313,"tap the planets in order":314,"ten":315,"that is alien":316,"that is ball":317,"that is bed":318,"that is bee":319,"that is black":320,"that is blue":321,"that is brown":322,"that is bus":323,"that is cake":324,"that is car":325,"that is cat":326,"that is ceres":327,"that is cow":328,"that is dog":329,"that is earth":330,"that is eris":331,"that is fish":332,"that is green":333,"that is hat":334,"that is haumea":335,"that is jupiter":336,"that is logan":337,"that is makemake":338,"that is mars":339,"that is mercury":340,"that is moon":341,"that is neptune":342,"that is orange":343,"that is pig":344,"that is pink":345,"that is pluto":346,"that is purple":347,"that is red":348,"that is rocket":349,"that is saturn":350,"that is star":351,"that is sun":352,"that is the circle":353,"that is the diamond":354,"that is the heart":355,"that is the oval":356,"that is the rectangle":357,"that is the square":358,"that is the star":359,"that is the sun":360,"that is the triangle":361,"that is tree":362,"that is uranus":363,"that is venus":364,"that is white":365,"that is yellow":366,"that's you":367,"the bee says buzz":368,"the cat says meow":369,"the chicken says cluck cluck":370,"the cow says moo":371,"the dog says woof woof":372,"the elephant says toot toot":373,"the frog says ribbit":374,"the horse says neigh":375,"the lion says roar":376,"the monkey says ooh ooh ah ah":377,"the pig says oink oink":378,"the sheep says baa":379,"the sun is a giant star":380,"thirteen":381,"this word says alien":382,"this word says ball":383,"this word says bed":384,"this word says bee":385,"this word says bus":386,"this word says cake":387,"this word says car":388,"this word says cat":389,"this word says cow":390,"this word says dog":391,"this word says earth":392,"this word says fish":393,"this word says hat":394,"this word says logan":395,"this word says moon":396,"this word says pig":397,"this word says rocket":398,"this word says star":399,"this word says sun":400,"this word says tree":401,"three":402,"three aliens":403,"three apples":404,"three balloons":405,"three cars":406,"three earths":407,"three fish":408,"three flowers":409,"three ladybugs":410,"three moons":411,"three rockets":412,"three stars":413,"three turtles":414,"trace the letter a":415,"trace the letter b":416,"trace the letter c":417,"trace the letter d":418,"trace the letter e":419,"trace the letter f":420,"trace the letter g":421,"trace the letter h":422,"trace the letter i":423,"trace the letter j":424,"trace the letter k":425,"trace the letter l":426,"trace the letter m":427,"trace the letter n":428,"trace the letter o":429,"trace the letter p":430,"trace the letter q":431,"trace the letter r":432,"trace the letter s":433,"trace the letter t":434,"trace the letter u":435,"trace the letter v":436,"trace the letter w":437,"trace the letter x":438,"trace the letter y":439,"trace the letter z":440,"tree":441,"twelve":442,"two":443,"two aliens":444,"two apples":445,"two balloons":446,"two cars":447,"two earths":448,"two fish":449,"two flowers":450,"two ladybugs":451,"two moons":452,"two rockets":453,"two stars":454,"two turtles":455,"u":456,"u is for umbrella":457,"uranus":458,"uranus is bluegreen and icy":459,"uranus spins on its side":460,"v":461,"v is for violin":462,"venus":463,"venus is the hottest planet":464,"venus is very bright in the night sky":465,"w":466,"w is for whale":467,"x":468,"y":469,"y is for yellow":470,"yay":471,"you did it":472,"you did it logan":473,"you read alien":474,"you read ball":475,"you read bed":476,"you read bee":477,"you read bus":478,"you read cake":479,"you read car":480,"you read cat":481,"you read cow":482,"you read dog":483,"you read earth":484,"you read fish":485,"you read hat":486,"you read logan":487,"you read moon":488,"you read pig":489,"you read rocket":490,"you read star":491,"you read sun":492,"you read tree":493,"you traced a":494,"you traced b":495,"you traced c":496,"you traced d":497,"you traced e":498,"you traced f":499,"you traced g":500,"you traced h":501,"you traced i":502,"you traced j":503,"you traced k":504,"you traced l":505,"you traced m":506,"you traced n":507,"you traced o":508,"you traced p":509,"you traced q":510,"you traced r":511,"you traced s":512,"you traced t":513,"you traced u":514,"you traced v":515,"you traced w":516,"you traced x":517,"you traced y":518,"you traced z":519,"you visited the whole solar system logan":520,"you wrote your name":521,"z":522,"z is for zigzag":523};
-var vcache = {}, vtoken = 0, vsrcs = [], best = null;
+var CLIPS = {"a":0,"a is for apple":1,"a l i e n":2,"alien":3,"all the planets go around the sun":4,"and l is for logan":5,"b":6,"b a l l":7,"b e d":8,"b e e":9,"b is for banana":10,"b u s":11,"ball":12,"bed":13,"bee":14,"blast off":15,"box ends with x":16,"bus":17,"c":18,"c a k e":19,"c a r":20,"c a t":21,"c is for cat":22,"c o w":23,"cake":24,"car":25,"cat":26,"ceres":27,"ceres has shiny white spots made of salt":28,"ceres is a dwarf planet in the asteroid belt":29,"cow":30,"d":31,"d is for dog":32,"d o g":33,"dog":34,"dwarf planets are off":35,"dwarf planets are on":36,"e":37,"e a r t h":38,"e is for elephant":39,"earth":40,"earth has water trees and people":41,"earth is our home":42,"eight":43,"eight aliens":44,"eight apples":45,"eight balloons":46,"eight cars":47,"eight earths":48,"eight fish":49,"eight flowers":50,"eight ladybugs":51,"eight moons":52,"eight rockets":53,"eight stars":54,"eight turtles":55,"eleven":56,"eris":57,"eris is one of the biggest dwarf planets":58,"eris is so far away one year there is 559 earth years":59,"f":60,"f i s h":61,"f is for fish":62,"find black":63,"find blue":64,"find brown":65,"find ceres":66,"find earth":67,"find eris":68,"find green":69,"find haumea":70,"find jupiter":71,"find makemake":72,"find mars":73,"find mercury":74,"find neptune":75,"find orange":76,"find pink":77,"find pluto":78,"find purple":79,"find red":80,"find saturn":81,"find sun":82,"find the alien":83,"find the ball":84,"find the bed":85,"find the bee":86,"find the bus":87,"find the cake":88,"find the car":89,"find the cat":90,"find the circle":91,"find the cow":92,"find the diamond":93,"find the dog":94,"find the earth":95,"find the fish":96,"find the hat":97,"find the heart":98,"find the logan":99,"find the moon":100,"find the one after ceres":101,"find the one after earth":102,"find the one after eris":103,"find the one after haumea":104,"find the one after jupiter":105,"find the one after makemake":106,"find the one after mars":107,"find the one after mercury":108,"find the one after neptune":109,"find the one after pluto":110,"find the one after saturn":111,"find the one after sun":112,"find the one after the sun":113,"find the one after uranus":114,"find the one after venus":115,"find the oval":116,"find the pig":117,"find the rectangle":118,"find the rocket":119,"find the square":120,"find the star":121,"find the sun":122,"find the tree":123,"find the triangle":124,"find uranus":125,"find venus":126,"find white":127,"find yellow":128,"fish":129,"five":130,"five aliens":131,"five apples":132,"five balloons":133,"five cars":134,"five earths":135,"five fish":136,"five flowers":137,"five ladybugs":138,"five moons":139,"five rockets":140,"five stars":141,"five turtles":142,"four":143,"four aliens":144,"four apples":145,"four balloons":146,"four cars":147,"four earths":148,"four fish":149,"four flowers":150,"four ladybugs":151,"four moons":152,"four rockets":153,"four stars":154,"four turtles":155,"g":156,"g is for grapes":157,"great counting":158,"great job logan":159,"h":160,"h a t":161,"h is for house":162,"hat":163,"haumea":164,"haumea has two tiny moons":165,"haumea is a dwarf planet shaped like an egg because it spins so fast":166,"hooray":167,"i":168,"i is for ice cream":169,"it is a giant storm":170,"it keeps us warm":171,"j":172,"j is for jeans":173,"jupiter":174,"jupiter has a big red spot":175,"jupiter is the biggest planet of all":176,"k":177,"k is for key":178,"l":179,"l is for lion":180,"l o g a n":181,"let's write your name logan":182,"logan":183,"m":184,"m is for monkey":185,"m o o n":186,"makemake":187,"makemake is a reddish dwarf planet far past neptune":188,"makemake was found just after easter":189,"mars":190,"mars has giant red dust storms":191,"mars is the red planet":192,"mercury":193,"mercury is the closest planet to the sun":194,"mercury is the smallest planet":195,"mercury venus earth mars ceres jupiter saturn uranus neptune pluto haumea makemake eris":196,"mercury venus earth mars jupiter saturn uranus neptune":197,"moon":198,"n":199,"n is for nose":200,"neptune":201,"neptune is the farthest planet from the sun":202,"neptune is very cold and windy":203,"nine":204,"not yet":205,"now trace a":206,"now trace b":207,"now trace c":208,"now trace d":209,"now trace e":210,"now trace f":211,"now trace g":212,"now trace h":213,"now trace i":214,"now trace j":215,"now trace k":216,"now trace l":217,"now trace m":218,"now trace n":219,"now trace o":220,"now trace p":221,"now trace q":222,"now trace r":223,"now trace s":224,"now trace t":225,"now trace u":226,"now trace v":227,"now trace w":228,"now trace x":229,"now trace y":230,"now trace z":231,"o":232,"o is for octopus":233,"one":234,"one alien":235,"one apple":236,"one balloon":237,"one car":238,"one earth":239,"one fish":240,"one flower":241,"one ladybug":242,"one moon":243,"one rocket":244,"one star":245,"one turtle":246,"out of this world":247,"p":248,"p i g":249,"p is for pig":250,"pick a game logan":251,"pig":252,"pluto":253,"pluto is a dwarf planet with a big heart on it":254,"pluto is very far away and very cold":255,"q":256,"q is for queen":257,"r":258,"r is for rabbit":259,"r o c k e t":260,"rocket":261,"s":262,"s is for star":263,"s t a r":264,"s u n":265,"saturn":266,"saturn has beautiful rings":267,"saturn's rings are made of ice and rock":268,"seven":269,"seven aliens":270,"seven apples":271,"seven balloons":272,"seven cars":273,"seven earths":274,"seven fish":275,"seven flowers":276,"seven ladybugs":277,"seven moons":278,"seven rockets":279,"seven stars":280,"seven turtles":281,"six":282,"six aliens":283,"six apples":284,"six balloons":285,"six cars":286,"six earths":287,"six fish":288,"six flowers":289,"six ladybugs":290,"six moons":291,"six rockets":292,"six stars":293,"six turtles":294,"star":295,"start with the one next to the sun":296,"start with the planet next to it":297,"sun":298,"super":299,"t":300,"t is for tree":301,"t r e e":302,"tap a planet logan and the rocket will fly there":303,"tap an animal":304,"tap and count the aliens":305,"tap and count the apples":306,"tap and count the balloons":307,"tap and count the cars":308,"tap and count the earths":309,"tap and count the fish":310,"tap and count the flowers":311,"tap and count the ladybugs":312,"tap and count the moons":313,"tap and count the rockets":314,"tap and count the stars":315,"tap and count the turtles":316,"tap the planets in order":317,"ten":318,"that is alien":319,"that is ball":320,"that is bed":321,"that is bee":322,"that is black":323,"that is blue":324,"that is brown":325,"that is bus":326,"that is cake":327,"that is car":328,"that is cat":329,"that is ceres":330,"that is cow":331,"that is dog":332,"that is earth":333,"that is eris":334,"that is fish":335,"that is green":336,"that is hat":337,"that is haumea":338,"that is jupiter":339,"that is logan":340,"that is makemake":341,"that is mars":342,"that is mercury":343,"that is moon":344,"that is neptune":345,"that is orange":346,"that is pig":347,"that is pink":348,"that is pluto":349,"that is purple":350,"that is red":351,"that is rocket":352,"that is saturn":353,"that is star":354,"that is sun":355,"that is the circle":356,"that is the diamond":357,"that is the heart":358,"that is the oval":359,"that is the rectangle":360,"that is the square":361,"that is the star":362,"that is the sun":363,"that is the triangle":364,"that is tree":365,"that is uranus":366,"that is venus":367,"that is white":368,"that is yellow":369,"that's you":370,"the bee says buzz":371,"the cat says meow":372,"the chicken says cluck cluck":373,"the cow says moo":374,"the dog says woof woof":375,"the elephant says toot toot":376,"the frog says ribbit":377,"the horse says neigh":378,"the lion says roar":379,"the monkey says ooh ooh ah ah":380,"the pig says oink oink":381,"the sheep says baa":382,"the sun is a giant star":383,"thirteen":384,"this word says alien":385,"this word says ball":386,"this word says bed":387,"this word says bee":388,"this word says bus":389,"this word says cake":390,"this word says car":391,"this word says cat":392,"this word says cow":393,"this word says dog":394,"this word says earth":395,"this word says fish":396,"this word says hat":397,"this word says logan":398,"this word says moon":399,"this word says pig":400,"this word says rocket":401,"this word says star":402,"this word says sun":403,"this word says tree":404,"three":405,"three aliens":406,"three apples":407,"three balloons":408,"three cars":409,"three earths":410,"three fish":411,"three flowers":412,"three ladybugs":413,"three moons":414,"three rockets":415,"three stars":416,"three turtles":417,"trace the letter a":418,"trace the letter b":419,"trace the letter c":420,"trace the letter d":421,"trace the letter e":422,"trace the letter f":423,"trace the letter g":424,"trace the letter h":425,"trace the letter i":426,"trace the letter j":427,"trace the letter k":428,"trace the letter l":429,"trace the letter m":430,"trace the letter n":431,"trace the letter o":432,"trace the letter p":433,"trace the letter q":434,"trace the letter r":435,"trace the letter s":436,"trace the letter t":437,"trace the letter u":438,"trace the letter v":439,"trace the letter w":440,"trace the letter x":441,"trace the letter y":442,"trace the letter z":443,"tree":444,"twelve":445,"two":446,"two aliens":447,"two apples":448,"two balloons":449,"two cars":450,"two earths":451,"two fish":452,"two flowers":453,"two ladybugs":454,"two moons":455,"two rockets":456,"two stars":457,"two turtles":458,"u":459,"u is for umbrella":460,"uranus":461,"uranus is bluegreen and icy":462,"uranus spins on its side":463,"v":464,"v is for violin":465,"venus":466,"venus is the hottest planet":467,"venus is very bright in the night sky":468,"w":469,"w is for whale":470,"x":471,"y":472,"y is for yellow":473,"yay":474,"you did it":475,"you did it logan":476,"you read alien":477,"you read ball":478,"you read bed":479,"you read bee":480,"you read bus":481,"you read cake":482,"you read car":483,"you read cat":484,"you read cow":485,"you read dog":486,"you read earth":487,"you read fish":488,"you read hat":489,"you read logan":490,"you read moon":491,"you read pig":492,"you read rocket":493,"you read star":494,"you read sun":495,"you read tree":496,"you traced a":497,"you traced b":498,"you traced c":499,"you traced d":500,"you traced e":501,"you traced f":502,"you traced g":503,"you traced h":504,"you traced i":505,"you traced j":506,"you traced k":507,"you traced l":508,"you traced m":509,"you traced n":510,"you traced o":511,"you traced p":512,"you traced q":513,"you traced r":514,"you traced s":515,"you traced t":516,"you traced u":517,"you traced v":518,"you traced w":519,"you traced x":520,"you traced y":521,"you traced z":522,"you visited the whole solar system logan":523,"you wrote your name":524,"z":525,"z is for zigzag":526};
+var vcache = {}, vtoken = 0, vsrcs = [], best = null, vEnd = 0;
 function vkey(s){ return s.toLowerCase().replace(/\u2019/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/ +/g,' ').replace(/^ | $/g,''); }
 function vload(id, cb){
-  if(vcache[id]) return cb(vcache[id]);
+  var ck = (state.voice||'heart')+id;
+  if(vcache[ck]) return cb(vcache[ck]);
   try{
-    var x = new XMLHttpRequest(); x.open('GET', 'voice/'+id+'.mp3', true); x.responseType = 'arraybuffer';
+    var x = new XMLHttpRequest(); x.open('GET', 'voice/'+(state.voice||'heart')+'/'+id+'.mp3', true); x.responseType = 'arraybuffer';
     x.onload = function(){ if(x.status && x.status!==200) return cb(null);
-      try{ ac.decodeAudioData(x.response, function(b){ vcache[id]=b; cb(b); }, function(){ cb(null); }); }catch(e){ cb(null); } };
+      try{ ac.decodeAudioData(x.response, function(b){ vcache[ck]=b; cb(b); }, function(){ cb(null); }); }catch(e){ cb(null); } };
     x.onerror = function(){ cb(null); };
     x.send();
   }catch(e){ cb(null); }
@@ -288,12 +299,16 @@ function robot(text){
     var u = new SpeechSynthesisUtterance(text);
     if(best) u.voice = best;
     u.rate = 0.9; u.pitch = 1.05; u.lang = 'en-US';
+    vEnd = +new Date() + text.length*80;
     s.speak(u);
   }catch(e){}
 }
+/* speak once the current line has finished, so lines aren't cut off */
+function sayAfter(text, min){ var t = vtoken; later(function(){ if(t!==vtoken) return; var w = vEnd - (+new Date()); if(w > 0) later(function(){ say(text); }, w+150); else say(text); }, min||0); }
 function say(text){
   hush();
-  if(!text) return;
+  vEnd = +new Date() + 400;
+  if(!text || state.voice==='off') return;
   var parts = text.match(/[^.!?]+[.!?]*/g) || [], ids = [], i;
   for(i=0;i<parts.length;i++){ var k = vkey(parts[i]); if(!k) continue; if(!(k in CLIPS)){ ids = null; break; } ids.push(CLIPS[k]); }
   if(!ac || !ids || !ids.length) return robot(text);
@@ -315,6 +330,7 @@ function play(bufs){
     src.start ? src.start(at) : src.noteOn(at); vsrcs.push(src);
     at += bufs[i].duration + 0.06;
   }
+  vEnd = +new Date() + (at - ac.currentTime)*1000;
 }
 
 /* ---------- rewards ---------- */
@@ -348,8 +364,9 @@ function show(screen){
   $('home').className = screen==='home' ? '' : 'on';
   $('ring').style.display = screen==='home' ? 'block' : 'none';
   var g=null; for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===screen) g=GAMES[i];
-  $('title').innerHTML = g ? g.lab : NAME+'\u2019s space games';
-  ({trace:traceScreen, read:readGame, planets:planetScreen, home:homeScreen, colors:colorGame, shapes:shapeGame, letters:letterScreen, count:countGame, animals:animalScreen})[screen]();
+  $('title').innerHTML = g ? g.lab : (screen==='settings' ? 'Settings' : NAME+'\u2019s space games');
+  $('gear').className = screen==='home' ? 'on' : '';
+  ({settings:settingsScreen, trace:traceScreen, read:readGame, planets:planetScreen, home:homeScreen, colors:colorGame, shapes:shapeGame, letters:letterScreen, count:countGame, animals:animalScreen})[screen]();
   save();
 }
 function homeScreen(){
@@ -377,7 +394,7 @@ function findGame(kind){
     for(i=0;i<names.length;i++) h+='<button class="pick" data-act="pick" data-v="'+names[i]+'"><svg viewBox="0 0 100 100" fill="'+fills[i]+'">'+SHAPES[names[i]]+'</svg></button>';
   }
   stage.innerHTML = '<div class="ask"><button data-act="again">'+speaker()+round.prompt+'</button></div><div class="picks row">'+h+'</div>';
-  later(function(){ say(round.prompt); }, 350);
+  sayAfter(round.prompt, 350);
 }
 function colorGame(){ findGame('colors'); }
 function shapeGame(){ findGame('shapes'); }
@@ -395,6 +412,17 @@ function onPick(el){
     anim(el,'wig'); boop();
     say('That is '+noun+'. '+round.prompt);
   }
+}
+
+/* settings for grown-ups: voice and dwarf planets */
+var VOICES = [['heart','Heart','warm'],['bella','Bella','bright'],['michael','Michael','a man\u2019s voice'],['emma','Emma','British'],['off','Off','no talking']];
+function settingsScreen(){
+  var h = '<div class="set"><h2>Voice</h2>', v = state.voice||'heart', i;
+  for(i=0;i<VOICES.length;i++) h += '<button data-act="voice" data-v="'+VOICES[i][0]+'"'+(v===VOICES[i][0]?' class="on"':'')+'>'+VOICES[i][1]+'</button>';
+  var dw = state.dwarfs !== false;
+  h += '<p>'+VOICES[(function(){ for(var j=0;j<VOICES.length;j++) if(VOICES[j][0]===v) return j; return 0; })()][2]+'</p>';
+  h += '<h2>Dwarf planets in the Planets game</h2><button data-act="dwset" data-v="on"'+(dw?' class="on"':'')+'>On</button><button data-act="dwset" data-v="off"'+(dw?'':' class="on"')+'>Off</button>';
+  stage.innerHTML = h+'</div>';
 }
 
 /* tracing: his name first, then A to Z */
@@ -419,7 +447,7 @@ function traceScreen(){
   drawGuide();
   var p = inName ? (i===0 ? 'Let\u2019s write your name, '+NAME+'! Trace the letter '+ch+'.' : 'Now trace '+ch+'.') : 'Trace the letter '+ch+'.';
   round = {prompt:p};
-  later(function(){ say(p); }, 350);
+  sayAfter(p, 350);
 }
 function drawGuide(){
   var c = tr.cx, k = tr.k, st = STROKES[tr.ch], s, j;
@@ -489,7 +517,7 @@ function readGame(){
   for(var i=0;i<word.length;i++) lt += '<b>'+word.charAt(i)+'</b>';
   var h=''; for(i=0;i<opts.length;i++) h+='<button class="pick" data-act="rpick" data-v="'+opts[i][0]+'"><span class="em">'+opts[i][1]+'</span></button>';
   stage.innerHTML = '<div class="word"><button data-act="word">'+lt+'</button></div><div class="picks rd row">'+h+'</div>';
-  later(function(){ say(round.prompt); }, 350);
+  sayAfter(round.prompt, 350);
 }
 function spellWord(el){
   var bs = el.getElementsByTagName('b'), w = round.answer, i = 0;
@@ -507,43 +535,62 @@ function onReadPick(el){
 }
 
 /* planets: explore with a rocket, find it, and put them in order */
-var seen = {}, pmode = 'explore', pq = null, ptap = {};
+var seen = {}, pmode = 'explore', pq = null, ptap = {}, vis = [];
 var MORE = ['All the planets go around the sun.','Mercury is the smallest planet.','Venus is very bright in the night sky.','Earth has water, trees, and people!','Mars has giant red dust storms.','Ceres has shiny white spots made of salt.','Jupiter has a big red spot. It is a giant storm!','Saturn\u2019s rings are made of ice and rock.','Uranus is blue-green and icy.','Neptune is the farthest planet from the sun.','Pluto is very far away, and very cold.','Haumea has two tiny moons.','Makemake was found just after Easter.','Eris is so far away, one year there is 559 Earth years!'];
-/* planet drawings: a surface that scrolls sideways (spins), clipped to the disc, with light and shadow on top */
-function spinG(feat, dur){
-  return '<g>'+feat+'<g transform="translate(100 0)">'+feat+'</g>'+
-    '<animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="'+dur+'s" repeatCount="indefinite"/></g>';
+/* rotation speeds are the real ones, 1 hour of planet time = 1 second (Earth turns once in 24 s) */
+/* planet drawings: shaded discs whose surface features turn like a real sphere.
+   Each feature slides across the front (fast in the middle, slow at the edges), then hides behind the planet.
+   dir 1 = west to east (left to right); -1 = backwards (Venus). ax 'y' = Uranus, which spins on its side. */
+function spinFeat(lon, lat, shape, L){
+  var k = Math.sqrt(Math.max(0, 1 - (lat/48)*(lat/48))), v = [], kt = [], i, th, x;
+  var pt = function(x, y){ x *= L.dir; return L.ax==='y' ? (y)+' '+(x) : (x)+' '+(y); };
+  for(i=0;i<=12;i++){ th = (-90 + i*15)*Math.PI/180; v.push(pt((48*k*Math.sin(th)).toFixed(1), lat)); kt.push((i/24).toFixed(4)); }
+  v.push(pt(64,lat)); kt.push('0.505'); v.push(pt(64,300)); kt.push('0.51'); v.push(pt(-64,300)); kt.push('0.99'); v.push(pt(-64,lat)); kt.push('0.995');
+  v.push(v[0]); kt.push('1');
+  var off = ((lon + 90) / 360 * L.d).toFixed(2);
+  return '<g transform="translate('+v[0]+')"><animateTransform attributeName="transform" type="translate" values="'+v.join(';')+'" keyTimes="'+kt.join(';')+'" dur="'+L.d+'s" begin="-'+off+'s" repeatCount="indefinite"/>'+shape+'</g>';
 }
 function circ(x,y,r,c,o){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
 function ell(x,y,rx,ry,c,o){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
 function band(y,h,c,o){ return '<rect x="-50" y="'+y+'" width="100" height="'+h+'" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
+function vband(x,w,c,o){ return '<rect x="'+x+'" y="-50" width="'+w+'" height="100" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>'; }
+function crater(r,c){ return circ(0,0,r,c||'#767676')+circ(-r*.2,-r*.2,r*.65,'#ababab'); }
+var HEART = '<path transform="scale(1.5)" d="M0 12C-7 7-12 3-12-3c0-4 3-7 6-7 3 0 5 2 6 4 1-2 3-4 6-4 3 0 6 3 6 7 0 6-5 10-12 15z" fill="#f4e9dc"/>';
 var LOOKS = {
-  Sun:      ['#ffc400', function(){ return circ(-20,-10,12,'#ffe066',.7)+circ(15,20,10,'#ff9d00',.6)+circ(30,-25,8,'#ffe066',.7)+circ(-35,25,9,'#ff9d00',.5)+circ(0,0,6,'#fff1a8',.6); }, 40],
-  Mercury:  ['#9e9e9e', function(){ return circ(-25,-15,9,'#7c7c7c')+circ(-23,-17,6,'#b3b3b3')+circ(10,20,12,'#7c7c7c')+circ(12,18,8,'#ababab')+circ(30,-20,6,'#7c7c7c')+circ(-10,30,5,'#7c7c7c')+circ(40,15,7,'#888'); }, 30],
-  Venus:    ['#e6bd6e', function(){ return ell(-10,-20,45,8,'#f5dca0',.8)+ell(20,0,40,7,'#d9a352',.6)+ell(-15,22,45,9,'#f5dca0',.7)+ell(25,-35,25,5,'#d9a352',.5); }, 50],
-  Earth:    ['#1f78d6', function(){ return '<path d="M-40 -30c10-8 22-6 26 4s-4 14 2 22-6 18-14 16-4-12-12-16-14-18-2-26z" fill="#3bb54a"/>'+
-              '<path d="M5 -20c8-6 22-4 26 6 3 8-6 10-4 18s10 10 4 18-16 4-18-6-14-10-12-20 0-12 4-16z" fill="#3bb54a"/><path d="M14 -8c4-2 8 0 8 4s-6 4-8 1z" fill="#c9b27a"/>'+
-              '<path d="M-48 18c6-2 10 4 8 9s-8 4-10-2z" fill="#3bb54a"/>'+ell(-20,-5,18,4,'#fff',.75)+ell(25,28,20,4,'#fff',.7)+ell(30,-30,14,3,'#fff',.7); }, 24, band(-50,9,'#fff',.9)+band(42,8,'#fff',.9)],
-  Mars:     ['#d4512a', function(){ return '<path d="M-30 -5c8-6 18-2 20 6s-10 10-18 6-8-8-2-12z" fill="#9c3a1d"/>'+ell(15,15,16,7,'#9c3a1d',.9)+ell(25,-15,9,5,'#a8442a',.8)+ell(-15,25,8,4,'#e8805a',.7); }, 26, ell(0,-46,22,7,'#fff')],
-  Ceres:    ['#8a8580', function(){ return circ(-15,-10,8,'#6f6b67')+circ(15,15,10,'#6f6b67')+circ(10,-5,3,'#fff')+circ(14,-3,1.8,'#fff')+circ(-30,20,6,'#76716c'); }, 22],
-  Jupiter:  ['#e9c9a0', function(){ return band(-40,10,'#c58a58')+band(-22,8,'#f6e5cc')+band(-12,10,'#b8784a')+band(5,6,'#f6e5cc')+band(14,9,'#c58a58')+band(30,8,'#b8784a',.8)+
-              ell(-20,-17,10,2,'#f6e5cc',.8)+ell(25,9,8,2,'#b8784a',.7)+ell(12,22,12,7,'#c8553d')+ell(12,22,7,4,'#e07a5f'); }, 30],
-  Saturn:   ['#f1d48a', function(){ return band(-40,10,'#d9b866')+band(-20,8,'#f8e4b0')+band(-6,8,'#e3c274')+band(10,10,'#d9b866',.8)+band(28,8,'#e3c274'); }, 36],
-  Uranus:   ['#8fe3ea', function(){ return band(-30,8,'#a9eef2',.8)+band(10,6,'#7bd2da',.7)+ell(20,-10,10,3,'#c5f6f8',.8); }, 30],
-  Neptune:  ['#3f63e0', function(){ return band(-30,8,'#5578ea',.8)+band(15,7,'#3150c2',.8)+ell(-10,10,11,7,'#22378f')+ell(-6,20,10,2,'#e8eeff',.9)+ell(25,-18,12,2.5,'#e8eeff',.8); }, 22],
-  Pluto:    ['#c9a27e', function(){ return '<path d="M0 30C-14 18-26 8-26-4c0-9 7-15 14-15 6 0 10 4 12 8 2-4 6-8 12-8 7 0 14 6 14 15 0 12-12 22-26 34z" fill="#f4e9dc"/>'+ell(-38,-5,10,20,'#6b4a3a')+ell(36,25,9,6,'#8c6a52'); }, 28],
-  Haumea:   ['#ebe7e1', function(){ return ell(15,-5,9,6,'#b5524a',.85)+ell(-20,10,10,4,'#d8d2ca'); }, 12],
-  Makemake: ['#b5694a', function(){ return ell(-15,-12,14,7,'#d08a68')+ell(18,14,12,6,'#8f4c33')+circ(25,-20,5,'#d08a68'); }, 26],
-  Eris:     ['#e6e9ee', function(){ return ell(-15,-10,12,6,'#c9ced6')+ell(20,15,10,5,'#c9ced6')+circ(5,-25,4,'#d4d9e0'); }, 26]
+  Sun:      {c:'#ffc400', d:609, dir:1, f:[[-60,-15,circ(0,0,12,'#ffe066',.7)],[20,18,circ(0,0,10,'#ff9d00',.6)],[90,-25,circ(0,0,8,'#ffe066',.7)],[150,20,circ(0,0,9,'#ff9d00',.5)],[-140,5,circ(0,0,7,'#fff1a8',.6)]]},
+  Mercury:  {c:'#9e9e9e', d:1408, dir:1, f:[[-60,-15,crater(9)],[10,18,crater(12)],[80,-20,crater(6)],[140,28,crater(7)],[-150,0,crater(10)],[-110,30,crater(5)]]},
+  Venus:    {c:'#e6bd6e', d:5832, dir:-1, st:ell(0,-20,50,7,'#f5dca0',.6)+ell(0,22,50,8,'#f5dca0',.5),
+             f:[[-40,-8,ell(0,0,22,5,'#f5dca0',.8)],[60,6,ell(0,0,20,5,'#d9a352',.6)],[150,-30,ell(0,0,16,4,'#d9a352',.5)],[-130,30,ell(0,0,18,4,'#f5dca0',.7)]]},
+  Earth:    {c:'#1f78d6', d:23.9, dir:1, st:band(-50,8,'#fff',.95)+band(43,7,'#fff',.95),
+             f:[[-80,-6,ell(0,-10,11,13,'#3bb54a')+ell(5,14,7,13,'#3bb54a')],[10,-4,ell(0,-14,10,7,'#3bb54a')+ell(3,6,11,14,'#3bb54a')+ell(4,4,4,6,'#c9b27a')],
+                [80,-12,ell(0,0,20,11,'#3bb54a')+ell(-6,-2,6,4,'#c9b27a')],[130,24,ell(0,0,9,6,'#c9862a')],
+                [-30,-24,ell(0,0,16,4,'#fff',.8)],[50,16,ell(0,0,18,4,'#fff',.75)],[170,-8,ell(0,0,14,3,'#fff',.8)],[-140,28,ell(0,0,15,3,'#fff',.7)]]},
+  Mars:     {c:'#d4512a', d:24.6, dir:1, st:ell(0,-46,22,7,'#fff'),
+             f:[[-50,-4,ell(0,0,14,8,'#9c3a1d')],[30,14,ell(0,0,16,7,'#9c3a1d',.9)],[100,-14,ell(0,0,9,5,'#a8442a',.8)],[170,22,ell(0,0,10,5,'#e8805a',.7)],[-120,10,ell(0,0,12,6,'#9c3a1d',.8)]]},
+  Ceres:    {c:'#8a8580', d:9.1, dir:1, f:[[-50,-10,crater(8,'#6f6b67')],[40,14,crater(10,'#6f6b67')],[0,-4,circ(0,0,3,'#fff')+circ(4,2,1.8,'#fff')],[140,-20,crater(7,'#6f6b67')],[-140,22,crater(6,'#6f6b67')]]},
+  Jupiter:  {c:'#e9c9a0', d:9.9, dir:1, st:band(-40,10,'#c58a58')+band(-22,8,'#f6e5cc')+band(-12,10,'#b8784a')+band(5,6,'#f6e5cc')+band(14,9,'#c58a58')+band(30,8,'#b8784a',.8),
+             f:[[20,22,ell(0,0,12,7,'#c8553d')+ell(0,0,7,4,'#e07a5f')],[-60,-17,ell(0,0,8,2,'#f6e5cc',.9)],[110,9,ell(0,0,8,2,'#b8784a',.8)],[-150,-34,ell(0,0,7,2.5,'#f6e5cc',.9)],[170,26,ell(0,0,5,2,'#f6e5cc')]]},
+  Saturn:   {c:'#f1d48a', d:10.7, dir:1, st:band(-40,10,'#d9b866')+band(-20,8,'#f8e4b0')+band(-6,8,'#e3c274')+band(10,10,'#d9b866',.8)+band(28,8,'#e3c274'),
+             f:[[-30,-24,ell(0,0,6,2.5,'#fff7dc',.9)],[120,18,ell(0,0,7,2,'#f8e4b0')]]},
+  Uranus:   {c:'#8fe3ea', d:17.2, dir:-1, ax:'y', st:vband(-30,8,'#a9eef2',.8)+vband(10,6,'#7bd2da',.7),
+             f:[[0,-14,ell(0,0,3,10,'#c5f6f8',.9)],[150,18,ell(0,0,2.5,8,'#c5f6f8',.8)]]},
+  Neptune:  {c:'#3f63e0', d:16.1, dir:1, st:band(-30,8,'#5578ea',.8)+band(15,7,'#3150c2',.8),
+             f:[[-20,10,ell(0,0,11,7,'#22378f')+ell(4,10,10,2,'#e8eeff',.9)],[80,-18,ell(0,0,12,2.5,'#e8eeff',.85)],[-130,24,ell(0,0,6,3,'#22378f')]]},
+  Pluto:    {c:'#c9a27e', d:153.3, dir:-1, f:[[10,4,HEART],[-80,-4,ell(0,0,12,20,'#6b4a3a')],[100,22,ell(0,0,9,6,'#8c6a52')],[-160,-18,ell(0,0,10,6,'#8c6a52')]]},
+  Haumea:   {c:'#ebe7e1', d:3.9, dir:1, f:[[20,-5,ell(0,0,9,6,'#b5524a',.85)],[-120,10,ell(0,0,10,4,'#d8d2ca')]]},
+  Makemake: {c:'#b5694a', d:22.8, dir:1, f:[[-40,-12,ell(0,0,14,7,'#d08a68')],[40,14,ell(0,0,12,6,'#8f4c33')],[130,-20,circ(0,0,5,'#d08a68')],[-140,20,ell(0,0,10,5,'#8f4c33')]]},
+  Eris:     {c:'#e6e9ee', d:378.9, dir:1, f:[[-40,-10,ell(0,0,12,6,'#c9ced6')],[50,15,ell(0,0,10,5,'#c9ced6')],[150,-25,circ(0,0,4,'#d4d9e0')],[-150,20,ell(0,0,8,4,'#c9ced6')]]}
 };
 function planetSvg(p){
-  var L = LOOKS[p.n], id = 'pl'+p.n, egg = p.n==='Haumea';
+  var L = LOOKS[p.n], id = 'pl'+p.n, egg = p.n==='Haumea', f = '', i;
+  for(i=0;i<L.f.length;i++) f += spinFeat(L.f[i][0], L.f[i][1], L.f[i][2], L);
   var shape = egg ? '<ellipse cx="0" cy="0" rx="48" ry="30"/>' : '<circle cx="0" cy="0" r="48"/>';
   var body = '<defs><clipPath id="'+id+'c">'+shape+'</clipPath>'+
     '<radialGradient id="'+id+'g" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="'+(p.n==='Sun'?'.15':'.6')+'"/></radialGradient></defs>'+
-    '<g clip-path="url(#'+id+'c)"><rect x="-50" y="-50" width="100" height="100" fill="'+L[0]+'"/>'+spinG(L[1](), L[2])+(L[3]||'')+'</g>'+
+    '<g clip-path="url(#'+id+'c)"><rect x="-50" y="-50" width="100" height="100" fill="'+L.c+'"/>'+(L.st||'')+f+'</g>'+
     shape.replace('/>',' fill="url(#'+id+'g)"/>');
-  if(egg) body = '<g>'+body+'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/></g>';
+  /* Haumea is a fast-spinning egg: it looks long, then short, twice each turn */
+  if(egg) body = '<g>'+body+'<animateTransform attributeName="transform" type="scale" values="1 1;0.62 1;1 1" dur="1.95s" repeatCount="indefinite"/></g>';
   if(p.ring){
     var r = 'stroke-width="6" fill="none"';
     return '<svg class="pv" viewBox="-90 -60 180 120" style="left:-40%;top:-10%;width:180%;height:120%"><g transform="rotate(-14)">'+
@@ -555,41 +602,47 @@ function planetSvg(p){
 function planetScreen(){
   var W = stage.clientWidth, H = stage.clientHeight, vm = Math.min(window.innerWidth, window.innerHeight)/100;
   var h = '<div class="modes">', M = [['explore','Explore'],['find','Find it'],['order','In order']], i;
+  var dwOn = state.dwarfs !== false;
   for(i=0;i<M.length;i++) h += '<button data-act="pmode" data-v="'+M[i][0]+'"'+(pmode===M[i][0]?' class="on"':'')+'>'+M[i][1]+'</button>';
-  h += '</div><div id="sol">';
-  var gap = 2.5*vm, cy = H*0.47, sunD = 60*vm, list = [], portrait = H > W;
-  for(i=1;i<PLANETS.length;i++) list.push(i);
-  if(pmode==='order') list = shuffle(list);
-  var rows = portrait ? [list.slice(0,5),list.slice(5,9),list.slice(9)] : [list.slice(0,7),list.slice(7)];
-  var top0 = 12*vm, bot0 = H - 21*vm, rowH = (bot0-top0)/rows.length, rowY = [];
-  for(i=0;i<rows.length;i++) rowY.push((top0 + rowH*(i+.5))/H);
-  var maxD = rowH - 16*vm;
+  h += '<button data-act="dwarfs" class="dw'+(dwOn?' on':'')+'">Dwarf planets: '+(dwOn?'on':'off')+'</button></div><div id="sol">';
+  var gap = 2.5*vm, cy = H*0.47, sunD = 60*vm, portrait = H > W;
+  /* rows: inner worlds, the giant planets, the far dwarf planets; In order shuffles each row */
+  var dw = state.dwarfs !== false, A = dw ? [1,2,3,4,5] : [1,2,3,4], C = dw ? [10,11,12,13] : [];
+  var rows = portrait ? (C.length ? [A,[6,7,8,9],C] : [A,[6,7,8,9]]) : [A.concat(C),[6,7,8,9]];
+  if(pmode==='order') for(i=0;i<rows.length;i++) rows[i] = shuffle(rows[i]);
+  vis = A.concat([6,7,8,9]).concat(C);
   var btn = function(i, left, top, d){ var p = PLANETS[i];
     var style = 'left:'+left+'px;top:'+top+'px;width:'+d+'px;height:'+d+'px'+(i===0?';box-shadow:0 0 '+(6*vm)+'px #ff9d00':'');
     return '<button data-act="planet" data-v="'+i+'" data-cx="'+(left+d/2)+'" data-cy="'+top+'" style="'+style+'" aria-label="'+p.n+'">'+
       planetSvg(p)+
-      (i>0?'<span class="lbl" style="top:'+(lab++%2 ? d+1.5*vm : -6.5*vm)+'px">'+p.n+'</span>':'')+
+      (i>0?'<span class="lbl" style="top:'+(lab++%2 ? d+1.2*vm : -6*vm)+'px">'+p.n+'</span>':'')+
       (i>0?'<span class="pn"></span>':'')+'</button>';
   }, lab = 0;
   h += btn(0, -38*vm, cy-sunD/2, sunD);
-  for(var r=0;r<rows.length;r++){
-    var row = rows[r], S = 0, ry = H*rowY[r], n = row.length;
-    for(i=0;i<n;i++) S += PLANETS[row[i]].s*2*vm;
-    var av = W - 30*vm - (n-1)*gap, sc = Math.min(1.5, av/S), x, big = 0;
-    for(i=0;i<n;i++) big = Math.max(big, PLANETS[row[i]].s*2*vm);
-    sc = Math.min(sc, maxD/big);
-    var wd = function(j){ var p = PLANETS[row[j]], dd = Math.max(10*vm, p.s*2*vm*sc); return {d:dd, w:p.ring ? dd*1.7 : dd}; };
-    for(var it=0;it<3;it++){ var tot=0; for(i=0;i<n;i++) tot += wd(i).w; if(tot>av) sc *= av/tot; }
-    tot = 0; for(i=0;i<n;i++) tot += wd(i).w;
-    x = 25*vm + (av - tot)/2;
-    for(i=0;i<n;i++){ var q = wd(i); h += btn(row[i], x + (q.w-q.d)/2, ry-q.d/2, q.d); x += q.w + gap; }
+  var top0 = 12*vm, bot0 = H - 25*vm, av = W - 30*vm, minD = 7.5*vm, lblH = 12*vm;
+  var big = [], wsum = [], r, sc = 99;
+  for(r=0;r<rows.length;r++){ big[r]=0; wsum[r]=0;
+    for(i=0;i<rows[r].length;i++){ var pp = PLANETS[rows[r][i]]; big[r] = Math.max(big[r], pp.s*2); wsum[r] += pp.s*2*(pp.ring?1.7:1); } }
+  /* one scale for every row, so sizes compare truly: the widest row and the total height decide it */
+  /* height: rows too small to scale keep the minimum size; the rest share what is left */
+  for(var it=0;it<4;it++){ var room = bot0-top0-lblH*rows.length, hs = 0;
+    for(r=0;r<rows.length;r++){ if(big[r]*sc < minD) room -= minD; else hs += big[r]; }
+    if(hs>0) sc = Math.min(sc, room/hs); }
+  for(r=0;r<rows.length;r++) sc = Math.min(sc, (av-(rows[r].length-1)*gap)/wsum[r]);
+  var y = top0;
+  for(r=0;r<rows.length;r++){
+    var row = rows[r], n = row.length, rh = Math.max(big[r]*sc, minD) + lblH, ry = y + rh/2, ds = [], ws = [], tot = 0;
+    for(i=0;i<n;i++){ var q = PLANETS[row[i]]; ds[i] = Math.max(minD, q.s*2*sc); ws[i] = q.ring ? ds[i]*1.7 : ds[i]; tot += ws[i]; }
+    var g2 = Math.min(6*vm, (av - tot)/Math.max(1,n-1)), x = 25*vm + (av - tot - g2*(n-1))/2;
+    for(i=0;i<n;i++){ h += btn(row[i], x + (ws[i]-ds[i])/2, ry - ds[i]/2, ds[i]); x += ws[i] + g2; }
+    y += rh;
   }
   h += '<div id="rk" style="left:'+(14*vm)+'px;top:'+(cy-26*vm)+'px">\uD83D\uDE80</div>';
   stage.innerHTML = h+'</div><div id="fact"></div>';
   ptap = {}; pq = null;
-  if(pmode==='explore'){ $('fact').innerHTML='Tap a planet to fly there!'; later(function(){ say('Tap a planet, '+NAME+', and the rocket will fly there!'); }, 300); }
+  if(pmode==='explore'){ $('fact').innerHTML='Tap a planet to fly there!'; sayAfter('Tap a planet, '+NAME+', and the rocket will fly there!', 300); }
   else if(pmode==='find') nextFind();
-  else { ptap.n = 1; $('fact').innerHTML='Start next to the Sun!'; later(function(){ say('Tap the planets in order. Start with the one next to the sun!'); }, 300); }
+  else { ptap.k = 0; $('fact').innerHTML='Start next to the Sun!'; sayAfter('Tap the planets in order. Start with the one next to the sun!', 300); }
 }
 function fly(el){
   var r = $('rk'); if(!r) return;
@@ -597,10 +650,10 @@ function fly(el){
   r.style.top = (+el.getAttribute('data-cy') - r.offsetHeight*1.05)+'px';
 }
 function nextFind(){
-  var c; do { c = 1 + Math.floor(Math.random()*(PLANETS.length-1)); } while(pq && c===pq);
+  var c; do { c = pick(vis); } while(pq && c===pq);
   pq = c; round = {prompt:'Find '+PLANETS[c].n+'!'};
   $('fact').innerHTML = round.prompt;
-  later(function(){ say(round.prompt); }, 300);
+  sayAfter(round.prompt, 300);
 }
 function onPlanet(el){
   if(busy) return;
@@ -609,19 +662,20 @@ function onPlanet(el){
     anim(el,'hop'); fly(el);
     var f = seen[i] ? MORE[i] : p.f;
     $('fact').innerHTML = p.n+'! '+f; say(p.n+'! '+f);
-    if(!seen[i]){ seen[i]=1; addStar(); var k=0; for(var x in seen) k++; if(k===PLANETS.length){ later(function(){ party('Space explorer!'); say('You visited the whole solar system, '+NAME+'!'); }, 3500); } }
+    if(!seen[i]){ seen[i]=1; addStar(); var k=0; for(var j=0;j<vis.length;j++) if(seen[vis[j]]) k++; if(seen[0] && k===vis.length){ seen={}; later(function(){ party('Space explorer!'); say('You visited the whole solar system, '+NAME+'!'); }, 3500); } }
   } else if(pmode==='find'){
     if(i===pq){ busy=true; anim(el,'hop'); fly(el); var w=pick(PRAISE); party(w); say(w+' That is '+p.n+'!'); $('fact').innerHTML='Yes! '+p.n+'!'; later(function(){ busy=false; nextFind(); }, 2600); }
     else { anim(el,'wig'); boop(); say('That is '+p.n+'. '+round.prompt); }
   } else {
     if(i===0){ say('That is the Sun. Start with the planet next to it!'); anim(el,'wig'); return; }
     if(ptap[i]) return;
-    if(i===ptap.n){
-      ptap[i]=1; el.className='done'; el.getElementsByTagName('span')[i>0?1:0].innerHTML=i; anim(el,'hop'); fly(el); pip(i);
-      $('fact').innerHTML = i+'. '+p.n; say(NUMS[i]+'. '+p.n+'!');
-      ptap.n++;
-      if(ptap.n===PLANETS.length){ busy=true; later(function(){ party('All in order!'); say('Mercury, Venus, Earth, Mars, Ceres, Jupiter, Saturn, Uranus, Neptune, Pluto, Haumea, Makemake, Eris! You did it, '+NAME+'!'); }, 1200); later(function(){ busy=false; planetScreen(); }, 12000); }
-    } else { anim(el,'wig'); boop(); say('Not yet! Find the one after '+(ptap.n>1?PLANETS[ptap.n-1].n:'the Sun')+'.'); }
+    var want = vis[ptap.k];
+    if(i===want){
+      ptap[i]=1; ptap.k++; el.className='done'; el.getElementsByTagName('span')[1].innerHTML=ptap.k; anim(el,'hop'); fly(el); pip(ptap.k);
+      $('fact').innerHTML = ptap.k+'. '+p.n; say(NUMS[ptap.k]+'. '+p.n+'!');
+      if(ptap.k===vis.length){ busy=true; var names=[]; for(var j=0;j<vis.length;j++) names.push(PLANETS[vis[j]].n);
+        later(function(){ party('All in order!'); say(names.join(', ')+'! You did it, '+NAME+'!'); }, 1200); later(function(){ busy=false; planetScreen(); }, vis.length*900+2500); }
+    } else { anim(el,'wig'); boop(); say('Not yet! Find the one after '+(ptap.k>0?PLANETS[vis[ptap.k-1]].n:'the Sun')+'.'); }
   }
 }
 
@@ -657,7 +711,7 @@ function countGame(){
   var p = 'Count the '+t[2]+'!';
   stage.innerHTML = '<div class="ask"><button data-act="again">'+speaker()+p+'</button></div><div class="count row">'+h+'</div><div id="num">0</div>';
   round = {prompt:'Tap and count the '+t[2]+'!'};
-  later(function(){ say(round.prompt); }, 350);
+  sayAfter(round.prompt, 350);
 }
 function onCount(el){
   if(busy || el.className.indexOf('done')>-1) return;
@@ -684,7 +738,7 @@ function animalScreen(){
     h+='<button class="ani" data-act="animal" data-v="'+i+'"><span class="em">'+a[0]+'</span><span class="nm">'+a[1]+'</span></button>';
   }
   stage.innerHTML = h+'</div>';
-  later(function(){ say('Tap an animal!'); }, 300);
+  sayAfter('Tap an animal!', 300);
 }
 var heard = {};
 function onAnimal(el){
@@ -709,6 +763,9 @@ function act(e){
   else if(a==='word') spellWord(el);
   else if(a==='rpick') onReadPick(el);
   else if(a==='planet') onPlanet(el);
+  else if(a==='voice'){ state.voice = el.getAttribute('data-v'); save(); settingsScreen(); say('Pick a game, '+NAME+'!'); }
+  else if(a==='dwset'){ state.dwarfs = el.getAttribute('data-v')==='on'; save(); settingsScreen(); }
+  else if(a==='dwarfs'){ state.dwarfs = state.dwarfs===false; save(); clearTimers(); planetScreen(); say(state.dwarfs===false ? 'Dwarf planets are off.' : 'Dwarf planets are on.'); }
   else if(a==='pmode'){ pmode = el.getAttribute('data-v'); clearTimers(); planetScreen(); }
   else if(a==='go') show(el.getAttribute('data-v'));
   else if(a==='pick') onPick(el);
@@ -727,10 +784,10 @@ document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, fa
 
 /* ---------- remember stars and place ---------- */
 function save(){
-  try{ localStorage.setItem('playlearn', JSON.stringify({stars:state.stars, letter:state.letter, trace:state.trace||0})); }catch(e){}
+  try{ localStorage.setItem('playlearn', JSON.stringify({stars:state.stars, letter:state.letter, trace:state.trace||0, dwarfs:state.dwarfs!==false, voice:state.voice||'heart'})); }catch(e){}
 }
 function start(d){
-  try{ var s = JSON.parse(localStorage.getItem('playlearn')||'{}'); if(s.stars) state.stars=s.stars; if(s.letter) state.letter=s.letter; if(s.trace) state.trace=s.trace; }catch(e){}
+  try{ var s = JSON.parse(localStorage.getItem('playlearn')||'{}'); if(s.stars) state.stars=s.stars; if(s.letter) state.letter=s.letter; if(s.trace) state.trace=s.trace; if(s.dwarfs===false) state.dwarfs=false; if(s.voice) state.voice=s.voice; }catch(e){}
   var sky=$('sky'), sh=''; for(var i=0;i<70;i++){ var z=Math.random()<.2?3:2; sh+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*80)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.4+Math.random()*.6)+'"></i>'; } sky.innerHTML=sh;
   if(d && d.stars){ state.stars = d.stars; state.letter = d.letter||0; state.trace = d.trace||0; }
   $('sc').innerHTML = state.stars;
