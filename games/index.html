@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .set button{display:inline-block;margin:0 1.5vmin 2vmin 0;padding:2vmin 4vmin;border-radius:5vmin;background:#18246b;color:#fff;font-size:4.6vmin;box-shadow:0 .8vmin 0 #050b26}
 .set button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
 .set p{font-size:3.6vmin;opacity:.8;margin:0 0 1vmin}
-#title{-webkit-flex:1;flex:1;text-align:center;color:#fff;font-size:7vmin;text-shadow:0 .5vmin 0 #3b2a8a;white-space:nowrap;overflow:hidden}
+#title{-webkit-flex:1;flex:1;min-width:0;margin:0 2vmin;text-overflow:ellipsis;text-align:center;color:#fff;font-size:7vmin;text-shadow:0 .5vmin 0 #3b2a8a;white-space:nowrap;overflow:hidden}
 #stars{min-width:11vmin;height:9vmin;line-height:9vmin;border-radius:5vmin;background:#ffce00;color:#7a4a00;padding:0 2.5vmin;font-size:5vmin;text-align:center;box-shadow:0 .8vmin 0 #c48d00}
 #stars svg{width:4.6vmin;height:4.6vmin;vertical-align:-0.6vmin;margin-right:1vmin}
 #stage{position:absolute;top:14vmin;left:0;right:0;bottom:0;z-index:2}
@@ -58,10 +58,14 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .pick .dot{position:absolute;top:9%;left:9%;right:9%;bottom:9%;border-radius:50%}
 .pick .ltr{font-size:24vmin;line-height:30vmin;text-align:center;display:block}
 /* letters */
-.card{position:absolute;top:2vmin;left:50%;width:70vmin;margin-left:-35vmin;bottom:10vmin;border-radius:7vmin;background:#fff;box-shadow:0 1.6vmin 0 rgba(0,0,0,.2);text-align:center}
-.card .L{font-size:28vmin;line-height:1;margin-top:3vmin;display:block}
-.card .P{font-size:20vmin;line-height:1;display:block;margin-top:1vmin}
-.card .W{font-size:8vmin;display:block;margin-top:2vmin}
+.card{position:absolute;top:2vmin;left:24vmin;right:24vmin;bottom:8vmin;border-radius:7vmin;background:#fff;box-shadow:0 1.6vmin 0 rgba(0,0,0,.2);text-align:center}
+.card .L{font-size:22vmin;line-height:1;margin-top:2vmin;display:block}
+.card .P{font-size:27vmin;line-height:34vmin;height:34vmin;display:inline-block;vertical-align:middle;margin:0 2vmin}
+.card img,.pop img{width:34vmin;height:34vmin;border-radius:4vmin;object-fit:cover;vertical-align:middle;margin:0 2vmin;box-shadow:0 .8vmin 0 rgba(0,0,0,.15)}
+.card .W{font-size:8vmin;display:block;margin-top:1vmin}
+.pop{position:absolute;left:50%;top:50%;width:64vmin;margin:-36vmin 0 0 -32vmin;padding:3vmin;border-radius:6vmin;background:#fff;text-align:center;z-index:12;box-shadow:0 1.6vmin 0 rgba(0,0,0,.25);-webkit-animation:hop .5s;animation:hop .5s;pointer-events:none}
+.pop img{width:58vmin;height:44vmin;margin:0}
+.pop b{display:block;font-weight:normal;font-size:8vmin;margin-top:1vmin}
 .arrow{position:absolute;top:50%;margin-top:-10vmin;width:18vmin;height:18vmin;border-radius:50%;background:#ffce00;box-shadow:0 1.2vmin 0 #c48d00}
 .arrow svg{width:55%;height:55%;display:block;margin:auto}
 .arrow.l{left:4vmin}.arrow.r{right:4vmin}
@@ -75,8 +79,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 /* animals */
 .zoo{position:absolute;top:1vmin;left:3vmin;right:3vmin;bottom:4vmin;-webkit-align-content:center;align-content:center}
 .ani{width:22%;height:29%;margin:1%;border-radius:5vmin;background:#fff;box-shadow:0 1vmin 0 rgba(0,0,0,.18);position:relative;text-align:center}
-.ani .em{font-size:18vmin;line-height:1;display:block;margin-top:3%}
-.ani .nm{font-size:4vmin;line-height:1;display:block}
+.ani .em{font-size:19vmin;line-height:1;display:block;margin-top:0}
+.ani .nm{font-size:3.6vmin;line-height:1.3;display:inline-block;position:absolute;left:50%;bottom:3%;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:0 2vmin;border-radius:2vmin;background:rgba(255,255,255,.9)}
 .bub{position:absolute;left:50%;top:-4vmin;width:30vmin;margin-left:-15vmin;background:#ffce00;color:#7a4a00;border-radius:4vmin;font-size:6vmin;padding:1vmin;z-index:9;-webkit-animation:pop .9s ease-out forwards;animation:pop .9s ease-out forwards;pointer-events:none}
 /* tracing */
 #tr{position:absolute;top:1vmin;left:50%;margin-left:-35vmin;width:70vmin;height:70vmin;border-radius:6vmin;background:#18246b;box-shadow:0 1.4vmin 0 #050b26;touch-action:none}
@@ -107,12 +111,14 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 #sol .lbl{position:absolute;left:50%;width:30vmin;margin-left:-15vmin;text-align:center;color:#fff;font-size:3.8vmin;pointer-events:none}
 .modes{position:absolute;top:0;left:0;right:0;text-align:center;z-index:3}
 .modes button{display:inline-block;margin:0 1.2vmin;padding:1.6vmin 4vmin;border-radius:6vmin;background:#18246b;color:#fff;font-size:5vmin;box-shadow:0 .8vmin 0 #050b26}
-.modes button.dw{background:#3b2a8a;font-size:4vmin}
+#dwb{position:absolute;right:2vmin;top:0;z-index:4;padding:1vmin 2.2vmin;border-radius:3vmin;background:#18246b;color:#fff;font-size:3vmin;box-shadow:0 .5vmin 0 #050b26}
+#dwb.on{background:#ffce00;color:#7a4a00;box-shadow:0 .5vmin 0 #c48d00}
+@media (orientation:portrait){.ani .em{font-size:16vmin;margin-top:8%}#dwb{top:11.5vmin}#title{font-size:5.6vmin}}
 .modes button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
-#rk{position:absolute;font-size:10vmin;line-height:1;z-index:4;pointer-events:none;-webkit-transition:left 1s ease-in-out,top 1s ease-in-out;transition:left 1s ease-in-out,top 1s ease-in-out}
+#rk{position:absolute;font-size:9vmin;line-height:1;z-index:4;pointer-events:none;-webkit-transition:left 1s ease-in-out,top 1s ease-in-out;transition:left 1s ease-in-out,top 1s ease-in-out}
 #sol .pn{position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;margin:-4vmin 0 0 -4vmin;border-radius:50%;background:#ef3b36;color:#fff;font-size:5vmin;line-height:8vmin;text-align:center;display:none;pointer-events:none}
 #sol .done .pn{display:block}
-#fact{position:absolute;left:5%;right:5%;bottom:2vmin;line-height:1.2;text-align:center;color:#fff;font-size:5.5vmin;min-height:8vmin}
+#fact{position:absolute;left:4vmin;right:16vmin;bottom:2vmin;line-height:1.2;text-align:center;color:#fff;font-size:5.5vmin;min-height:8vmin}
 /* motion */
 .wig{-webkit-animation:wig .5s;animation:wig .5s}
 .hop{-webkit-animation:hop .6s;animation:hop .6s}
@@ -191,6 +197,8 @@ var ANIMALS = [
   ['\uD83D\uDC38','frog','Ribbit!','ribbit'],['\uD83D\uDC18','elephant','Toot!','toot toot'],['\uD83D\uDC1D','bee','Buzz!','buzz']
 ];
 var NAME = 'Logan';
+/* real photos (in img/), shown beside the drawings; filled in by name */
+var PHOTOS = {};
 var PRAISE = ['Yay!','Great job, '+NAME+'!','You did it!','Super!','Hooray!','Blast off!','Out of this world!'];
 var WORDS = [
   ['sun','\u2600\uFE0F'],['moon','\uD83C\uDF19'],['star','\u2B50'],['rocket','\uD83D\uDE80'],['earth','\uD83C\uDF0D'],
@@ -297,11 +305,19 @@ function robot(text){
     if(!best && s.getVoices){ var vs = s.getVoices(), want = ['Samantha (Enhanced)','Ava (Enhanced)','Allison (Enhanced)','Susan (Enhanced)','Ava','Allison','Samantha','Karen','Moira','Tessa'];
       for(var w=0; w<want.length && !best; w++) for(var j=0;j<vs.length;j++) if(vs[j].name===want[w]){ best = vs[j]; break; } }
     var u = new SpeechSynthesisUtterance(text);
+    window.__utter = u;
     if(best) u.voice = best;
     u.rate = 0.9; u.pitch = 1.05; u.lang = 'en-US';
     vEnd = +new Date() + text.length*80;
     s.speak(u);
   }catch(e){}
+}
+var qTimer = null;
+/* planet taps: let the current sentence finish, then say the newest one (older waiting ones are dropped) */
+function sayQ(text){
+  if(qTimer){ clearTimeout(qTimer); qTimer = null; }
+  var w = vEnd - (+new Date());
+  if(w > 0) qTimer = setTimeout(function(){ qTimer = null; say(text); }, w + 120); else say(text);
 }
 /* speak once the current line has finished, so lines aren't cut off */
 function sayAfter(text, min){ var t = vtoken; later(function(){ if(t!==vtoken) return; var w = vEnd - (+new Date()); if(w > 0) later(function(){ say(text); }, w+150); else say(text); }, min||0); }
@@ -313,7 +329,8 @@ function say(text){
   for(i=0;i<parts.length;i++){ var k = vkey(parts[i]); if(!k) continue; if(!(k in CLIPS)){ ids = null; break; } ids.push(CLIPS[k]); }
   if(!ac || !ids || !ids.length) return robot(text);
   var t = vtoken, bufs = [], left = ids.length, failed = false;
-  var timer = setTimeout(function(){ if(t===vtoken && left>0){ failed = true; robot(text); } }, 2500);
+  vEnd = +new Date() + 600 + text.length*70;
+  var timer = setTimeout(function(){ if(t===vtoken && left>0){ failed = true; robot(text); } }, 6000);
   for(i=0;i<ids.length;i++) (function(n){
     vload(ids[n], function(b){
       if(t!==vtoken || failed) return;
@@ -351,7 +368,7 @@ function anim(el, cls){ if(!el) return; el.className = el.className.replace(/ ?(
 var GAMES = [
   {id:'trace', lab:'Trace', bg:'#ef3b36', pic:'<svg viewBox="0 0 100 70"><path d="M30 6v56h40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 13"/><circle cx="30" cy="6" r="6" fill="#ffd400"/></svg>'},
   {id:'read', lab:'Read', bg:'#2a6fdb', pic:'<span class="em" style="font-size:11vmin;color:#fff;margin-top:8%">cat</span>'},
-  {id:'planets', lab:'Planets', bg:'#3b2a8a', pic:'<svg viewBox="0 0 100 70"><circle cx="50" cy="35" r="22" fill="#f1d48a"/><ellipse cx="50" cy="37" rx="42" ry="9" fill="none" stroke="#9fd8ff" stroke-width="5" transform="rotate(-12 50 37)"/></svg>'},
+  {id:'planets', lab:'Planets', bg:'#3b2a8a', pic:'<svg viewBox="0 0 100 70"><g transform="rotate(-12 50 36)"><path d="M8 36A42 9 0 0 1 92 36" fill="none" stroke="#e8d3a0" stroke-width="5"/><circle cx="50" cy="36" r="22" fill="#f1d48a"/><path d="M28 30h44M29 42h42" stroke="#d9b866" stroke-width="4"/><path d="M8 36A42 9 0 0 0 92 36" fill="none" stroke="#e8d3a0" stroke-width="5"/></g></svg>'},
   {id:'letters', lab:'ABC', bg:'#8e44c9', pic:'<span class="em" style="font-size:12vmin;color:#fff;margin-top:6%">A b C</span>'},
   {id:'count', lab:'Count', bg:'#ff8a00', pic:'<span class="em" style="font-size:12vmin;color:#fff;margin-top:6%">1 2 3</span>'},
   {id:'colors', lab:'Colors', bg:'#e2407e', pic:'<svg viewBox="0 0 100 70"><circle cx="28" cy="30" r="20" fill="#ffd400"/><circle cx="58" cy="24" r="18" fill="#2a6fdb"/><circle cx="74" cy="48" r="18" fill="#3bb54a"/><circle cx="38" cy="54" r="14" fill="#fff"/></svg>'},
@@ -362,7 +379,7 @@ function show(screen){
   clearTimers(); fx.innerHTML='';
   state.screen = screen;
   $('home').className = screen==='home' ? '' : 'on';
-  $('ring').style.display = screen==='home' ? 'block' : 'none';
+  $('ring').style.display = 'none';
   var g=null; for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===screen) g=GAMES[i];
   $('title').innerHTML = g ? g.lab : (screen==='settings' ? 'Settings' : NAME+'\u2019s space games');
   $('gear').className = screen==='home' ? 'on' : '';
@@ -604,7 +621,7 @@ function planetScreen(){
   var h = '<div class="modes">', M = [['explore','Explore'],['find','Find it'],['order','In order']], i;
   var dwOn = state.dwarfs !== false;
   for(i=0;i<M.length;i++) h += '<button data-act="pmode" data-v="'+M[i][0]+'"'+(pmode===M[i][0]?' class="on"':'')+'>'+M[i][1]+'</button>';
-  h += '<button data-act="dwarfs" class="dw'+(dwOn?' on':'')+'">Dwarf planets: '+(dwOn?'on':'off')+'</button></div><div id="sol">';
+  h += '</div><button id="dwb" data-act="dwarfs"'+(dwOn?' class="on"':'')+'>Dwarfs '+(dwOn?'on':'off')+'</button><div id="sol">';
   var gap = 2.5*vm, cy = H*0.47, sunD = 60*vm, portrait = H > W;
   /* rows: inner worlds, the giant planets, the far dwarf planets; In order shuffles each row */
   var dw = state.dwarfs !== false, A = dw ? [1,2,3,4,5] : [1,2,3,4], C = dw ? [10,11,12,13] : [];
@@ -637,15 +654,23 @@ function planetScreen(){
     for(i=0;i<n;i++){ h += btn(row[i], x + (ws[i]-ds[i])/2, ry - ds[i]/2, ds[i]); x += ws[i] + g2; }
     y += rh;
   }
-  h += '<div id="rk" style="left:'+(14*vm)+'px;top:'+(cy-26*vm)+'px">\uD83D\uDE80</div>';
+  /* the rocket waits on the orange planet at the bottom and blasts off from there each time */
+  rkBase = {x: W - 14*vm, y: H - 12*vm - 13*vm};
+  h += '<div id="rk" style="left:'+rkBase.x+'px;top:'+rkBase.y+'px">\uD83D\uDE80</div>';
   stage.innerHTML = h+'</div><div id="fact"></div>';
   ptap = {}; pq = null;
+  if(ac) for(i=0;i<PLANETS.length;i++){ var nk = vkey(PLANETS[i].n); if(nk in CLIPS) vload(CLIPS[nk], function(){}); var fk = (PLANETS[i].f.match(/[^.!?]+[.!?]*/g)||[]); for(var z=0;z<fk.length;z++){ var kk = vkey(fk[z]); if(kk in CLIPS) vload(CLIPS[kk], function(){}); } }
   if(pmode==='explore'){ $('fact').innerHTML='Tap a planet to fly there!'; sayAfter('Tap a planet, '+NAME+', and the rocket will fly there!', 300); }
   else if(pmode==='find') nextFind();
   else { ptap.k = 0; $('fact').innerHTML='Start next to the Sun!'; sayAfter('Tap the planets in order. Start with the one next to the sun!', 300); }
 }
+var rkBase = {x:0, y:0};
 function fly(el){
   var r = $('rk'); if(!r) return;
+  r.style.webkitTransition = r.style.transition = 'none';
+  r.style.left = rkBase.x+'px'; r.style.top = rkBase.y+'px';
+  void r.offsetWidth;
+  r.style.webkitTransition = r.style.transition = '';
   r.style.left = (+el.getAttribute('data-cx') - r.offsetWidth/2)+'px';
   r.style.top = (+el.getAttribute('data-cy') - r.offsetHeight*1.05)+'px';
 }
@@ -661,28 +686,28 @@ function onPlanet(el){
   if(pmode==='explore'){
     anim(el,'hop'); fly(el);
     var f = seen[i] ? MORE[i] : p.f;
-    $('fact').innerHTML = p.n+'! '+f; say(p.n+'! '+f);
+    $('fact').innerHTML = p.n+'! '+f; sayQ(p.n+'! '+f);
     if(!seen[i]){ seen[i]=1; addStar(); var k=0; for(var j=0;j<vis.length;j++) if(seen[vis[j]]) k++; if(seen[0] && k===vis.length){ seen={}; later(function(){ party('Space explorer!'); say('You visited the whole solar system, '+NAME+'!'); }, 3500); } }
   } else if(pmode==='find'){
     if(i===pq){ busy=true; anim(el,'hop'); fly(el); var w=pick(PRAISE); party(w); say(w+' That is '+p.n+'!'); $('fact').innerHTML='Yes! '+p.n+'!'; later(function(){ busy=false; nextFind(); }, 2600); }
-    else { anim(el,'wig'); boop(); say('That is '+p.n+'. '+round.prompt); }
+    else { anim(el,'wig'); boop(); sayQ('That is '+p.n+'. '+round.prompt); }
   } else {
-    if(i===0){ say('That is the Sun. Start with the planet next to it!'); anim(el,'wig'); return; }
+    if(i===0){ sayQ('That is the Sun. Start with the planet next to it!'); anim(el,'wig'); return; }
     if(ptap[i]) return;
     var want = vis[ptap.k];
     if(i===want){
       ptap[i]=1; ptap.k++; el.className='done'; el.getElementsByTagName('span')[1].innerHTML=ptap.k; anim(el,'hop'); fly(el); pip(ptap.k);
-      $('fact').innerHTML = ptap.k+'. '+p.n; say(NUMS[ptap.k]+'. '+p.n+'!');
+      $('fact').innerHTML = ptap.k+'. '+p.n; sayQ(NUMS[ptap.k]+'. '+p.n+'!');
       if(ptap.k===vis.length){ busy=true; var names=[]; for(var j=0;j<vis.length;j++) names.push(PLANETS[vis[j]].n);
         later(function(){ party('All in order!'); say(names.join(', ')+'! You did it, '+NAME+'!'); }, 1200); later(function(){ busy=false; planetScreen(); }, vis.length*900+2500); }
-    } else { anim(el,'wig'); boop(); say('Not yet! Find the one after '+(ptap.k>0?PLANETS[vis[ptap.k-1]].n:'the Sun')+'.'); }
+    } else { anim(el,'wig'); boop(); sayQ('Not yet! Find the one after '+(ptap.k>0?PLANETS[vis[ptap.k-1]].n:'the Sun')+'.'); }
   }
 }
 
 /* letters */
 function letterScreen(){
   var L = LETTERS[state.letter];
-  stage.innerHTML = '<button class="card" data-act="letter"><span class="L">'+L[0]+L[0].toLowerCase()+'</span><span class="P">'+L[1]+'</span><span class="W">'+L[2]+'</span></button>'+
+  stage.innerHTML = '<button class="card" data-act="letter"><span class="L">'+L[0]+L[0].toLowerCase()+'</span><span class="P">'+L[1]+'</span>'+(PHOTOS[L[2]]?'<img src="'+PHOTOS[L[2]]+'" alt="">':'')+'<span class="W">'+L[2]+'</span></button>'+
     '<button class="arrow l" data-act="prev" aria-label="Previous letter"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#7a4a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+
     '<button class="arrow r" data-act="next" aria-label="Next letter"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#7a4a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   later(sayLetter, 300);
@@ -747,6 +772,9 @@ function onAnimal(el){
   var old = el.getElementsByClassName('bub'); if(old.length) el.removeChild(old[0]);
   var b = document.createElement('div'); b.className='bub'; b.innerHTML=a[2]; el.appendChild(b);
   say('The '+a[1]+' says, '+a[3]+'!');
+  if(PHOTOS[a[1]]){ var old2=document.getElementsByClassName('pop'); if(old2.length) old2[0].parentNode.removeChild(old2[0]);
+    var pp=document.createElement('div'); pp.className='pop'; pp.innerHTML='<img src="'+PHOTOS[a[1]]+'" alt=""><b>'+a[1]+'</b>'; stage.appendChild(pp);
+    later(function(){ if(pp.parentNode) pp.parentNode.removeChild(pp); }, 3500); }
   if(!heard[a[1]]){ heard[a[1]]=1; addStar(); var k=0; for(var x in heard) k++; if(k===ANIMALS.length){ heard={}; later(function(){ party('All the animals!'); }, 1600); } }
 }
 
