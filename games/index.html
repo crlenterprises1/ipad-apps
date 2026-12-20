@@ -297,7 +297,7 @@ function hush(){
   vtoken++;
   for(var i=0;i<vsrcs.length;i++){ try{ vsrcs[i].stop ? vsrcs[i].stop(0) : vsrcs[i].noteOff(0); }catch(e){} }
   vsrcs = [];
-  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+  try{ var ss = window.speechSynthesis; if(ss && (ss.speaking || ss.pending)) ss.cancel(); }catch(e){}
 }
 function robot(text){
   try{
@@ -659,7 +659,8 @@ function planetScreen(){
   h += '<div id="rk" style="left:'+rkBase.x+'px;top:'+rkBase.y+'px">\uD83D\uDE80</div>';
   stage.innerHTML = h+'</div><div id="fact"></div>';
   ptap = {}; pq = null;
-  if(ac) for(i=0;i<PLANETS.length;i++){ var nk = vkey(PLANETS[i].n); if(nk in CLIPS) vload(CLIPS[nk], function(){}); var fk = (PLANETS[i].f.match(/[^.!?]+[.!?]*/g)||[]); for(var z=0;z<fk.length;z++){ var kk = vkey(fk[z]); if(kk in CLIPS) vload(CLIPS[kk], function(){}); } }
+  /* fetch the planet lines in the background, after the instructions have started */
+  later(function(){ var i; if(ac) for(i=0;i<PLANETS.length;i++){ var nk = vkey(PLANETS[i].n); if(nk in CLIPS) vload(CLIPS[nk], function(){}); var fk = (PLANETS[i].f.match(/[^.!?]+[.!?]*/g)||[]); for(var z=0;z<fk.length;z++){ var kk = vkey(fk[z]); if(kk in CLIPS) vload(CLIPS[kk], function(){}); } } }, 4000);
   if(pmode==='explore'){ $('fact').innerHTML='Tap a planet to fly there!'; sayAfter('Tap a planet, '+NAME+', and the rocket will fly there!', 300); }
   else if(pmode==='find') nextFind();
   else { ptap.k = 0; $('fact').innerHTML='Start next to the Sun!'; sayAfter('Tap the planets in order. Start with the one next to the sun!', 300); }
