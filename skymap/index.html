@@ -1897,7 +1897,7 @@ function saturnRingTilt(st) {
 
   // Planets / tonight
   var APP_DIAM = { sun: 1919, moon: 0, mercury: 6.74, venus: 16.92, mars: 9.36, jupiter: 196.94, saturn: 165.6, uranus: 70.48, neptune: 68.3, pluto: 3.28, ceres: 1.29, eris: 3.21, haumea: 2.2, makemake: 1.97 };
-  var planetsDay = null;
+  var planetsDay = null, moonPhHour = null;
   function fillPlanets() {
     var c = getState(), d0 = localMidnight(S.t), h = '', i, n;
     h += '<p class="sub" id="plWhen"></p><p class="sub">Each picture is what you would see in a small telescope right now (north up). It updates live as time moves.</p>';
@@ -1905,11 +1905,11 @@ function saturnRingTilt(st) {
       n = BODY_ORDER[i];
       h += '<div class="pcard" data-b="' + n + '"><canvas width="420" height="130" id="pc_' + n + '"></canvas>' +
         '<h4 style="color:' + PINFO[n].c + '">' + PINFO[n].n + ' <em id="pu_' + n + '"></em></h4><p class="fact">' + PINFO[n].f + '</p>' +
-        photoHtml(n) + '<p class="pl" id="pl_' + n + '"></p><p class="pl" id="pr_' + n + '"></p><ul class="facts"><li>' + PLANET_FACTS[n].join('</li><li>') + '</li></ul>' +
+        '<div id="ph_' + n + '">' + photoHtml(n) + '</div><p class="pl" id="pl_' + n + '"></p><p class="pl" id="pr_' + n + '"></p><ul class="facts"><li>' + PLANET_FACTS[n].join('</li><li>') + '</li></ul>' +
         '<button data-f="' + n + '">Show in the sky</button></div>';
     }
     $('planetList').innerHTML = h;
-    planetsDay = null;
+    planetsDay = null; moonPhHour = Math.floor(S.t / 3600000);
     updatePlanets(true);
   }
   function updatePlanets(force) {
@@ -1918,6 +1918,8 @@ function saturnRingTilt(st) {
     $('plWhen').innerHTML = esc(fmtDate(S.t, true) + ', ' + fmtTimeSec(S.t) + ' \u00b7 ' + (cfg.place || 'your location'));
     var doRise = planetsDay !== d0; planetsDay = d0;
     var moons = jupiterMoons(c.st.jd), ringB = saturnRingTilt(c.st);
+    var mh = Math.floor(S.t / 3600000);
+    if (mh !== moonPhHour) { moonPhHour = mh; $('ph_moon').innerHTML = moonPhotoHtml(); }
     for (i = 0; i < BODY_ORDER.length; i++) {
       n = BODY_ORDER[i];
       var aa = altAz(c.b[n].enu), sb = c.st.bodies[n], el = $('pu_' + n);
