@@ -32,6 +32,8 @@ select.sel { -webkit-appearance: none; border: 0; border-radius: 10px; backgroun
 #card { overflow-y: auto; -webkit-overflow-scrolling: touch; max-height: 55%; display: none; position: absolute; left: 8px; bottom: 62px; width: 330px; background: rgba(14,18,40,0.92); border: 1px solid rgba(120,140,220,0.5); border-radius: 14px; padding: 10px 14px; font-size: 14px; }
 #card h3 { margin: 2px 0 6px; font-size: 22px; }
 #card canvas { position: static; display: block; width: 300px; height: 110px; border-radius: 8px; }
+.nasa img { display: block; max-width: 100%; max-height: 220px; border-radius: 8px; margin: 4px 0 0; }
+.sub2 { margin: 2px 0 6px; font-size: 11px; color: #8f98c8; }
 #card .sub2 { margin: 2px 0 6px; font-size: 11px; color: #8f98c8; }
 #card .fact { margin: 0 0 6px; color: #ffe9a8; font-size: 15px; }
 #card ul { margin: 0; padding-left: 18px; color: #cfd6ff; } #card li { margin: 2px 0; }
@@ -325,6 +327,17 @@ var PLANET_FACTS = {
   uranus: ['31,518 miles wide: 4 Earths across', 'Year: 84 Earth years. Day: 17 hours', 'About -320\u00b0F', '28 known moons; tipped on its side'],
   neptune: ['30,599 miles wide: 4 Earths across', 'Year: 165 Earth years. Day: 16 hours', 'About -330\u00b0F; winds over 1,000 mph', '16 known moons, including Triton'],
   pluto: ['1,477 miles wide, smaller than our Moon', 'Year: 248 Earth years. Day: 6.4 Earth days', 'About -380\u00b0F', '5 moons; visited by New Horizons in 2015']
+};
+var NASA_PHOTOS = {
+  sun: ['https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIC.jpg', 'LIVE from NASA\u2019s Solar Dynamics Observatory, updated every few minutes. Dark spots are sunspots.', 'https://umbra.gsfc.nasa.gov/images/latest_aia_171_tn.gif'],
+  mercury: ['https://science.nasa.gov/wp-content/uploads/2023/11/mercury-messenger-globe-pia15162.jpg?w=480', 'NASA photo from the MESSENGER spacecraft'],
+  venus: ['https://science.nasa.gov/wp-content/uploads/2024/03/venus-mariner-10-pia23791-fig2.jpg?w=480', 'NASA photo from Mariner 10 (1974)'],
+  mars: ['https://science.nasa.gov/wp-content/uploads/2024/03/pia04304-mars.jpg?w=480', 'NASA photo from a Viking orbiter'],
+  jupiter: ['https://science.nasa.gov/wp-content/uploads/2024/03/jupiter-marble-pia22946.jpg?w=480', 'NASA photo from the Juno spacecraft (2019)'],
+  saturn: ['https://science.nasa.gov/wp-content/uploads/2023/05/pia05380-saturn-with-rings-16x9-1.jpg?w=480', 'NASA photo from Cassini (2004)'],
+  uranus: ['https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg', 'NASA photo from Voyager 2 (1986)'],
+  neptune: ['https://science.nasa.gov/wp-content/uploads/2024/03/pia01492-neptune-full-disk-16x9-1.jpg?w=480', 'NASA photo from Voyager 2 (1989)'],
+  pluto: ['https://science.nasa.gov/wp-content/uploads/2024/03/pluto-new-horizons-pia20291-16x9-1.jpg?w=480', 'NASA photo from New Horizons (2015)']
 };
 
 </script>
@@ -1600,7 +1613,7 @@ function saturnRingTilt(st) {
     var where = aa.alt > 0 ? 'Up now: ' + Math.round(aa.alt) + '\u00b0 high, toward ' + compass(aa.az) : 'Below the horizon right now (toward ' + compass(aa.az) + ')';
     if (s.kind === 'body') {
       var b = s.id, sb = c.st.bodies[b], p = PINFO[b];
-      h += '<h3 style="color:' + p.c + '">' + p.n + '</h3><canvas id="cardScope" width="300" height="110"></canvas><p class="sub2">Live telescope view (north up)</p><p class="fact">' + p.f + '</p>';
+      h += '<h3 style="color:' + p.c + '">' + p.n + '</h3><canvas id="cardScope" width="300" height="110"></canvas><p class="sub2">Live telescope view (north up), drawn for this moment</p>' + photoHtml(b) + '<p class="fact">' + p.f + '</p>';
       if (b === 'moon') { info.push(moonPhaseName(c.st) + ', ' + Math.round(sb.illum * 100) + '% lit'); info.push('Distance ' + fmtNum(sb.distKm) + ' km (' + fmtNum(sb.distKm * 0.621371) + ' miles)'); if (c.umbra) info.push('<b>In Earth\u2019s shadow: lunar eclipse!</b>'); }
       else if (b === 'sun') { info.push('Distance ' + fmtNum(sb.distAU * 149.598) + ' million km'); info.push('Never look straight at the Sun!'); }
       else {
@@ -1854,7 +1867,7 @@ function saturnRingTilt(st) {
       n = BODY_ORDER[i];
       h += '<div class="pcard" data-b="' + n + '"><canvas width="420" height="130" id="pc_' + n + '"></canvas>' +
         '<h4 style="color:' + PINFO[n].c + '">' + PINFO[n].n + ' <em id="pu_' + n + '"></em></h4><p class="fact">' + PINFO[n].f + '</p>' +
-        '<p class="pl" id="pl_' + n + '"></p><p class="pl" id="pr_' + n + '"></p><ul class="facts"><li>' + PLANET_FACTS[n].join('</li><li>') + '</li></ul>' +
+        photoHtml(n) + '<p class="pl" id="pl_' + n + '"></p><p class="pl" id="pr_' + n + '"></p><ul class="facts"><li>' + PLANET_FACTS[n].join('</li><li>') + '</li></ul>' +
         '<button data-f="' + n + '">Show in the sky</button></div>';
     }
     $('planetList').innerHTML = h;
@@ -1886,6 +1899,12 @@ function saturnRingTilt(st) {
       if (doRise) $('pr_' + n).innerHTML = esc(riseText(riseSet(d0, n, cfg.lat, cfg.lon)));
       drawScope($('pc_' + n), n, c, moons, ringB);
     }
+  }
+  function photoHtml(b) {
+    var ph = NASA_PHOTOS[b]; if (!ph) return '';
+    var src = ph[0] + (b === 'sun' ? '?t=' + Math.floor(Date.now() / 600000) : '');
+    var fb = ph[2] ? "if(!this.fb){this.fb=1;this.src='" + ph[2] + "';return;}" : '';
+    return '<div class="nasa"><img src="' + src + '" onerror="' + fb + 'this.style.display=\'none\';this.nextSibling.innerHTML=\'(The NASA photo could not load on this device.)\'"><p class="sub2">' + esc(ph[1]) + (b === 'sun' ? '' : '. No camera watches the planets full-time, so this is the best real photo; the drawing above is live.') + '</p></div>';
   }
   function drawCardScope() {
     var cv = $('cardScope'); if (!cv || !S.sel || S.sel.kind !== 'body') return;
