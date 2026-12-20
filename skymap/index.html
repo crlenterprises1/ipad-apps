@@ -1937,7 +1937,16 @@ function saturnRingTilt(st) {
       drawScope($('pc_' + n), n, c, moons, ringB);
     }
   }
+  var SVS_MOON = { 2026: 'a005587', 2027: 'a005691' };
+  function moonPhotoHtml() {
+    var d = new Date(S.t), y = d.getUTCFullYear(), id = SVS_MOON[y];
+    if (!id) return '<p class="sub2">NASA\u2019s hour-by-hour Moon pictures are only for 2026 and 2027, so only the drawing is shown for this date.</p>';
+    var f = Math.floor((S.t - Date.UTC(y, 0, 1)) / 3600000) + 1, fs = ('0000' + f).slice(-4);
+    var src = 'https://svs.gsfc.nasa.gov/vis/a000000/a005500/' + id + '/frames/730x730_1x1_30p/moon.' + fs + '.jpg';
+    return '<div class="nasa"><img src="' + src + '" onerror="this.style.display=\'none\';this.nextSibling.innerHTML=\'(The NASA Moon picture could not load on this device.)\'"><p class="sub2">NASA picture of the Moon for this exact hour (made from Lunar Reconnaissance Orbiter maps). It follows time travel too.</p></div>';
+  }
   function photoHtml(b) {
+    if (b === 'moon') return moonPhotoHtml();
     var ph = NASA_PHOTOS[b]; if (!ph) return '';
     var src = ph[0] + (b === 'sun' ? '?t=' + Math.floor(Date.now() / 600000) : '');
     var fb = ph[2] ? "if(!this.fb){this.fb=1;this.src='" + ph[2] + "';return;}" : '';
