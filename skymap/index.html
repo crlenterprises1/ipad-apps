@@ -59,6 +59,15 @@ li.none { color: #aab3e0; }
 .f { margin: 6px 0; } .f label { display: inline-block; width: 70px; color: #aab3e0; }
 #jumps button { margin: 3px 2px; font-size: 14px; padding: 8px 9px; }
 #pPlanets { width: 450px; }
+#pMenu { width: 300px; padding: 8px; }
+#pMenu button.mi { display: block; width: 100%; text-align: left; margin: 4px 0; font-size: 16px; padding: 12px; }
+#pMenu button.mi.on { background: #ffcf3f; color: #1a1d33; }
+#pAstro { width: 430px; }
+#pAstro canvas { position: static; display: block; width: 400px; height: 400px; margin: 6px auto; border-radius: 50%; }
+#pAstro h4 { margin: 12px 0 4px; font-size: 17px; color: #ffcf3f; }
+#pAstro ul.facts { margin: 4px 0; padding-left: 18px; color: #d5dbff; font-size: 14px; }
+#pAstro ul.facts li { margin: 4px 0; }
+#pAstro .pl { color: #d5dbff; font-size: 14px; }
 .pcard { border-bottom: 1px solid rgba(120,140,220,0.3); padding: 10px 0 12px; }
 .pcard canvas { position: static; display: block; width: 420px; height: 130px; border-radius: 10px; }
 .pcard h4 { margin: 8px 0 2px; font-size: 20px; }
@@ -73,11 +82,11 @@ li.none { color: #aab3e0; }
 <canvas id="sky"></canvas>
 <div id="top">
   <div class="l">
-    <a id="home" href="../index.html">&#8249; Menu</a><button id="clock"><div id="clockDate"></div><div id="clockTime"></div><div id="clockHint">&#128197; Tap for time travel</div></button>
+    <a id="home" href="../index.html">&#8249; Apps</a><button id="clock"><div id="clockDate"></div><div id="clockTime"></div><div id="clockHint">&#128197; Tap for time travel</div></button>
     <div id="placeLbl"></div>
   </div>
   <div class="r">
-    <select id="viewSel" class="sel"><option value="flat">Flat whole sky</option><option value="surface">From the ground</option><option value="chart">Star chart</option><option value="dome">Dome view</option></select><button id="btnSearch">Find</button><button id="btnPlanets">Planets</button><button id="btnEvents">Events</button><button id="btnLayers">Layers</button><button id="btnLoc">Place</button><button id="btnPoint">Point</button><button id="btnHelp">?</button>
+    <select id="viewSel" class="sel"><option value="flat">Flat whole sky</option><option value="surface">From the ground</option><option value="chart">Star chart</option><option value="dome">Dome view</option></select><button id="btnMenu">&#9776; Menu</button>
   </div>
 </div>
 <div id="zoom"><button id="btnZoomIn">+</button><button id="btnZoomOut">&#8722;</button></div>
@@ -88,6 +97,17 @@ li.none { color: #aab3e0; }
 <div id="card"></div>
 <div id="toast"></div>
 
+<div class="panel" id="pMenu">
+  <button class="mi" id="btnSearch">Find a star, planet or constellation</button>
+  <button class="mi" id="btnPlanets">Planets &amp; dwarf planets (live)</button>
+  <button class="mi" id="btnEvents">Sky events (eclipses, meteors, Moon)</button>
+  <button class="mi" id="btnAstro">Astrology reading</button>
+  <button class="mi" id="btnLayers">Layers &amp; settings</button>
+  <button class="mi" id="btnLoc">Place (where you are)</button>
+  <button class="mi" id="btnPoint">Point at the sky (motion sensor)</button>
+  <button class="mi" id="btnHelp">Help</button>
+</div>
+<div class="panel" id="pAstro"><button class="x">Close</button><h2>Astrology reading</h2><div id="astroBody"></div></div>
 <div class="panel" id="pSearch"><button class="x">Close</button><h2>Find</h2>
   <input id="q" type="text" placeholder="Planet, star, constellation..." autocomplete="off" autocorrect="off" style="width:92%">
   <ul id="results"></ul></div>
@@ -1843,7 +1863,7 @@ function saturnRingTilt(st) {
       var start = function () {
         S.sensor = true; S.sf = null; S.headOff = null; S.lastOri = 0; $('viewSel').value = 'dome';
         window.addEventListener('deviceorientation', onOrient, false);
-        $('btnPoint').className = 'on';
+        $('btnPoint').className = 'mi on'; $('btnMenu').className = 'on';
         toast('Hold the iPad up and point it at the sky');
         clearTimeout(oriTimer);
         oriTimer = setTimeout(function () { if (!S.lastOri) { toast('No motion sensor found. This works on the iPad itself, opened from the web address.'); setSensor(false); } }, 2500);
@@ -1853,7 +1873,7 @@ function saturnRingTilt(st) {
       } else start();
     } else {
       if (S.sensor && S.sf) { var aa = altAz(S.sf); S.az = aa.az; S.alt = aa.alt; }
-      S.sensor = false; window.removeEventListener('deviceorientation', onOrient, false); $('btnPoint').className = ''; $('viewSel').value = cfg.view;
+      S.sensor = false; window.removeEventListener('deviceorientation', onOrient, false); $('btnPoint').className = 'mi'; $('btnMenu').className = ''; $('viewSel').value = cfg.view;
     }
     dirty = true;
   }
@@ -2205,6 +2225,146 @@ function saturnRingTilt(st) {
   $('viewSel').value = cfg.view;
   $('viewSel').onchange = function () { cfg.view = this.value; save(); if (S.sensor) setSensor(false); dirty = true; };
 
+  /* ---------- astrology reading ---------- */
+  var SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  var SIGN_SYM = ['\u2648', '\u2649', '\u264a', '\u264b', '\u264c', '\u264d', '\u264e', '\u264f', '\u2650', '\u2651', '\u2652', '\u2653'];
+  var SIGN_EL = ['Fire', 'Earth', 'Air', 'Water'];
+  var SIGN_TXT = [
+    'bold, eager and full of energy; loves to be first',
+    'steady, patient and loyal; enjoys comfort, good food and beautiful things',
+    'curious, chatty and quick; loves ideas, games and learning',
+    'caring, protective and home-loving; feels things deeply',
+    'warm, proud and playful; loves to shine and to be generous',
+    'careful, helpful and thoughtful; likes things done just right',
+    'friendly and fair; seeks balance, beauty and harmony with others',
+    'intense, loyal and private; feels strongly and digs deep',
+    'adventurous, cheerful and honest; loves travel and big questions',
+    'hard-working, patient and ambitious; builds things that last',
+    'original, independent and friendly; thinks about the future and the group',
+    'dreamy, kind and imaginative; very sensitive and artistic'
+  ];
+  var PL_TXT = {
+    sun: 'who you are at heart', moon: 'feelings and moods', mercury: 'thinking and talking', venus: 'love, friendship and taste',
+    mars: 'energy and drive', jupiter: 'luck, growth and big plans', saturn: 'rules, patience and hard lessons',
+    uranus: 'surprises and change', neptune: 'dreams and imagination', pluto: 'deep transformation'
+  };
+  var ASPECTS = [[0, 'conjunction', 8, 'blend their energies together'], [60, 'sextile', 5, 'help each other with an easy opportunity'], [90, 'square', 6, 'create tension that pushes for action'], [120, 'trine', 7, 'flow together smoothly'], [180, 'opposition', 8, 'pull in opposite directions, asking for balance']];
+  var ASTRO_BODIES = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+  function eclLonOf(st, n, lat, lon) {
+    var v = n === 'moon' ? st.bodies.moon.eq : st.bodies[n].eq;
+    if (n === 'sun') return st.bodies.sun.lon;
+    return eqToEcl(v, st.eps).lon;
+  }
+  function angles(st) {
+    // Ascendant (eastern horizon) and Midheaven (meridian) found numerically on the ecliptic
+    var E = eqToEnuMatrix(lstDeg(st, cfg.lon), cfg.lat), ce = Math.cos(st.eps), se = Math.sin(st.eps), i;
+    function enu(l) { var x = Math.cos(l * RAD), y = Math.sin(l * RAD); return mulMV(E, [x, y * ce, y * se]); }
+    var asc = null, mc = null, best = -2, prev = enu(0), cur;
+    for (i = 1; i <= 720; i++) {
+      var l = i / 2; cur = enu(l);
+      if (prev[2] < 0 && cur[2] >= 0 && cur[0] > 0) { var lo = l - 0.5, hi = l, k; for (k = 0; k < 20; k++) { var m = (lo + hi) / 2; if (enu(m)[2] < 0) lo = m; else hi = m; } asc = norm360((lo + hi) / 2); }
+      if (prev[2] >= 0 && cur[2] < 0 && cur[0] > 0 && asc === null) { var lo2 = l - 0.5, hi2 = l, k2; for (k2 = 0; k2 < 20; k2++) { var m2 = (lo2 + hi2) / 2; if (enu(m2)[2] >= 0) lo2 = m2; else hi2 = m2; } asc = norm360((lo2 + hi2) / 2); }
+      if (Math.abs(cur[0]) < 0.02 && cur[2] > best) { best = cur[2]; mc = l; }
+      prev = cur;
+    }
+    return { asc: asc, mc: mc };
+  }
+  function signOf(l) { return Math.floor(norm360(l) / 30); }
+  function degIn(l) { var d = norm360(l) % 30; return Math.floor(d) + '\u00b0' + ('0' + Math.floor((d % 1) * 60)).slice(-2) + '\u2032'; }
+  function fillAstro() {
+    var c = getState(), st = c.st, st2 = skyState(S.t + 86400000), pos = {}, i, j, n, h = '';
+    for (i = 0; i < ASTRO_BODIES.length; i++) {
+      n = ASTRO_BODIES[i]; var l1 = eclLonOf(st, n), l2 = eclLonOf(st2, n);
+      pos[n] = { l: l1, retro: n !== 'sun' && n !== 'moon' && norm180(l2 - l1) < 0 };
+    }
+    var an = angles(st);
+    h += '<p class="sub">' + esc(fmtDate(S.t, true) + ', ' + fmtTime(S.t) + ' \u00b7 ' + (cfg.place || 'your location')) + '</p>';
+    h += '<p class="sub2">Astrology is an old tradition for fun and stories, not science. It uses the zodiac signs (tropical zodiac), which no longer line up with the real constellations.</p>';
+    h += '<canvas id="astroWheel" width="400" height="400"></canvas>';
+    // big three
+    var sS = signOf(pos.sun.l), sM = signOf(pos.moon.l);
+    h += '<h4>The big three</h4><ul class="facts">';
+    h += '<li><b>Sun in ' + SIGNS[sS] + '</b> (' + SIGN_EL[sS % 4] + ' sign): ' + SIGN_TXT[sS] + '.</li>';
+    h += '<li><b>Moon in ' + SIGNS[sM] + '</b>: feelings are ' + SIGN_TXT[sM] + '.</li>';
+    if (an.asc !== null) { var sA = signOf(an.asc); h += '<li><b>Rising sign ' + SIGNS[sA] + '</b> (' + degIn(an.asc) + '): the sign coming up over the eastern horizon right now. It colors first impressions: ' + SIGN_TXT[sA] + '.</li>'; }
+    h += '</ul>';
+    // all positions
+    h += '<h4>Where everything is</h4><ul class="facts">';
+    for (i = 0; i < ASTRO_BODIES.length; i++) {
+      n = ASTRO_BODIES[i]; var sg = signOf(pos[n].l);
+      h += '<li><b style="color:' + PINFO[n].c + '">' + PINFO[n].n + '</b> in ' + SIGN_SYM[sg] + '\ufe0e ' + SIGNS[sg] + ' ' + degIn(pos[n].l) + (pos[n].retro ? ' <b>retrograde</b>' : '') +
+        ' <span class="sub2">(' + PL_TXT[n] + ': ' + SIGN_TXT[sg].split(';')[0] + ')</span></li>';
+    }
+    if (an.mc !== null) h += '<li><b>Midheaven</b> in ' + SIGNS[signOf(an.mc)] + ' ' + degIn(an.mc) + ' <span class="sub2">(goals and career)</span></li>';
+    h += '</ul>';
+    // elements
+    var cnt = [0, 0, 0, 0]; for (i = 0; i < ASTRO_BODIES.length; i++) cnt[signOf(pos[ASTRO_BODIES[i]].l) % 4]++;
+    var top = 0; for (i = 1; i < 4; i++) if (cnt[i] > cnt[top]) top = i;
+    h += '<h4>Elements</h4><p class="pl">Fire ' + cnt[0] + ' \u00b7 Earth ' + cnt[1] + ' \u00b7 Air ' + cnt[2] + ' \u00b7 Water ' + cnt[3] + '. Most planets are in ' + SIGN_EL[top] + ' signs: ' +
+      ['a lively, adventurous sky', 'a practical, steady sky', 'a sky for ideas and talking', 'a feeling, caring sky'][top] + '.</p>';
+    // aspects
+    var asp = [];
+    for (i = 0; i < ASTRO_BODIES.length; i++) for (j = i + 1; j < ASTRO_BODIES.length; j++) {
+      var a = ASTRO_BODIES[i], b = ASTRO_BODIES[j], d = Math.abs(norm180(pos[a].l - pos[b].l)), k3;
+      for (k3 = 0; k3 < ASPECTS.length; k3++) if (Math.abs(d - ASPECTS[k3][0]) <= ASPECTS[k3][2]) asp.push({ a: a, b: b, t: ASPECTS[k3], orb: Math.abs(d - ASPECTS[k3][0]) });
+    }
+    asp.sort(function (x, y) { return x.orb - y.orb; });
+    h += '<h4>Aspects (angles between planets)</h4><ul class="facts">';
+    for (i = 0; i < asp.length && i < 12; i++) h += '<li><b>' + PINFO[asp[i].a].n + ' ' + asp[i].t[1] + ' ' + PINFO[asp[i].b].n + '</b> (' + asp[i].orb.toFixed(1) + '\u00b0 off): ' + PL_TXT[asp[i].a] + ' and ' + PL_TXT[asp[i].b] + ' ' + asp[i].t[3] + '.</li>';
+    if (!asp.length) h += '<li>No major aspects.</li>';
+    h += '</ul>';
+    // real sky comparison
+    var realSun = conOfVecDate(st.bodies.sun.eq, st.P);
+    h += '<h4>Astrology vs. the real sky</h4><p class="pl">The zodiac says the Sun is in ' + SIGNS[sS] + ', but in the real sky today it sits in front of the constellation <b>' + esc(realSun && CONS[realSun] ? CONS[realSun].name : '?') + '</b>. The signs were fixed about 2,000 years ago, and Earth\u2019s slow wobble (precession) has shifted the sky since then.</p>';
+    h += '<p class="sub2">Tip: use Time travel to see the sky on a birthday. Set the birth time and Place for the rising sign to be right.</p>';
+    $('astroBody').innerHTML = h;
+    drawWheel($('astroWheel'), pos, an);
+  }
+  function drawWheel(cv, pos, an) {
+    var g = cv.getContext('2d'), W2 = cv.width, cx = W2 / 2, cy = W2 / 2, R1 = 190, R2 = 155, R3 = 120, i;
+    var rot = an.asc !== null ? an.asc : 0; // put the Ascendant on the left like a normal chart
+    function ang(l) { return Math.PI - (l - rot) * RAD; }
+    g.fillStyle = '#0b1030'; g.fillRect(0, 0, W2, W2);
+    var elCol = ['rgba(255,110,80,0.25)', 'rgba(120,200,90,0.25)', 'rgba(255,230,120,0.22)', 'rgba(90,150,255,0.25)'];
+    for (i = 0; i < 12; i++) {
+      var a0 = ang(i * 30), a1 = ang(i * 30 + 30);
+      g.fillStyle = elCol[i % 4]; g.beginPath(); g.arc(cx, cy, R1, a1, a0); g.arc(cx, cy, R2, a0, a1, true); g.closePath(); g.fill();
+      var am = ang(i * 30 + 15);
+      g.fillStyle = '#e8ecff'; g.font = '13px Helvetica, Arial, sans-serif'; g.textAlign = 'center';
+      g.fillText(SIGNS[i].slice(0, 3), cx + (R1 + R2) / 2 * Math.cos(am), cy + (R1 + R2) / 2 * Math.sin(am) + 4);
+    }
+    g.strokeStyle = 'rgba(180,190,240,0.6)'; g.lineWidth = 1;
+    g.beginPath(); g.arc(cx, cy, R1, 0, 6.2832); g.stroke(); g.beginPath(); g.arc(cx, cy, R2, 0, 6.2832); g.stroke(); g.beginPath(); g.arc(cx, cy, R3, 0, 6.2832); g.stroke();
+    for (i = 0; i < 12; i++) { var aa = ang(i * 30); g.beginPath(); g.moveTo(cx + R2 * Math.cos(aa), cy + R2 * Math.sin(aa)); g.lineTo(cx + R1 * Math.cos(aa), cy + R1 * Math.sin(aa)); g.stroke(); }
+    // horizon / meridian axes
+    if (an.asc !== null) {
+      g.strokeStyle = 'rgba(140,220,120,0.9)'; g.lineWidth = 2; var aA = ang(an.asc);
+      g.beginPath(); g.moveTo(cx + R2 * Math.cos(aA), cy + R2 * Math.sin(aA)); g.lineTo(cx - R2 * Math.cos(aA), cy - R2 * Math.sin(aA)); g.stroke();
+      g.fillStyle = 'rgba(160,230,140,1)'; g.font = 'bold 11px Helvetica, Arial, sans-serif'; g.fillText('ASC', cx + (R3 - 14) * Math.cos(aA), cy + (R3 - 14) * Math.sin(aA) + 4);
+    }
+    if (an.mc !== null) {
+      g.strokeStyle = 'rgba(255,140,160,0.8)'; var aM = ang(an.mc);
+      g.beginPath(); g.moveTo(cx + R2 * Math.cos(aM), cy + R2 * Math.sin(aM)); g.lineTo(cx - R2 * Math.cos(aM), cy - R2 * Math.sin(aM)); g.stroke();
+      g.fillStyle = 'rgba(255,150,170,1)'; g.fillText('MC', cx + (R3 - 14) * Math.cos(aM), cy + (R3 - 14) * Math.sin(aM) + 4);
+    }
+    g.lineWidth = 1;
+    // planets (spread overlapping ones)
+    var list = ASTRO_BODIES.map(function (n) { return { n: n, l: pos[n].l, r: R2 - 16 }; });
+    list.sort(function (a, b) { return a.l - b.l; });
+    for (i = 1; i < list.length; i++) if (Math.abs(norm180(list[i].l - list[i - 1].l)) < 7) list[i].r = list[i - 1].r === R2 - 16 ? R2 - 38 : R2 - 16;
+    for (i = 0; i < list.length; i++) {
+      var p = list[i], ap = ang(p.l), x = cx + p.r * Math.cos(ap), y = cy + p.r * Math.sin(ap);
+      g.strokeStyle = PINFO[p.n].c; g.beginPath(); g.moveTo(cx + R2 * Math.cos(ap), cy + R2 * Math.sin(ap)); g.lineTo(cx + (R2 - 6) * Math.cos(ap), cy + (R2 - 6) * Math.sin(ap)); g.stroke();
+      g.fillStyle = PINFO[p.n].c; g.beginPath(); g.arc(x, y, 4, 0, 6.2832); g.fill();
+      g.font = 'bold 10px Helvetica, Arial, sans-serif'; g.fillText(PINFO[p.n].n.slice(0, 3), x, y - 7);
+    }
+    g.textAlign = 'left';
+  }
+
+  $('btnAstro').onclick = function () { if (openPanel('pAstro')) { $('astroBody').innerHTML = '<p class="sub">Reading the sky\u2026</p>'; setTimeout(fillAstro, 30); } };
+  $('btnMenu').onclick = function () { openPanel('pMenu'); };
+  var mbs = document.querySelectorAll('#pMenu button.mi'), mbi;
+  for (mbi = 0; mbi < mbs.length; mbi++) mbs[mbi].addEventListener('click', function () { if (this.id === 'btnPoint') closePanels(); }, false);
   /* ---------- loop ---------- */
   var lastTick = 0, lastLive = 0, lastPl = 0, plT = null;
   function loop(ts) {
