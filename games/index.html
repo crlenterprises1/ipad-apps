@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .set h2{font-weight:normal;font-size:6vmin;margin:3vmin 0 2vmin}
 .set button{display:inline-block;margin:0 1.5vmin 2vmin 0;padding:2vmin 4vmin;border-radius:5vmin;background:#18246b;color:#fff;font-size:4.6vmin;box-shadow:0 .8vmin 0 #050b26}
 .set button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
+.set p.cred{font-size:2.3vmin;opacity:.6;margin-top:4vmin;line-height:1.35}
 .set p{font-size:3.6vmin;opacity:.8;margin:0 0 1vmin}
 #title{-webkit-flex:1;flex:1;min-width:0;margin:0 2vmin;text-overflow:ellipsis;text-align:center;color:#fff;font-size:7vmin;text-shadow:0 .5vmin 0 #3b2a8a;white-space:nowrap;overflow:hidden}
 #stars{min-width:11vmin;height:9vmin;line-height:9vmin;border-radius:5vmin;background:#ffce00;color:#7a4a00;padding:0 2.5vmin;font-size:5vmin;text-align:center;box-shadow:0 .8vmin 0 #c48d00}
@@ -42,10 +43,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center}
 /* home tiles */
 #tiles{position:absolute;top:2vmin;left:3vmin;right:3vmin;bottom:4vmin;-webkit-align-content:center;align-content:center}
-.tile{width:22.4%;height:44%;margin:1.2%;border-radius:5vmin;position:relative;color:#fff;box-shadow:0 1.4vmin 0 rgba(0,0,0,.22);overflow:hidden}
+.tile{width:30%;height:29.5%;margin:1%;border-radius:5vmin;position:relative;color:#fff;box-shadow:0 1.4vmin 0 rgba(0,0,0,.22);overflow:hidden}
 .tile .pic{position:absolute;top:8%;left:0;right:0;height:62%;text-align:center}
 .tile .pic svg{height:100%;width:80%}
-.tile .em{font-size:15vmin;line-height:1;display:block;margin-top:2%}
+.tile .em{font-size:12vmin;line-height:1;display:block;margin-top:2%}
 .tile .lab{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:5vmin;text-shadow:0 .4vmin 0 rgba(0,0,0,.25)}
 .tile:active,.big:active,.pick:active,.ani:active{-webkit-transform:scale(.95);transform:scale(.95)}
 /* prompt */
@@ -112,8 +113,23 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .modes{position:absolute;top:0;left:0;right:0;text-align:center;z-index:3}
 .modes button{display:inline-block;margin:0 1.2vmin;padding:1.6vmin 4vmin;border-radius:6vmin;background:#18246b;color:#fff;font-size:5vmin;box-shadow:0 .8vmin 0 #050b26}
 #dwb{position:absolute;right:2vmin;top:0;z-index:4;padding:1vmin 2.2vmin;border-radius:3vmin;background:#18246b;color:#fff;font-size:3vmin;box-shadow:0 .5vmin 0 #050b26}
+#esm{margin-left:4vmin!important;background:#ff6fb5!important;color:#fff!important;box-shadow:0 .8vmin 0 #b03a78!important}
+#esp{position:absolute;top:10vmin;left:0;right:0;bottom:0}
+.esg{position:absolute;top:11vmin;left:2vmin;right:2vmin;bottom:3vmin;-webkit-align-content:center;align-content:center}
+.esc{width:18%;height:44%;margin:1%;border-radius:5vmin;background:#fff;box-shadow:0 1vmin 0 rgba(0,0,0,.18);position:relative;text-align:center}
+.esc.e12{width:14.6%;height:42%;margin:.7%}
+.esc .dot{position:absolute;top:8%;left:50%;width:15vmin;height:15vmin;margin-left:-7.5vmin;border-radius:50%}
+.esc .dig,.espk .dig{display:block;font-size:15vmin;line-height:1.1;color:#3b2a8a}
+.esc .em{display:block;font-size:13vmin;line-height:1.2;position:absolute;top:3%;left:0;right:0}
+.esc .dig{position:absolute;top:3%;left:0;right:0}
+.e12 .es{font-size:4vmin}
+.esc .es{position:absolute;left:0;right:0;bottom:19%;font-size:5.4vmin;color:#c2185b}
+.esc .en{position:absolute;left:0;right:0;bottom:5%;font-size:3.4vmin;opacity:.6}
+.espk .em{display:block;font-size:20vmin;line-height:30vmin}
+.espk .dig{font-size:20vmin;line-height:30vmin}
+.ask i{font-style:normal;color:#c2185b}
 #dwb.on{background:#ffce00;color:#7a4a00;box-shadow:0 .5vmin 0 #c48d00}
-@media (orientation:portrait){.ani .em{font-size:16vmin;margin-top:8%}#dwb{top:11.5vmin}#title{font-size:5.6vmin}}
+@media (orientation:portrait){.esg{top:19vmin}#esp{top:18vmin}.esc,.esc.e12{width:30%;height:22%;margin:1%}.esc .dot{width:10vmin;height:10vmin;margin-left:-5vmin}.esc .dig{font-size:10vmin}.esc .em{font-size:10vmin}.ani .em{font-size:16vmin;margin-top:8%}#dwb{top:11.5vmin}#title{font-size:5.6vmin}}
 .modes button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
 #rk{position:absolute;font-size:9vmin;line-height:1;z-index:4;pointer-events:none;-webkit-transition:left 1s ease-in-out,top 1s ease-in-out;transition:left 1s ease-in-out,top 1s ease-in-out}
 #sol .pn{position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;margin:-4vmin 0 0 -4vmin;border-radius:50%;background:#ef3b36;color:#fff;font-size:5vmin;line-height:8vmin;text-align:center;display:none;pointer-events:none}
@@ -196,6 +212,39 @@ var ANIMALS = [
   ['\uD83D\uDC14','chicken','Cluck!','cluck cluck'],['\uD83E\uDD81','lion','Roar!','roar'],['\uD83D\uDC35','monkey','Ooh ooh!','ooh ooh, ah ah'],
   ['\uD83D\uDC38','frog','Ribbit!','ribbit'],['\uD83D\uDC18','elephant','Toot!','toot toot'],['\uD83D\uDC1D','bee','Buzz!','buzz']
 ];
+var AFACTS = [
+  ['Cows give us milk.','A cow\u2019s tummy has four parts!'],['Pigs love to roll in mud to stay cool.','Pigs are very smart.'],
+  ['Dogs wag their tails when they are happy.','Dogs can smell much better than people.'],['Cats purr when they are happy.','Cats can see well in the dark.'],
+  ['Sheep have soft, woolly coats.','Wool from sheep can make warm sweaters.'],['Horses can sleep standing up!','Baby horses are called foals.'],
+  ['Chickens lay eggs.','Baby chickens are called chicks.'],['Lions live in families called prides.','A lion\u2019s roar can be heard far, far away!'],
+  ['Monkeys love to swing in trees.','Monkeys love to eat bananas and fruit.'],['Frogs start life as tadpoles.','Frogs catch bugs with their long, sticky tongues!'],
+  ['Elephants are the biggest animals on land.','Elephants use their trunks like a hand.'],['Bees make honey.','Bees help flowers grow.']
+];
+/* Spanish game: [spanish, english, look] */
+var ES_COLORS = [
+  ['rojo','red','#ef3b36'],['azul','blue','#2a6fdb'],['amarillo','yellow','#ffd400'],['verde','green','#3bb54a'],['naranja','orange','#ff8a00'],
+  ['morado','purple','#8e44c9'],['rosa','pink','#ff6fb5'],['blanco','white','#ffffff'],['negro','black','#222222'],['marr\u00f3n','brown','#8b5a2b']
+];
+var ES_NUMS = [
+  ['uno','one','1'],['dos','two','2'],['tres','three','3'],['cuatro','four','4'],['cinco','five','5'],
+  ['seis','six','6'],['siete','seven','7'],['ocho','eight','8'],['nueve','nine','9'],['diez','ten','10']
+];
+var ES_ANIMALS = [
+  ['vaca','cow','\uD83D\uDC2E'],['cerdo','pig','\uD83D\uDC37'],['perro','dog','\uD83D\uDC36'],['gato','cat','\uD83D\uDC31'],
+  ['oveja','sheep','\uD83D\uDC11'],['caballo','horse','\uD83D\uDC34'],['gallina','chicken','\uD83D\uDC14'],['le\u00f3n','lion','\uD83E\uDD81'],
+  ['mono','monkey','\uD83D\uDC35'],['rana','frog','\uD83D\uDC38'],['elefante','elephant','\uD83D\uDC18'],['abeja','bee','\uD83D\uDC1D']
+];
+var ES_PRAISE = ['\u00a1Muy bien!','\u00a1Excelente!','\u00a1Bravo!','\u00a1S\u00ed!'];
+/* real animal sounds (in snd/), by animal name */
+var SOUNDS = {};
+(function(){ var a = ['cow','pig','dog','cat','sheep','horse','chicken','lion','monkey','frog','elephant','bee']; for(var i=0;i<a.length;i++) SOUNDS[a[i]] = 'snd/'+a[i]+'.mp3'; })();
+/* where the sounds and photos came from (Wikimedia Commons; licenses as listed there) */
+var CREDITS = [
+  ['Single Cow Moo','CC BY-SA 4.0'],['Mudchute pig 1, 2, 3','CC BY-SA 3.0'],['Barking of a dog 2','CC BY-SA 3.0'],
+  ['Meow of a Siamese cat - freemaster2','CC0'],['Sheep bleating','Public domain'],['Wiehern (horse)','Public domain'],
+  ['Hen announcing shes lain an egg','Public domain'],['Lion raring-sound1TamilNadu178','Public domain'],['Brown woolly monkey alarm call','CC BY-SA 4.0'],
+  ['Single Frog Croak','CC BY-SA 4.0'],['Elephant voice - trumpeting','CC0'],['Bee buzzing sound (animal noises)','CC BY 3.0']
+];
 var NAME = 'Logan';
 /* real photos (in img/), shown beside the drawings; filled in by name */
 var PHOTOS = {};
@@ -264,7 +313,7 @@ var ac = null;
 function unlock(){
   if(ac) return;
   try{ var A = window.AudioContext || window.webkitAudioContext; if(A){ ac = new A(); var b=ac.createBuffer(1,1,22050), s=ac.createBufferSource(); s.buffer=b; s.connect(ac.destination); s.start ? s.start(0) : s.noteOn(0); } }catch(e){ ac = null; }
-  if(ac) for(var p=0;p<PRAISE.length;p++){ var k=vkey(PRAISE[p]); if(k in CLIPS) vload(CLIPS[k], function(){}); }
+  if(ac) for(var p=0;p<PRAISE.length;p++){ var k=vkey(PRAISE[p]); if(k in CLIPS) vpre(CLIPS[k]); }
 }
 function tone(f, t0, len, type){
   if(!ac) return;
@@ -279,14 +328,15 @@ function chime(){ tone(523,0,.25); tone(659,.1,.25); tone(784,.2,.4); tone(1046,
 function boop(){ tone(220,0,.25,'triangle'); }
 function pip(n){ tone(440+n*60,0,.18,'triangle'); }
 /* voice: recorded clips of a natural voice, one per sentence; falls back to the iPad's own voice */
-var CLIPS = {"a":0,"a is for apple":1,"a l i e n":2,"alien":3,"all the planets go around the sun":4,"and l is for logan":5,"b":6,"b a l l":7,"b e d":8,"b e e":9,"b is for banana":10,"b u s":11,"ball":12,"bed":13,"bee":14,"blast off":15,"box ends with x":16,"bus":17,"c":18,"c a k e":19,"c a r":20,"c a t":21,"c is for cat":22,"c o w":23,"cake":24,"car":25,"cat":26,"ceres":27,"ceres has shiny white spots made of salt":28,"ceres is a dwarf planet in the asteroid belt":29,"cow":30,"d":31,"d is for dog":32,"d o g":33,"dog":34,"dwarf planets are off":35,"dwarf planets are on":36,"e":37,"e a r t h":38,"e is for elephant":39,"earth":40,"earth has water trees and people":41,"earth is our home":42,"eight":43,"eight aliens":44,"eight apples":45,"eight balloons":46,"eight cars":47,"eight earths":48,"eight fish":49,"eight flowers":50,"eight ladybugs":51,"eight moons":52,"eight rockets":53,"eight stars":54,"eight turtles":55,"eleven":56,"eris":57,"eris is one of the biggest dwarf planets":58,"eris is so far away one year there is 559 earth years":59,"f":60,"f i s h":61,"f is for fish":62,"find black":63,"find blue":64,"find brown":65,"find ceres":66,"find earth":67,"find eris":68,"find green":69,"find haumea":70,"find jupiter":71,"find makemake":72,"find mars":73,"find mercury":74,"find neptune":75,"find orange":76,"find pink":77,"find pluto":78,"find purple":79,"find red":80,"find saturn":81,"find sun":82,"find the alien":83,"find the ball":84,"find the bed":85,"find the bee":86,"find the bus":87,"find the cake":88,"find the car":89,"find the cat":90,"find the circle":91,"find the cow":92,"find the diamond":93,"find the dog":94,"find the earth":95,"find the fish":96,"find the hat":97,"find the heart":98,"find the logan":99,"find the moon":100,"find the one after ceres":101,"find the one after earth":102,"find the one after eris":103,"find the one after haumea":104,"find the one after jupiter":105,"find the one after makemake":106,"find the one after mars":107,"find the one after mercury":108,"find the one after neptune":109,"find the one after pluto":110,"find the one after saturn":111,"find the one after sun":112,"find the one after the sun":113,"find the one after uranus":114,"find the one after venus":115,"find the oval":116,"find the pig":117,"find the rectangle":118,"find the rocket":119,"find the square":120,"find the star":121,"find the sun":122,"find the tree":123,"find the triangle":124,"find uranus":125,"find venus":126,"find white":127,"find yellow":128,"fish":129,"five":130,"five aliens":131,"five apples":132,"five balloons":133,"five cars":134,"five earths":135,"five fish":136,"five flowers":137,"five ladybugs":138,"five moons":139,"five rockets":140,"five stars":141,"five turtles":142,"four":143,"four aliens":144,"four apples":145,"four balloons":146,"four cars":147,"four earths":148,"four fish":149,"four flowers":150,"four ladybugs":151,"four moons":152,"four rockets":153,"four stars":154,"four turtles":155,"g":156,"g is for grapes":157,"great counting":158,"great job logan":159,"h":160,"h a t":161,"h is for house":162,"hat":163,"haumea":164,"haumea has two tiny moons":165,"haumea is a dwarf planet shaped like an egg because it spins so fast":166,"hooray":167,"i":168,"i is for ice cream":169,"it is a giant storm":170,"it keeps us warm":171,"j":172,"j is for jeans":173,"jupiter":174,"jupiter has a big red spot":175,"jupiter is the biggest planet of all":176,"k":177,"k is for key":178,"l":179,"l is for lion":180,"l o g a n":181,"let's write your name logan":182,"logan":183,"m":184,"m is for monkey":185,"m o o n":186,"makemake":187,"makemake is a reddish dwarf planet far past neptune":188,"makemake was found just after easter":189,"mars":190,"mars has giant red dust storms":191,"mars is the red planet":192,"mercury":193,"mercury is the closest planet to the sun":194,"mercury is the smallest planet":195,"mercury venus earth mars ceres jupiter saturn uranus neptune pluto haumea makemake eris":196,"mercury venus earth mars jupiter saturn uranus neptune":197,"moon":198,"n":199,"n is for nose":200,"neptune":201,"neptune is the farthest planet from the sun":202,"neptune is very cold and windy":203,"nine":204,"not yet":205,"now trace a":206,"now trace b":207,"now trace c":208,"now trace d":209,"now trace e":210,"now trace f":211,"now trace g":212,"now trace h":213,"now trace i":214,"now trace j":215,"now trace k":216,"now trace l":217,"now trace m":218,"now trace n":219,"now trace o":220,"now trace p":221,"now trace q":222,"now trace r":223,"now trace s":224,"now trace t":225,"now trace u":226,"now trace v":227,"now trace w":228,"now trace x":229,"now trace y":230,"now trace z":231,"o":232,"o is for octopus":233,"one":234,"one alien":235,"one apple":236,"one balloon":237,"one car":238,"one earth":239,"one fish":240,"one flower":241,"one ladybug":242,"one moon":243,"one rocket":244,"one star":245,"one turtle":246,"out of this world":247,"p":248,"p i g":249,"p is for pig":250,"pick a game logan":251,"pig":252,"pluto":253,"pluto is a dwarf planet with a big heart on it":254,"pluto is very far away and very cold":255,"q":256,"q is for queen":257,"r":258,"r is for rabbit":259,"r o c k e t":260,"rocket":261,"s":262,"s is for star":263,"s t a r":264,"s u n":265,"saturn":266,"saturn has beautiful rings":267,"saturn's rings are made of ice and rock":268,"seven":269,"seven aliens":270,"seven apples":271,"seven balloons":272,"seven cars":273,"seven earths":274,"seven fish":275,"seven flowers":276,"seven ladybugs":277,"seven moons":278,"seven rockets":279,"seven stars":280,"seven turtles":281,"six":282,"six aliens":283,"six apples":284,"six balloons":285,"six cars":286,"six earths":287,"six fish":288,"six flowers":289,"six ladybugs":290,"six moons":291,"six rockets":292,"six stars":293,"six turtles":294,"star":295,"start with the one next to the sun":296,"start with the planet next to it":297,"sun":298,"super":299,"t":300,"t is for tree":301,"t r e e":302,"tap a planet logan and the rocket will fly there":303,"tap an animal":304,"tap and count the aliens":305,"tap and count the apples":306,"tap and count the balloons":307,"tap and count the cars":308,"tap and count the earths":309,"tap and count the fish":310,"tap and count the flowers":311,"tap and count the ladybugs":312,"tap and count the moons":313,"tap and count the rockets":314,"tap and count the stars":315,"tap and count the turtles":316,"tap the planets in order":317,"ten":318,"that is alien":319,"that is ball":320,"that is bed":321,"that is bee":322,"that is black":323,"that is blue":324,"that is brown":325,"that is bus":326,"that is cake":327,"that is car":328,"that is cat":329,"that is ceres":330,"that is cow":331,"that is dog":332,"that is earth":333,"that is eris":334,"that is fish":335,"that is green":336,"that is hat":337,"that is haumea":338,"that is jupiter":339,"that is logan":340,"that is makemake":341,"that is mars":342,"that is mercury":343,"that is moon":344,"that is neptune":345,"that is orange":346,"that is pig":347,"that is pink":348,"that is pluto":349,"that is purple":350,"that is red":351,"that is rocket":352,"that is saturn":353,"that is star":354,"that is sun":355,"that is the circle":356,"that is the diamond":357,"that is the heart":358,"that is the oval":359,"that is the rectangle":360,"that is the square":361,"that is the star":362,"that is the sun":363,"that is the triangle":364,"that is tree":365,"that is uranus":366,"that is venus":367,"that is white":368,"that is yellow":369,"that's you":370,"the bee says buzz":371,"the cat says meow":372,"the chicken says cluck cluck":373,"the cow says moo":374,"the dog says woof woof":375,"the elephant says toot toot":376,"the frog says ribbit":377,"the horse says neigh":378,"the lion says roar":379,"the monkey says ooh ooh ah ah":380,"the pig says oink oink":381,"the sheep says baa":382,"the sun is a giant star":383,"thirteen":384,"this word says alien":385,"this word says ball":386,"this word says bed":387,"this word says bee":388,"this word says bus":389,"this word says cake":390,"this word says car":391,"this word says cat":392,"this word says cow":393,"this word says dog":394,"this word says earth":395,"this word says fish":396,"this word says hat":397,"this word says logan":398,"this word says moon":399,"this word says pig":400,"this word says rocket":401,"this word says star":402,"this word says sun":403,"this word says tree":404,"three":405,"three aliens":406,"three apples":407,"three balloons":408,"three cars":409,"three earths":410,"three fish":411,"three flowers":412,"three ladybugs":413,"three moons":414,"three rockets":415,"three stars":416,"three turtles":417,"trace the letter a":418,"trace the letter b":419,"trace the letter c":420,"trace the letter d":421,"trace the letter e":422,"trace the letter f":423,"trace the letter g":424,"trace the letter h":425,"trace the letter i":426,"trace the letter j":427,"trace the letter k":428,"trace the letter l":429,"trace the letter m":430,"trace the letter n":431,"trace the letter o":432,"trace the letter p":433,"trace the letter q":434,"trace the letter r":435,"trace the letter s":436,"trace the letter t":437,"trace the letter u":438,"trace the letter v":439,"trace the letter w":440,"trace the letter x":441,"trace the letter y":442,"trace the letter z":443,"tree":444,"twelve":445,"two":446,"two aliens":447,"two apples":448,"two balloons":449,"two cars":450,"two earths":451,"two fish":452,"two flowers":453,"two ladybugs":454,"two moons":455,"two rockets":456,"two stars":457,"two turtles":458,"u":459,"u is for umbrella":460,"uranus":461,"uranus is bluegreen and icy":462,"uranus spins on its side":463,"v":464,"v is for violin":465,"venus":466,"venus is the hottest planet":467,"venus is very bright in the night sky":468,"w":469,"w is for whale":470,"x":471,"y":472,"y is for yellow":473,"yay":474,"you did it":475,"you did it logan":476,"you read alien":477,"you read ball":478,"you read bed":479,"you read bee":480,"you read bus":481,"you read cake":482,"you read car":483,"you read cat":484,"you read cow":485,"you read dog":486,"you read earth":487,"you read fish":488,"you read hat":489,"you read logan":490,"you read moon":491,"you read pig":492,"you read rocket":493,"you read star":494,"you read sun":495,"you read tree":496,"you traced a":497,"you traced b":498,"you traced c":499,"you traced d":500,"you traced e":501,"you traced f":502,"you traced g":503,"you traced h":504,"you traced i":505,"you traced j":506,"you traced k":507,"you traced l":508,"you traced m":509,"you traced n":510,"you traced o":511,"you traced p":512,"you traced q":513,"you traced r":514,"you traced s":515,"you traced t":516,"you traced u":517,"you traced v":518,"you traced w":519,"you traced x":520,"you traced y":521,"you traced z":522,"you visited the whole solar system logan":523,"you wrote your name":524,"z":525,"z is for zigzag":526};
+var ESCLIPS = {"rojo":0,"azul":1,"amarillo":2,"verde":3,"naranja":4,"morado":5,"rosa":6,"blanco":7,"negro":8,"marr\u00f3n":9,"uno":10,"dos":11,"tres":12,"cuatro":13,"cinco":14,"seis":15,"siete":16,"ocho":17,"nueve":18,"diez":19,"vaca":20,"cerdo":21,"perro":22,"gato":23,"oveja":24,"caballo":25,"gallina":26,"le\u00f3n":27,"mono":28,"rana":29,"elefante":30,"abeja":31,"muy bien":32,"excelente":33,"bravo":34,"s\u00ed":35,"hola logan":36};
+var CLIPS = {"a":0,"a cow's tummy has four parts":527,"a is for apple":1,"a l i e n":2,"a lion's roar can be heard far far away":528,"alien":3,"all the planets go around the sun":4,"and l is for logan":5,"b":6,"b a l l":7,"b e d":8,"b e e":9,"b is for banana":10,"b u s":11,"baby chickens are called chicks":529,"baby horses are called foals":530,"ball":12,"bed":13,"bee":14,"bees help flowers grow":531,"bees make honey":532,"black":533,"blast off":15,"blue":534,"box ends with x":16,"brown":535,"bus":17,"c":18,"c a k e":19,"c a r":20,"c a t":21,"c is for cat":22,"c o w":23,"cake":24,"can you find":536,"car":25,"cat":26,"cats can see well in the dark":537,"cats purr when they are happy":538,"ceres":27,"ceres has shiny white spots made of salt":28,"ceres is a dwarf planet in the asteroid belt":29,"chicken":539,"chickens lay eggs":540,"cow":30,"cows give us milk":541,"d":31,"d is for dog":32,"d o g":33,"dog":34,"dogs can smell much better than people":542,"dogs wag their tails when they are happy":543,"dwarf planets are off":35,"dwarf planets are on":36,"e":37,"e a r t h":38,"e is for elephant":39,"earth":40,"earth has water trees and people":41,"earth is our home":42,"eight":43,"eight aliens":44,"eight apples":45,"eight balloons":46,"eight cars":47,"eight earths":48,"eight fish":49,"eight flowers":50,"eight ladybugs":51,"eight moons":52,"eight rockets":53,"eight stars":54,"eight turtles":55,"elephant":544,"elephants are the biggest animals on land":545,"elephants use their trunks like a hand":546,"eleven":56,"eris":57,"eris is one of the biggest dwarf planets":58,"eris is so far away one year there is 559 earth years":59,"f":60,"f i s h":61,"f is for fish":62,"find black":63,"find blue":64,"find brown":65,"find ceres":66,"find earth":67,"find eris":68,"find green":69,"find haumea":70,"find jupiter":71,"find makemake":72,"find mars":73,"find mercury":74,"find neptune":75,"find orange":76,"find pink":77,"find pluto":78,"find purple":79,"find red":80,"find saturn":81,"find sun":82,"find the alien":83,"find the ball":84,"find the bed":85,"find the bee":86,"find the bus":87,"find the cake":88,"find the car":89,"find the cat":90,"find the circle":91,"find the cow":92,"find the diamond":93,"find the dog":94,"find the earth":95,"find the fish":96,"find the hat":97,"find the heart":98,"find the logan":99,"find the moon":100,"find the one after ceres":101,"find the one after earth":102,"find the one after eris":103,"find the one after haumea":104,"find the one after jupiter":105,"find the one after makemake":106,"find the one after mars":107,"find the one after mercury":108,"find the one after neptune":109,"find the one after pluto":110,"find the one after saturn":111,"find the one after sun":112,"find the one after the sun":113,"find the one after uranus":114,"find the one after venus":115,"find the oval":116,"find the pig":117,"find the rectangle":118,"find the rocket":119,"find the square":120,"find the star":121,"find the sun":122,"find the tree":123,"find the triangle":124,"find uranus":125,"find venus":126,"find white":127,"find yellow":128,"fish":129,"five":130,"five aliens":131,"five apples":132,"five balloons":133,"five cars":134,"five earths":135,"five fish":136,"five flowers":137,"five ladybugs":138,"five moons":139,"five rockets":140,"five stars":141,"five turtles":142,"four":143,"four aliens":144,"four apples":145,"four balloons":146,"four cars":147,"four earths":148,"four fish":149,"four flowers":150,"four ladybugs":151,"four moons":152,"four rockets":153,"four stars":154,"four turtles":155,"frog":547,"frogs catch bugs with their long sticky tongues":548,"frogs start life as tadpoles":549,"g":156,"g is for grapes":157,"great counting":158,"great job logan":159,"green":550,"h":160,"h a t":161,"h is for house":162,"hat":163,"haumea":164,"haumea has two tiny moons":165,"haumea is a dwarf planet shaped like an egg because it spins so fast":166,"hooray":167,"horse":551,"horses can sleep standing up":552,"i":168,"i is for ice cream":169,"in spanish":553,"it is a giant storm":170,"it keeps us warm":171,"j":172,"j is for jeans":173,"jupiter":174,"jupiter has a big red spot":175,"jupiter is the biggest planet of all":176,"k":177,"k is for key":178,"l":179,"l is for lion":180,"l o g a n":181,"let's learn spanish":554,"let's write your name logan":182,"lion":555,"lions live in families called prides":556,"logan":183,"m":184,"m is for monkey":185,"m o o n":186,"makemake":187,"makemake is a reddish dwarf planet far past neptune":188,"makemake was found just after easter":189,"mars":190,"mars has giant red dust storms":191,"mars is the red planet":192,"means bee":557,"means black":558,"means blue":559,"means brown":560,"means cat":561,"means chicken":562,"means cow":563,"means dog":564,"means eight":565,"means elephant":566,"means five":567,"means four":568,"means frog":569,"means green":570,"means horse":571,"means lion":572,"means monkey":573,"means nine":574,"means one":575,"means orange":576,"means pig":577,"means pink":578,"means purple":579,"means red":580,"means seven":581,"means sheep":582,"means six":583,"means ten":584,"means three":585,"means two":586,"means white":587,"means yellow":588,"mercury":193,"mercury is the closest planet to the sun":194,"mercury is the smallest planet":195,"mercury venus earth mars ceres jupiter saturn uranus neptune pluto haumea makemake eris":196,"mercury venus earth mars jupiter saturn uranus neptune":197,"monkey":589,"monkeys love to eat bananas and fruit":590,"monkeys love to swing in trees":591,"moon":198,"n":199,"n is for nose":200,"neptune":201,"neptune is the farthest planet from the sun":202,"neptune is very cold and windy":203,"nine":204,"not yet":205,"now trace a":206,"now trace b":207,"now trace c":208,"now trace d":209,"now trace e":210,"now trace f":211,"now trace g":212,"now trace h":213,"now trace i":214,"now trace j":215,"now trace k":216,"now trace l":217,"now trace m":218,"now trace n":219,"now trace o":220,"now trace p":221,"now trace q":222,"now trace r":223,"now trace s":224,"now trace t":225,"now trace u":226,"now trace v":227,"now trace w":228,"now trace x":229,"now trace y":230,"now trace z":231,"o":232,"o is for octopus":233,"one":234,"one alien":235,"one apple":236,"one balloon":237,"one car":238,"one earth":239,"one fish":240,"one flower":241,"one ladybug":242,"one moon":243,"one rocket":244,"one star":245,"one turtle":246,"orange":592,"out of this world":247,"p":248,"p i g":249,"p is for pig":250,"pick a game logan":251,"pig":252,"pigs are very smart":593,"pigs love to roll in mud to stay cool":594,"pink":595,"pluto":253,"pluto is a dwarf planet with a big heart on it":254,"pluto is very far away and very cold":255,"purple":596,"q":256,"q is for queen":257,"r":258,"r is for rabbit":259,"r o c k e t":260,"red":597,"rocket":261,"s":262,"s is for star":263,"s t a r":264,"s u n":265,"saturn":266,"saturn has beautiful rings":267,"saturn's rings are made of ice and rock":268,"seven":269,"seven aliens":270,"seven apples":271,"seven balloons":272,"seven cars":273,"seven earths":274,"seven fish":275,"seven flowers":276,"seven ladybugs":277,"seven moons":278,"seven rockets":279,"seven stars":280,"seven turtles":281,"sheep":598,"sheep have soft woolly coats":599,"six":282,"six aliens":283,"six apples":284,"six balloons":285,"six cars":286,"six earths":287,"six fish":288,"six flowers":289,"six ladybugs":290,"six moons":291,"six rockets":292,"six stars":293,"six turtles":294,"star":295,"start with the one next to the sun":296,"start with the planet next to it":297,"sun":298,"super":299,"t":300,"t is for tree":301,"t r e e":302,"tap a picture to hear it in spanish":600,"tap a planet logan and the rocket will fly there":303,"tap an animal":304,"tap and count the aliens":305,"tap and count the apples":306,"tap and count the balloons":307,"tap and count the cars":308,"tap and count the earths":309,"tap and count the fish":310,"tap and count the flowers":311,"tap and count the ladybugs":312,"tap and count the moons":313,"tap and count the rockets":314,"tap and count the stars":315,"tap and count the turtles":316,"tap the planets in order":317,"ten":318,"that is":601,"that is alien":319,"that is ball":320,"that is bed":321,"that is bee":322,"that is black":323,"that is blue":324,"that is brown":325,"that is bus":326,"that is cake":327,"that is car":328,"that is cat":329,"that is ceres":330,"that is cow":331,"that is dog":332,"that is earth":333,"that is eris":334,"that is fish":335,"that is green":336,"that is hat":337,"that is haumea":338,"that is jupiter":339,"that is logan":340,"that is makemake":341,"that is mars":342,"that is mercury":343,"that is moon":344,"that is neptune":345,"that is orange":346,"that is pig":347,"that is pink":348,"that is pluto":349,"that is purple":350,"that is red":351,"that is rocket":352,"that is saturn":353,"that is star":354,"that is sun":355,"that is the circle":356,"that is the diamond":357,"that is the heart":358,"that is the oval":359,"that is the rectangle":360,"that is the square":361,"that is the star":362,"that is the sun":363,"that is the triangle":364,"that is tree":365,"that is uranus":366,"that is venus":367,"that is white":368,"that is yellow":369,"that's you":370,"the bee says buzz":371,"the cat says meow":372,"the chicken says cluck cluck":373,"the cow says moo":374,"the dog says woof woof":375,"the elephant says toot toot":376,"the frog says ribbit":377,"the horse says neigh":378,"the lion says roar":379,"the monkey says ooh ooh ah ah":380,"the pig says oink oink":381,"the sheep says baa":382,"the sun is a giant star":383,"thirteen":384,"this word says alien":385,"this word says ball":386,"this word says bed":387,"this word says bee":388,"this word says bus":389,"this word says cake":390,"this word says car":391,"this word says cat":392,"this word says cow":393,"this word says dog":394,"this word says earth":395,"this word says fish":396,"this word says hat":397,"this word says logan":398,"this word says moon":399,"this word says pig":400,"this word says rocket":401,"this word says star":402,"this word says sun":403,"this word says tree":404,"three":405,"three aliens":406,"three apples":407,"three balloons":408,"three cars":409,"three earths":410,"three fish":411,"three flowers":412,"three ladybugs":413,"three moons":414,"three rockets":415,"three stars":416,"three turtles":417,"trace the letter a":418,"trace the letter b":419,"trace the letter c":420,"trace the letter d":421,"trace the letter e":422,"trace the letter f":423,"trace the letter g":424,"trace the letter h":425,"trace the letter i":426,"trace the letter j":427,"trace the letter k":428,"trace the letter l":429,"trace the letter m":430,"trace the letter n":431,"trace the letter o":432,"trace the letter p":433,"trace the letter q":434,"trace the letter r":435,"trace the letter s":436,"trace the letter t":437,"trace the letter u":438,"trace the letter v":439,"trace the letter w":440,"trace the letter x":441,"trace the letter y":442,"trace the letter z":443,"tree":444,"twelve":445,"two":446,"two aliens":447,"two apples":448,"two balloons":449,"two cars":450,"two earths":451,"two fish":452,"two flowers":453,"two ladybugs":454,"two moons":455,"two rockets":456,"two stars":457,"two turtles":458,"u":459,"u is for umbrella":460,"uranus":461,"uranus is bluegreen and icy":462,"uranus spins on its side":463,"v":464,"v is for violin":465,"venus":466,"venus is the hottest planet":467,"venus is very bright in the night sky":468,"w":469,"w is for whale":470,"white":602,"wool from sheep can make warm sweaters":603,"x":471,"y":472,"y is for yellow":473,"yay":474,"yellow":604,"you did it":475,"you did it logan":476,"you read alien":477,"you read ball":478,"you read bed":479,"you read bee":480,"you read bus":481,"you read cake":482,"you read car":483,"you read cat":484,"you read cow":485,"you read dog":486,"you read earth":487,"you read fish":488,"you read hat":489,"you read logan":490,"you read moon":491,"you read pig":492,"you read rocket":493,"you read star":494,"you read sun":495,"you read tree":496,"you traced a":497,"you traced b":498,"you traced c":499,"you traced d":500,"you traced e":501,"you traced f":502,"you traced g":503,"you traced h":504,"you traced i":505,"you traced j":506,"you traced k":507,"you traced l":508,"you traced m":509,"you traced n":510,"you traced o":511,"you traced p":512,"you traced q":513,"you traced r":514,"you traced s":515,"you traced t":516,"you traced u":517,"you traced v":518,"you traced w":519,"you traced x":520,"you traced y":521,"you traced z":522,"you visited the whole solar system logan":523,"you wrote your name":524,"z":525,"z is for zigzag":526};
 var vcache = {}, vtoken = 0, vsrcs = [], best = null, vEnd = 0;
 function vkey(s){ return s.toLowerCase().replace(/\u2019/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/ +/g,' ').replace(/^ | $/g,''); }
-function vload(id, cb){
-  var ck = (state.voice||'heart')+id;
+function vpre(id){ var v = state.voice||'heart'; if(v!=='off') vload('voice/'+v+'/'+id+'.mp3', v+id, function(){}); }
+function vload(url, ck, cb){
   if(vcache[ck]) return cb(vcache[ck]);
   try{
-    var x = new XMLHttpRequest(); x.open('GET', 'voice/'+(state.voice||'heart')+'/'+id+'.mp3', true); x.responseType = 'arraybuffer';
+    var x = new XMLHttpRequest(); x.open('GET', url, true); x.responseType = 'arraybuffer';
     x.onload = function(){ if(x.status && x.status!==200) return cb(null);
       try{ ac.decodeAudioData(x.response, function(b){ vcache[ck]=b; cb(b); }, function(){ cb(null); }); }catch(e){ cb(null); } };
     x.onerror = function(){ cb(null); };
@@ -299,17 +349,24 @@ function hush(){
   vsrcs = [];
   try{ var ss = window.speechSynthesis; if(ss && (ss.speaking || ss.pending)) ss.cancel(); }catch(e){}
 }
-function robot(text){
+var bestEs = null;
+function robot(parts){
   try{
     var s = window.speechSynthesis; if(!s) return;
+    if(typeof parts==='string') parts = [{t:'en', s:parts}];
     if(!best && s.getVoices){ var vs = s.getVoices(), want = ['Samantha (Enhanced)','Ava (Enhanced)','Allison (Enhanced)','Susan (Enhanced)','Ava','Allison','Samantha','Karen','Moira','Tessa'];
-      for(var w=0; w<want.length && !best; w++) for(var j=0;j<vs.length;j++) if(vs[j].name===want[w]){ best = vs[j]; break; } }
-    var u = new SpeechSynthesisUtterance(text);
-    window.__utter = u;
-    if(best) u.voice = best;
-    u.rate = 0.9; u.pitch = 1.05; u.lang = 'en-US';
-    vEnd = +new Date() + text.length*80;
-    s.speak(u);
+      for(var w=0; w<want.length && !best; w++) for(var j=0;j<vs.length;j++) if(vs[j].name===want[w]){ best = vs[j]; break; }
+      for(j=0;j<vs.length && !bestEs;j++) if(/^es/i.test(vs[j].lang||'')) bestEs = vs[j]; }
+    var len = 0;
+    window.__utters = [];
+    for(var i=0;i<parts.length;i++){ if(parts[i].t==='snd') continue;
+      var es = parts[i].t==='es', u = new SpeechSynthesisUtterance(parts[i].s);
+      window.__utters.push(u); window.__utter = u;
+      if(es){ if(bestEs) u.voice = bestEs; u.lang = 'es-ES'; } else { if(best) u.voice = best; u.lang = 'en-US'; }
+      u.rate = 0.9; u.pitch = 1.05; len += parts[i].s.length;
+      s.speak(u);
+    }
+    vEnd = +new Date() + len*80;
   }catch(e){}
 }
 var qTimer = null;
@@ -321,20 +378,36 @@ function sayQ(text){
 }
 /* speak once the current line has finished, so lines aren't cut off */
 function sayAfter(text, min){ var t = vtoken; later(function(){ if(t!==vtoken) return; var w = vEnd - (+new Date()); if(w > 0) later(function(){ say(text); }, w+150); else say(text); }, min||0); }
+/* text may hold {es:palabra} (Spanish voice) and {snd:cow} (real animal sound) */
+function eskey(s){ return s.toLowerCase().replace(/[\u00a1\u00bf!?.,]/g,'').replace(/ +/g,' ').replace(/^ | $/g,''); }
+function sayParts(text){
+  var out = [], re = /\{(es|snd):([^}]*)\}/g, m, last = 0, seg, i, k;
+  function eng(t){ var ps = t.match(/[^.!?]+[.!?]*/g) || []; for(var j=0;j<ps.length;j++){ var kk = vkey(ps[j]); if(kk) out.push({t:'en', s:ps[j], k:kk}); } }
+  while((m = re.exec(text))){ eng(text.slice(last, m.index)); out.push({t:m[1], s:m[2], k:m[1]==='es' ? eskey(m[2]) : m[2]}); last = re.lastIndex; }
+  eng(text.slice(last));
+  return out;
+}
 function say(text){
   hush();
   vEnd = +new Date() + 400;
-  if(!text || state.voice==='off') return;
-  var parts = text.match(/[^.!?]+[.!?]*/g) || [], ids = [], i;
-  for(i=0;i<parts.length;i++){ var k = vkey(parts[i]); if(!k) continue; if(!(k in CLIPS)){ ids = null; break; } ids.push(CLIPS[k]); }
-  if(!ac || !ids || !ids.length) return robot(text);
-  var t = vtoken, bufs = [], left = ids.length, failed = false;
+  if(!text) return;
+  var parts = sayParts(text), urls = [], keys = [], ok = true, i, p;
+  var off = state.voice==='off';
+  for(i=0;i<parts.length;i++){ p = parts[i];
+    if(p.t==='snd'){ if(SOUNDS[p.k]){ urls.push(SOUNDS[p.k]); keys.push('snd'+p.k); } continue; }
+    if(off) continue;
+    if(p.t==='es'){ if(p.k in ESCLIPS){ urls.push('voice/es/'+ESCLIPS[p.k]+'.mp3'); keys.push('es'+p.k); } else ok = false; }
+    else { if(p.k in CLIPS){ urls.push('voice/'+(state.voice||'heart')+'/'+CLIPS[p.k]+'.mp3'); keys.push((state.voice||'heart')+CLIPS[p.k]); } else ok = false; }
+  }
+  if(!ac || !ok){ if(!off) robot(parts); return; }
+  if(!urls.length) return;
+  var t = vtoken, bufs = [], left = urls.length, failed = false;
   vEnd = +new Date() + 600 + text.length*70;
-  var timer = setTimeout(function(){ if(t===vtoken && left>0){ failed = true; robot(text); } }, 6000);
-  for(i=0;i<ids.length;i++) (function(n){
-    vload(ids[n], function(b){
+  var timer = setTimeout(function(){ if(t===vtoken && left>0){ failed = true; if(!off) robot(parts); } }, 6000);
+  for(i=0;i<urls.length;i++) (function(n){
+    vload(urls[n], keys[n], function(b){
       if(t!==vtoken || failed) return;
-      if(!b){ failed = true; clearTimeout(timer); return robot(text); }
+      if(!b){ failed = true; clearTimeout(timer); if(!off) robot(parts); return; }
       bufs[n] = b;
       if(--left===0){ clearTimeout(timer); play(bufs); }
     });
@@ -373,7 +446,8 @@ var GAMES = [
   {id:'count', lab:'Count', bg:'#ff8a00', pic:'<span class="em" style="font-size:12vmin;color:#fff;margin-top:6%">1 2 3</span>'},
   {id:'colors', lab:'Colors', bg:'#e2407e', pic:'<svg viewBox="0 0 100 70"><circle cx="28" cy="30" r="20" fill="#ffd400"/><circle cx="58" cy="24" r="18" fill="#2a6fdb"/><circle cx="74" cy="48" r="18" fill="#3bb54a"/><circle cx="38" cy="54" r="14" fill="#fff"/></svg>'},
   {id:'shapes', lab:'Shapes', bg:'#16a5b8', pic:'<svg viewBox="0 0 100 70"><path d="M24 6 44 40H4z" fill="#ffd400"/><rect x="54" y="8" width="32" height="32" rx="3" fill="#fff"/><circle cx="34" cy="54" r="14" fill="#ff6fb5"/><path d="M70 44l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#ff8a00"/></svg>'},
-  {id:'animals', lab:'Animals', bg:'#3bb54a', pic:'<span class="em">\uD83D\uDC2E</span>'}
+  {id:'animals', lab:'Animals', bg:'#3bb54a', pic:'<span class="em">\uD83D\uDC2E</span>'},
+  {id:'spanish', lab:'Spanish', bg:'#c2185b', pic:'<span class="em" style="font-size:10vmin;color:#ffe066;margin-top:12%">\u00a1Hola!</span>'}
 ];
 function show(screen){
   clearTimers(); fx.innerHTML='';
@@ -383,7 +457,7 @@ function show(screen){
   var g=null; for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===screen) g=GAMES[i];
   $('title').innerHTML = g ? g.lab : (screen==='settings' ? 'Settings' : NAME+'\u2019s space games');
   $('gear').className = screen==='home' ? 'on' : '';
-  ({settings:settingsScreen, trace:traceScreen, read:readGame, planets:planetScreen, home:homeScreen, colors:colorGame, shapes:shapeGame, letters:letterScreen, count:countGame, animals:animalScreen})[screen]();
+  ({settings:settingsScreen, trace:traceScreen, read:readGame, planets:planetScreen, home:homeScreen, colors:colorGame, shapes:shapeGame, letters:letterScreen, count:countGame, animals:animalScreen, spanish:spanishScreen})[screen]();
   save();
 }
 function homeScreen(){
@@ -439,6 +513,8 @@ function settingsScreen(){
   var dw = state.dwarfs !== false;
   h += '<p>'+VOICES[(function(){ for(var j=0;j<VOICES.length;j++) if(VOICES[j][0]===v) return j; return 0; })()][2]+'</p>';
   h += '<h2>Dwarf planets in the Planets game</h2><button data-act="dwset" data-v="on"'+(dw?' class="on"':'')+'>On</button><button data-act="dwset" data-v="off"'+(dw?'':' class="on"')+'>Off</button>';
+  var c = []; for(i=0;i<CREDITS.length;i++) c.push(CREDITS[i][0]+' ('+CREDITS[i][1]+')');
+  h += '<p class="cred">Animal sounds from Wikimedia Commons: '+c.join(', ')+'. Spanish words use a Spanish voice.</p>';
   stage.innerHTML = h+'</div>';
 }
 
@@ -660,7 +736,7 @@ function planetScreen(){
   stage.innerHTML = h+'</div><div id="fact"></div>';
   ptap = {}; pq = null;
   /* fetch the planet lines in the background, after the instructions have started */
-  later(function(){ var i; if(ac) for(i=0;i<PLANETS.length;i++){ var nk = vkey(PLANETS[i].n); if(nk in CLIPS) vload(CLIPS[nk], function(){}); var fk = (PLANETS[i].f.match(/[^.!?]+[.!?]*/g)||[]); for(var z=0;z<fk.length;z++){ var kk = vkey(fk[z]); if(kk in CLIPS) vload(CLIPS[kk], function(){}); } } }, 4000);
+  later(function(){ var i; if(ac) for(i=0;i<PLANETS.length;i++){ var nk = vkey(PLANETS[i].n); if(nk in CLIPS) vpre(CLIPS[nk]); var fk = (PLANETS[i].f.match(/[^.!?]+[.!?]*/g)||[]); for(var z=0;z<fk.length;z++){ var kk = vkey(fk[z]); if(kk in CLIPS) vpre(CLIPS[kk]); } } }, 4000);
   if(pmode==='explore'){ $('fact').innerHTML='Tap a planet to fly there!'; sayAfter('Tap a planet, '+NAME+', and the rocket will fly there!', 300); }
   else if(pmode==='find') nextFind();
   else { ptap.k = 0; $('fact').innerHTML='Start next to the Sun!'; sayAfter('Tap the planets in order. Start with the one next to the sun!', 300); }
@@ -767,16 +843,66 @@ function animalScreen(){
   sayAfter('Tap an animal!', 300);
 }
 var heard = {};
+var atap = {};
 function onAnimal(el){
-  var a = ANIMALS[+el.getAttribute('data-v')];
+  var ai = +el.getAttribute('data-v'), a = ANIMALS[ai];
   anim(el,'hop');
   var old = el.getElementsByClassName('bub'); if(old.length) el.removeChild(old[0]);
   var b = document.createElement('div'); b.className='bub'; b.innerHTML=a[2]; el.appendChild(b);
-  say('The '+a[1]+' says, '+a[3]+'!');
+  /* each tap: the real sound, then the next line (what it says, then two facts) */
+  var n = atap[ai] = ((atap[ai]===undefined ? -1 : atap[ai]) + 1) % 3;
+  var line = n===0 ? 'The '+a[1]+' says, '+a[3]+'!' : AFACTS[ai][n-1];
+  say('{snd:'+a[1]+'} '+line);
   if(PHOTOS[a[1]]){ var old2=document.getElementsByClassName('pop'); if(old2.length) old2[0].parentNode.removeChild(old2[0]);
     var pp=document.createElement('div'); pp.className='pop'; pp.innerHTML='<img src="'+PHOTOS[a[1]]+'" alt=""><b>'+a[1]+'</b>'; stage.appendChild(pp);
     later(function(){ if(pp.parentNode) pp.parentNode.removeChild(pp); }, 3500); }
   if(!heard[a[1]]){ heard[a[1]]=1; addStar(); var k=0; for(var x in heard) k++; if(k===ANIMALS.length){ heard={}; later(function(){ party('All the animals!'); }, 1600); } }
+}
+
+/* Spanish: Learn (tap to hear) and Play (find the Spanish word) */
+var escat = 'colors', esmode = 'learn', esq = null, eshi = false;
+function esList(){ return escat==='colors' ? ES_COLORS : escat==='nums' ? ES_NUMS : ES_ANIMALS; }
+function esLook(it, big){
+  if(escat==='colors') return '<span class="dot" style="background:'+it[2]+(it[1]==='white'?';box-shadow:inset 0 0 0 .6vmin #ccc':'')+'"></span>';
+  if(escat==='nums') return '<span class="dig">'+it[2]+'</span>';
+  return '<span class="em">'+it[2]+'</span>';
+}
+function esEn(it){ return it[1].charAt(0).toUpperCase()+it[1].slice(1); }
+function spanishScreen(){
+  var h = '<div class="modes">', M = [['colors','Colors'],['nums','Numbers'],['animals','Animals']], i, L = esList();
+  for(i=0;i<M.length;i++) h += '<button data-act="escat" data-v="'+M[i][0]+'"'+(escat===M[i][0]?' class="on"':'')+'>'+M[i][1]+'</button>';
+  h += '<button id="esm" data-act="esmode"'+(esmode==='play'?' class="on"':'')+'>'+(esmode==='play'?'Learn':'Play \u25B6')+'</button></div>';
+  if(esmode==='learn'){
+    h += '<div class="esg row">';
+    for(i=0;i<L.length;i++) h += '<button class="esc'+(L.length>10?' e12':'')+'" data-act="eslearn" data-v="'+i+'">'+esLook(L[i])+'<span class="es">'+L[i][0]+'</span><span class="en">'+L[i][1]+'</span></button>';
+    stage.innerHTML = h+'</div>';
+    if(!eshi){ eshi = true; sayAfter('{es:\u00a1Hola, '+NAME+'!} Let\u2019s learn Spanish! Tap a picture to hear it in Spanish!', 300); }
+    else sayAfter('Tap a picture to hear it in Spanish!', 300);
+  } else { stage.innerHTML = h+'<div id="esp"></div>'; esNext(); }
+}
+function esNext(){
+  var L = esList(), opts = shuffle(L).slice(0,3), tgt = pick(opts), h = '', i;
+  esq = {a:tgt, prompt:'Can you find {es:'+tgt[0]+'}?'};
+  h = '<div class="ask"><button data-act="esagain">'+speaker()+'<i>'+tgt[0]+'</i>?</button></div><div class="picks row">';
+  for(i=0;i<opts.length;i++) h += '<button class="pick espk" data-act="espick" data-v="'+opts[i][0]+'">'+esLook(opts[i])+'</button>';
+  $('esp').innerHTML = h+'</div>';
+  sayAfter(esq.prompt, 350);
+}
+function onEsPick(el){
+  if(busy || !esq) return;
+  var v = el.getAttribute('data-v'), L = esList(), it = null, i;
+  for(i=0;i<L.length;i++) if(L[i][0]===v) it = L[i];
+  if(v===esq.a[0]){
+    busy = true; anim(el,'hop');
+    var w = pick(ES_PRAISE); party(w);
+    say('{es:'+w+'} {es:'+it[0]+'} means '+it[1]+'!');
+    later(function(){ busy=false; esNext(); }, 2600);
+  } else { anim(el,'wig'); boop(); say('That is {es:'+it[0]+'}. '+esq.prompt); }
+}
+function onEsLearn(el){
+  var it = esList()[+el.getAttribute('data-v')];
+  anim(el,'hop');
+  say(esEn(it)+'. In Spanish, {es:'+it[0]+'}. {es:'+it[0]+'}!');
 }
 
 /* ---------- input: one handler for touch and mouse ---------- */
@@ -804,6 +930,11 @@ function act(e){
   else if(a==='prev') stepLetter(-1);
   else if(a==='count') onCount(el);
   else if(a==='animal') onAnimal(el);
+  else if(a==='escat'){ escat = el.getAttribute('data-v'); clearTimers(); spanishScreen(); }
+  else if(a==='esmode'){ esmode = esmode==='play' ? 'learn' : 'play'; clearTimers(); spanishScreen(); }
+  else if(a==='eslearn') onEsLearn(el);
+  else if(a==='espick') onEsPick(el);
+  else if(a==='esagain') say(esq ? esq.prompt : '');
 }
 var app = $('app');
 app.addEventListener('touchend', function(e){ if(e.changedTouches && e.changedTouches.length>1) return; e.preventDefault(); act(e); }, false);
