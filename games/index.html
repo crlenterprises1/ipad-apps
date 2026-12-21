@@ -1116,7 +1116,7 @@ function emoText(t){
   var f = document.createDocumentFragment(), last = 0, m;
   while((m = EMO_RE.exec(v))){
     if(m.index > last) f.appendChild(document.createTextNode(v.slice(last, m.index)));
-    var im = document.createElement('img'); im.className = 'emo'; im.alt = ''; im.src = 'emo/'+emoName(m[0])+'.svg'; f.appendChild(im);
+    var im = document.createElement('img'); im.className = 'emo'; im.alt = ''; im.src = 'emo/'+emoName(m[0])+'.png'; f.appendChild(im);
     last = EMO_RE.lastIndex;
   }
   if(last < v.length) f.appendChild(document.createTextNode(v.slice(last)));
@@ -1148,7 +1148,7 @@ function start(d){
   show(d && d.screen ? d.screen : 'home');
 }
 /* load the newest version by itself: compare with version.txt on the site */
-var VERSION = '1797821750';
+var VERSION = '1797858372';
 function checkVersion(){
   try{ var x = new XMLHttpRequest(); x.open('GET', 'version.txt?t='+(+new Date()), true);
     x.onload = function(){ var v = (x.responseText||'').replace(/\s/g,'');
@@ -1158,6 +1158,8 @@ function checkVersion(){
 checkVersion();
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkVersion(); }, false);
 window.addEventListener('pageshow', function(e){ if(e.persisted) checkVersion(); }, false);
+/* fetch every picture early so none is blank when a game shows it */
+setTimeout(function(){ var E = ['1f30d','1f319','1f333','1f338','1f347','1f34c','1f34e','1f366','1f382','1f388','1f3a9','1f3bb','1f3e0','1f411','1f414','1f418','1f419','1f41d','1f41e','1f41f','1f422','1f42e','1f430','1f431','1f433','1f434','1f435','1f436','1f437','1f438','1f443','1f456','1f466','1f478','1f47d','1f49b','1f4e6','1f511','1f680','1f68c','1f697','1f6cf','1f981','2600','2602','26a1','26bd','2b50']; window.__pre = []; for(var i=0;i<E.length;i++){ var im = new Image(); im.src = 'emo/'+E[i]+'.png'; window.__pre.push(im); } }, 800);
 var hot = window.claude && window.claude.hot;
 if(hot && hot.snapshot) hot.snapshot(function(){ return {screen:state.screen, stars:state.stars, letter:state.letter, trace:state.trace||0}; });
 if(hot && hot.ready) hot.ready(start); else start(hot && hot.data ? hot.data : {});
