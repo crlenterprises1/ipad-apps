@@ -2287,6 +2287,66 @@ function saturnRingTilt(st) {
   }
   function signOf(l) { return Math.floor(norm360(l) / 30); }
   function degIn(l) { var d = norm360(l) % 30; return Math.floor(d) + '\u00b0' + ('0' + Math.floor((d % 1) * 60)).slice(-2) + '\u2032'; }
+  var astroPos = null, astroMoon = null;
+  var HOUSE_TXT = [
+    'The Moon is in your own sign: a day where <b>you</b> are in the spotlight. Your feelings are strong and clear, so trust them.',
+    'The Moon visits your zone of money and favorite things: a good day to take care of what you own and enjoy simple comforts.',
+    'The Moon lights up talking and learning: call someone, write a note, read, or take a short trip close to home.',
+    'The Moon is at the bottom of your chart, the zone of home and family: a cozy day for being at home with the people you love.',
+    'The Moon brings fun and play: be creative, play games, enjoy kids and hobbies.',
+    'The Moon visits your zone of daily work and health: tidy up, make a list, get things done, and look after your body.',
+    'The Moon is opposite your sign, in the zone of partners: the day is about other people. Listen and work as a team.',
+    'The Moon stirs up deep feelings and shared things: a good day to fix something, finish something, or have an honest talk.',
+    'The Moon brings adventure: learn something new, explore, think big, or plan a trip.',
+    'The Moon is at the top of your chart, the zone of goals: people notice your work today, so do your best.',
+    'The Moon visits your zone of friends and wishes: reach out to friends and think about what you hope for.',
+    'The Moon is just behind your sign, a quiet zone: rest, dream, and recharge before the Moon reaches your sign again.'
+  ];
+  var SUN_HOUSE = ['yourself and fresh starts (happy birthday season!)', 'money and what you value', 'talking, learning and neighbors', 'home and family', 'fun, play and creativity', 'work and health habits', 'partners and teamwork', 'sharing and big changes', 'travel and learning', 'career and goals', 'friends and groups', 'rest and quiet reflection'];
+  var TR_TXT = {
+    mercury: ['thinking and talking', 'words come easily; say what you mean', 'watch for mix-ups; slow down and double-check'],
+    venus: ['love, friends and fun', 'kindness comes back to you; a sweet day for friends and treats', 'little disagreements with people you care about; be gentle'],
+    mars: ['energy and drive', 'lots of get-up-and-go; great for sport and starting jobs', 'tempers can run hot; count to ten'],
+    jupiter: ['luck and growth', 'doors open and good news is likely; say yes to chances', 'too much of a good thing; do not overdo it'],
+    saturn: ['patience and rules', 'hard work pays off in a lasting way', 'things may feel slow or heavy; keep going one step at a time']
+  };
+  var LUCKY_COL = [['red', 'orange', 'gold'], ['green', 'brown', 'pink'], ['yellow', 'sky blue', 'silver'], ['blue', 'sea green', 'white']];
+  function myDayHtml() {
+    var pos = astroPos; if (!pos) return '';
+    var my = typeof cfg.mysign === 'number' ? cfg.mysign : -1, i, h = '';
+    h += '<h4>What does today mean for you?</h4><p class="pl">Your sign: <select id="mySign"><option value="-1">Pick your sign\u2026</option>';
+    for (i = 0; i < 12; i++) h += '<option value="' + i + '"' + (i === my ? ' selected' : '') + '>' + SIGN_SYM[i] + '\ufe0e ' + SIGNS[i] + '</option>';
+    h += '</select></p>';
+    if (my < 0) return h + '<p class="sub2">Choose a sign to get a reading for this day. It follows time travel too.</p>';
+    var sM = signOf(pos.moon.l), sS = signOf(pos.sun.l), good = 0, bad = 0, lines = [];
+    lines.push(HOUSE_TXT[(sM - my + 12) % 12]);
+    lines.push('This month the Sun shines on your zone of ' + SUN_HOUSE[(sS - my + 12) % 12] + '.');
+    var names = ['mercury', 'venus', 'mars', 'jupiter', 'saturn'];
+    for (i = 0; i < names.length; i++) {
+      var n = names[i], d = (signOf(pos[n].l) - my + 12) % 12, t = TR_TXT[n], who = '<b style="color:' + PINFO[n].c + '">' + PINFO[n].n + '</b>';
+      if (d === 0) { lines.push(who + ' is in your sign, putting ' + t[0] + ' on center stage: ' + (n === 'saturn' ? t[2] : t[1]) + '.'); if (n === 'saturn') bad++; else good++; }
+      else if (d === 4 || d === 8) { lines.push(who + ' is in a friendly sign for you (trine): ' + t[1] + '.'); good++; }
+      else if (d === 2 || d === 10) { lines.push(who + ' gives you a helping hand (sextile): ' + t[1] + '.'); good++; }
+      else if (d === 3 || d === 9) { lines.push(who + ' is at a tricky angle to you (square): ' + t[2] + '.'); bad++; }
+      else if (d === 6) { lines.push(who + ' is opposite your sign: ' + t[2] + '.'); bad++; }
+    }
+    if (pos.mercury.retro) lines.push('Mercury is retrograde, so re-do, re-read and re-check things.');
+    var ph = norm360(pos.moon.l - pos.sun.l), mood;
+    if (ph < 45) mood = 'The Moon is new: a good time to start something.';
+    else if (ph < 135) mood = 'The Moon is growing: keep building on your plans.';
+    else if (ph < 225) mood = 'The Moon is full: feelings are big, and things come to a head. Celebrate what you finished.';
+    else if (ph < 315) mood = 'The Moon is shrinking: a time to finish, tidy up and let go.';
+    else mood = 'The Moon is nearly gone: rest and get ready for a new start.';
+    lines.push(mood);
+    var stars = 3 + (good > bad ? 1 : 0) + (good - bad > 2 ? 1 : 0) - (bad > good ? 1 : 0) - (bad - good > 2 ? 1 : 0);
+    if (sM === my || (sM - my + 12) % 12 === 4 || (sM - my + 12) % 12 === 8) stars = Math.min(5, stars + 1);
+    var dayNum = Math.floor(localMidnight(S.t) / 86400000), seed = (((dayNum * 7 + my * 13) % 97) + 97) % 97;
+    h += '<p class="pl"><b>' + SIGNS[my] + ' \u00b7 ' + esc(fmtDate(S.t, true)) + '</b> &nbsp;<span style="color:#ffd84a;font-size:20px">' + '\u2605\u2605\u2605\u2605\u2605'.slice(0, stars) + '<span style="color:#555">' + '\u2605\u2605\u2605\u2605\u2605'.slice(stars) + '</span></span></p><ul class="facts">';
+    for (i = 0; i < lines.length; i++) h += '<li>' + lines[i] + '</li>';
+    h += '</ul><p class="pl">Lucky color: <b>' + LUCKY_COL[my % 4][seed % 3] + '</b> \u00b7 Lucky number: <b>' + (seed % 9 + 1) + '</b></p>';
+    h += '<p class="sub2">Just for fun: this reading is made from where the Sun, Moon and planets are on this day. Astrology is not science.</p>';
+    return h;
+  }
   function fillAstro() {
     var c = getState(), st = c.st, st2 = skyState(S.t + 86400000), pos = {}, i, j, n, h = '';
     for (i = 0; i < ASTRO_BODIES.length; i++) {
@@ -2333,6 +2393,8 @@ function saturnRingTilt(st) {
     var realSun = conOfVecDate(st.bodies.sun.eq, st.P);
     h += '<h4>Astrology vs. the real sky</h4><p class="pl">The zodiac says the Sun is in ' + SIGNS[sS] + ', but in the real sky today it sits in front of the constellation <b>' + esc(realSun && CONS[realSun] ? CONS[realSun].name : '?') + '</b>. The signs were fixed about 2,000 years ago, and Earth\u2019s slow wobble (precession) has shifted the sky since then.</p>';
     h += '<p class="sub2">Tip: use Time travel to see the sky on a birthday. Set the birth time and Place for the rising sign to be right.</p>';
+    astroPos = pos; astroMoon = st.bodies.moon;
+    h += '<div id="myDay">' + myDayHtml() + '</div>';
     $('astroBody').innerHTML = h;
     drawWheel($('astroWheel'), pos, an);
   }
@@ -2377,6 +2439,7 @@ function saturnRingTilt(st) {
     g.textAlign = 'left';
   }
 
+  $('astroBody').onchange = function (e) { var t = e.target; if (t && t.id === 'mySign') { cfg.mysign = parseInt(t.value, 10); save(); $('myDay').innerHTML = myDayHtml(); } };
   $('btnAstro').onclick = function () { if (openPanel('pAstro')) { $('astroBody').innerHTML = '<p class="sub">Reading the sky\u2026</p>'; setTimeout(fillAstro, 30); } };
   $('btnMenu').onclick = function () { openPanel('pMenu'); };
   var mbs = document.querySelectorAll('#pMenu button.mi'), mbi;
