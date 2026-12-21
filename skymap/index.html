@@ -34,6 +34,7 @@ select.sel { -webkit-appearance: none; border: 0; border-radius: 10px; backgroun
 #card h3 { margin: 2px 0 6px; font-size: 22px; }
 #card canvas { position: static; display: block; width: 300px; height: 110px; border-radius: 8px; }
 .nasa img { display: block; max-width: 100%; max-height: 220px; border-radius: 8px; margin: 4px 0 0; }
+.pcard canvas.moonph, .nasa canvas.moonph, #card canvas.moonph { position: static; display: block; width: 220px; height: 220px; border-radius: 110px; margin: 4px 0 0; }
 .sub2 { margin: 2px 0 6px; font-size: 11px; color: #8f98c8; }
 #card .sub2 { margin: 2px 0 6px; font-size: 11px; color: #8f98c8; }
 #card .fact { margin: 0 0 6px; color: #ffe9a8; font-size: 15px; }
@@ -354,16 +355,16 @@ var PLANET_FACTS = {
   makemake: ['About 890 miles wide', 'Year: 306 Earth years. Day: 22.5 hours', 'About -400\u00b0F', '1 small moon; covered in frozen methane']
 };
 var NASA_PHOTOS = {
-  sun: ['https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIC.jpg', 'LIVE from NASA\u2019s Solar Dynamics Observatory, updated every few minutes. Dark spots are sunspots.', 'https://umbra.gsfc.nasa.gov/images/latest_aia_171_tn.gif'],
-  mercury: ['https://science.nasa.gov/wp-content/uploads/2023/11/mercury-messenger-globe-pia15162.jpg?w=480', 'NASA photo from the MESSENGER spacecraft'],
-  venus: ['https://science.nasa.gov/wp-content/uploads/2024/03/venus-mariner-10-pia23791-fig2.jpg?w=480', 'NASA photo from Mariner 10 (1974)'],
-  mars: ['https://science.nasa.gov/wp-content/uploads/2024/03/pia04304-mars.jpg?w=480', 'NASA photo from a Viking orbiter'],
-  jupiter: ['https://science.nasa.gov/wp-content/uploads/2024/03/jupiter-marble-pia22946.jpg?w=480', 'NASA photo from the Juno spacecraft (2019)'],
-  saturn: ['https://science.nasa.gov/wp-content/uploads/2023/05/pia05380-saturn-with-rings-16x9-1.jpg?w=480', 'NASA photo from Cassini (2004)'],
-  uranus: ['https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg', 'NASA photo from Voyager 2 (1986)'],
-  neptune: ['https://science.nasa.gov/wp-content/uploads/2024/03/pia01492-neptune-full-disk-16x9-1.jpg?w=480', 'NASA photo from Voyager 2 (1989)'],
-  pluto: ['https://science.nasa.gov/wp-content/uploads/2024/03/pluto-new-horizons-pia20291-16x9-1.jpg?w=480', 'NASA photo from New Horizons (2015)'],
-  ceres: ['https://science.nasa.gov/wp-content/uploads/2017/11/ceres-full-globe-pia21906-1920x640-1.jpg?w=480', 'NASA photo from the Dawn spacecraft']
+  sun: ['https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIC.jpg', 'LIVE from NASA\u2019s Solar Dynamics Observatory when the iPad can reach NASA; otherwise a stored SDO photo (2010). Dark spots are sunspots.', 'img/sun.jpg'],
+  mercury: ['img/mercury.jpg', 'NASA photo from the MESSENGER spacecraft'],
+  venus: ['img/venus.jpg', 'NASA photo from Mariner 10 (1974)'],
+  mars: ['img/mars.jpg', 'Photo from ESA\u2019s Rosetta spacecraft (2007), ESA & MPS for OSIRIS Team, CC BY-SA'],
+  jupiter: ['img/jupiter.jpg', 'NASA/ESA Hubble Space Telescope photo (2014)'],
+  saturn: ['img/saturn.jpg', 'NASA photo from Cassini (2008)'],
+  uranus: ['img/uranus.jpg', 'NASA photo from Voyager 2 (1986)'],
+  neptune: ['img/neptune.jpg', 'NASA photo from Voyager 2 (1989)'],
+  pluto: ['img/pluto.jpg', 'NASA photo from New Horizons (2015)'],
+  ceres: ['img/ceres.jpg', 'NASA photo from the Dawn spacecraft (2015)']
 };
 
 </script>
@@ -1928,7 +1929,7 @@ function saturnRingTilt(st) {
         '<div id="ph_' + n + '">' + photoHtml(n) + '</div><p class="pl" id="pl_' + n + '"></p><p class="pl" id="pr_' + n + '"></p><ul class="facts"><li>' + PLANET_FACTS[n].join('</li><li>') + '</li></ul>' +
         '<button data-f="' + n + '">Show in the sky</button></div>';
     }
-    $('planetList').innerHTML = h;
+    $('planetList').innerHTML = h; drawMoonPhotos();
     planetsDay = null; moonPhHour = Math.floor(S.t / 3600000);
     updatePlanets(true);
   }
@@ -1939,7 +1940,7 @@ function saturnRingTilt(st) {
     var doRise = planetsDay !== d0; planetsDay = d0;
     var moons = jupiterMoons(c.st.jd), ringB = saturnRingTilt(c.st);
     var mh = Math.floor(S.t / 3600000);
-    if (mh !== moonPhHour) { moonPhHour = mh; $('ph_moon').innerHTML = moonPhotoHtml(); }
+    if (mh !== moonPhHour) { moonPhHour = mh; drawMoonPhotos(); }
     for (i = 0; i < BODY_ORDER.length; i++) {
       n = BODY_ORDER[i];
       var aa = altAz(c.b[n].enu), sb = c.st.bodies[n], el = $('pu_' + n);
@@ -1960,24 +1961,39 @@ function saturnRingTilt(st) {
       drawScope($('pc_' + n), n, c, moons, ringB);
     }
   }
-  var SVS_MOON = { 2026: 'a005587', 2027: 'a005691' };
+  var MOONIMG = new Image(); MOONIMG.onload = function () { drawMoonPhotos(); }; MOONIMG.src = 'img/moon.jpg';
   function moonPhotoHtml() {
-    var d = new Date(S.t), y = d.getUTCFullYear(), id = SVS_MOON[y];
-    if (!id) return '<p class="sub2">NASA\u2019s hour-by-hour Moon pictures are only for 2026 and 2027, so only the drawing is shown for this date.</p>';
-    var f = Math.floor((S.t - Date.UTC(y, 0, 1)) / 3600000) + 1, fs = ('0000' + f).slice(-4);
-    var src = 'https://svs.gsfc.nasa.gov/vis/a000000/a005500/' + id + '/frames/730x730_1x1_30p/moon.' + fs + '.jpg';
-    return '<div class="nasa"><img src="' + src + '" onerror="this.style.display=\'none\';this.nextSibling.innerHTML=\'(The NASA Moon picture could not load on this device.)\'"><p class="sub2">NASA picture of the Moon for this exact hour (made from Lunar Reconnaissance Orbiter maps). It follows time travel too.</p></div>';
+    return '<div class="nasa"><canvas class="moonph" width="240" height="240"></canvas><p class="sub2">Real photo of the Moon (Gregory H. Revera, CC BY-SA) with the shadow drawn for this exact moment. It follows time travel too.</p></div>';
+  }
+  function drawMoonPhotos() {
+    var list = document.getElementsByClassName('moonph'), i, cv, g, sb, c, east, R, xt, k, yy;
+    if (!list.length || !MOONIMG.complete || !MOONIMG.width) return;
+    c = getState(); sb = c.st.bodies.moon;
+    east = norm360(eqToEcl(c.b.moon.eq, c.st.eps).lon - c.st.bodies.sun.lon) < 180;
+    for (i = 0; i < list.length; i++) {
+      cv = list[i]; g = cv.getContext('2d'); R = cv.width / 2 - 4;
+      g.fillStyle = '#05060c'; g.fillRect(0, 0, cv.width, cv.height);
+      g.save(); g.translate(cv.width / 2, cv.height / 2);
+      g.beginPath(); g.arc(0, 0, R, 0, 6.2832); g.clip();
+      // photo disk: centre (199.5,203.5), radius 175 in the 400px file
+      g.drawImage(MOONIMG, 199.5 - 175, 203.5 - 175, 350, 350, -R, -R, 2 * R, 2 * R);
+      if (!east) g.rotate(Math.PI);
+      xt = -R * Math.cos(sb.phaseAngle * RAD);
+      g.fillStyle = 'rgba(3,4,10,0.86)'; g.beginPath(); g.arc(0, 0, R + 1, Math.PI / 2, Math.PI * 1.5, false);
+      for (k = -30; k <= 30; k++) { yy = R * k / 30; g.lineTo(xt * Math.sqrt(Math.max(0, 1 - (yy / R) * (yy / R))), yy); }
+      g.closePath(); g.fill(); g.restore();
+    }
   }
   function photoHtml(b) {
     if (b === 'moon') return moonPhotoHtml();
     var ph = NASA_PHOTOS[b]; if (!ph) return '';
     var src = ph[0] + (b === 'sun' ? '?t=' + Math.floor(Date.now() / 600000) : '');
     var fb = ph[2] ? "if(!this.fb){this.fb=1;this.src='" + ph[2] + "';return;}" : '';
-    return '<div class="nasa"><img src="' + src + '" onerror="' + fb + 'this.style.display=\'none\';this.nextSibling.innerHTML=\'(The NASA photo could not load on this device.)\'"><p class="sub2">' + esc(ph[1]) + (b === 'sun' ? '' : '. No camera watches the planets full-time, so this is the best real photo; the drawing above is live.') + '</p></div>';
+    return '<div class="nasa"><img src="' + src + '" onerror="' + fb + 'this.style.display=\'none\';this.nextSibling.innerHTML=\'(The photo could not load on this device.)\'"><p class="sub2">' + esc(ph[1]) + (b === 'sun' ? '' : '. No camera watches the planets full-time, so this is the best real photo; the drawing above is live.') + '</p></div>';
   }
   function drawCardScope() {
     var cv = $('cardScope'); if (!cv || !S.sel || S.sel.kind !== 'body') return;
-    var c = getState(); drawScope(cv, S.sel.id, c, jupiterMoons(c.st.jd), saturnRingTilt(c.st));
+    var c = getState(); drawScope(cv, S.sel.id, c, jupiterMoons(c.st.jd), saturnRingTilt(c.st)); if (S.sel.id === 'moon') drawMoonPhotos();
   }
   function phaseDisk(g, x, y, R, col, phaseAngle, litRight) {
     g.save(); g.translate(x, y); if (!litRight) g.rotate(Math.PI);
