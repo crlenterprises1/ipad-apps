@@ -44,10 +44,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 /* home tiles */
 #tiles{position:absolute;top:2vmin;left:3vmin;right:3vmin;bottom:4vmin;-webkit-align-content:center;align-content:center}
 .tile{width:30%;height:29.5%;margin:1%;border-radius:5vmin;position:relative;color:#fff;box-shadow:0 1.4vmin 0 rgba(0,0,0,.22);overflow:hidden}
-.tile .pic{position:absolute;top:8%;left:0;right:0;height:62%;text-align:center}
-.tile .pic svg{height:100%;width:80%}
-.tile .em{font-size:12vmin;line-height:1;display:block;margin-top:2%}
-.tile .lab{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:5vmin;text-shadow:0 .4vmin 0 rgba(0,0,0,.25)}
+.tile .pic{position:absolute;top:4%;left:0;right:0;height:72%;text-align:center}
+.tile .pic svg{height:100%;width:92%}
+.tile .em{font-size:17vmin;line-height:1;display:block;margin-top:2%}
+.tile .lab{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-size:4.4vmin;text-shadow:0 .4vmin 0 rgba(0,0,0,.25)}
 .tile:active,.big:active,.pick:active,.ani:active{-webkit-transform:scale(.95);transform:scale(.95)}
 /* prompt */
 .ask{text-align:center;margin-top:1vmin;height:14vmin}
@@ -59,13 +59,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .pick .dot{position:absolute;top:9%;left:9%;right:9%;bottom:9%;border-radius:50%}
 .pick .ltr{font-size:24vmin;line-height:30vmin;text-align:center;display:block}
 /* letters */
-.card{position:absolute;top:2vmin;left:24vmin;right:24vmin;bottom:8vmin;border-radius:7vmin;background:#fff;box-shadow:0 1.6vmin 0 rgba(0,0,0,.2);text-align:center}
+.card{position:absolute;top:2vmin;left:17vmin;right:17vmin;bottom:8vmin;border-radius:7vmin;background:#fff;box-shadow:0 1.6vmin 0 rgba(0,0,0,.2);text-align:center}
 .card .L{font-size:22vmin;line-height:1;margin-top:2vmin;display:block}
-.card .P{font-size:27vmin;line-height:34vmin;height:34vmin;display:inline-block;vertical-align:middle;margin:0 2vmin}
-.card img,.pop img{width:34vmin;height:34vmin;border-radius:4vmin;object-fit:cover;vertical-align:middle;margin:0 2vmin;box-shadow:0 .8vmin 0 rgba(0,0,0,.15)}
+.card .P{font-size:34vmin;line-height:40vmin;height:40vmin;display:inline-block;vertical-align:middle;margin:0 2vmin}
+.card img,.pop img{width:48vmin;height:36vmin;border-radius:4vmin;object-fit:cover;vertical-align:middle;margin:0 2vmin;box-shadow:0 .8vmin 0 rgba(0,0,0,.15)}
 .card .W{font-size:8vmin;display:block;margin-top:1vmin}
 .pop{position:absolute;left:50%;top:50%;width:64vmin;margin:-36vmin 0 0 -32vmin;padding:3vmin;border-radius:6vmin;background:#fff;text-align:center;z-index:12;box-shadow:0 1.6vmin 0 rgba(0,0,0,.25);-webkit-animation:hop .5s;animation:hop .5s;pointer-events:none}
-.pop img{width:58vmin;height:44vmin;margin:0}
+.pop img{width:58vmin;height:43.5vmin;margin:0}
 .pop b{display:block;font-weight:normal;font-size:8vmin;margin-top:1vmin}
 .arrow{position:absolute;top:50%;margin-top:-10vmin;width:18vmin;height:18vmin;border-radius:50%;background:#ffce00;box-shadow:0 1.2vmin 0 #c48d00}
 .arrow svg{width:55%;height:55%;display:block;margin:auto}
@@ -80,8 +80,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 /* animals */
 .zoo{position:absolute;top:1vmin;left:3vmin;right:3vmin;bottom:4vmin;-webkit-align-content:center;align-content:center}
 .ani{width:22%;height:29%;margin:1%;border-radius:5vmin;background:#fff;box-shadow:0 1vmin 0 rgba(0,0,0,.18);position:relative;text-align:center}
-.ani .em{font-size:19vmin;line-height:1;display:block;margin-top:0}
-.ani .nm{font-size:3.6vmin;line-height:1.3;display:inline-block;position:absolute;left:50%;bottom:3%;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:0 2vmin;border-radius:2vmin;background:rgba(255,255,255,.9)}
+.ani .em{font-size:23vmin;line-height:1;display:block;margin-top:-1vmin}
+.ani .nm{font-size:3.4vmin;line-height:1.3;display:inline-block;position:absolute;left:50%;bottom:3%;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:0 2vmin;border-radius:2vmin;background:rgba(255,255,255,.9)}
 .bub{position:absolute;left:50%;top:-4vmin;width:30vmin;margin-left:-15vmin;background:#ffce00;color:#7a4a00;border-radius:4vmin;font-size:6vmin;padding:1vmin;z-index:9;-webkit-animation:pop .9s ease-out forwards;animation:pop .9s ease-out forwards;pointer-events:none}
 /* tracing */
 #tr{position:absolute;top:1vmin;left:50%;margin-left:-35vmin;width:70vmin;height:70vmin;border-radius:6vmin;background:#18246b;box-shadow:0 1.4vmin 0 #050b26;touch-action:none}
@@ -118,18 +118,19 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cu
 .esg{position:absolute;top:11vmin;left:2vmin;right:2vmin;bottom:3vmin;-webkit-align-content:center;align-content:center}
 .esc{width:18%;height:44%;margin:1%;border-radius:5vmin;background:#fff;box-shadow:0 1vmin 0 rgba(0,0,0,.18);position:relative;text-align:center}
 .esc.e12{width:14.6%;height:42%;margin:.7%}
-.esc .dot{position:absolute;top:8%;left:50%;width:15vmin;height:15vmin;margin-left:-7.5vmin;border-radius:50%}
-.esc .dig,.espk .dig{display:block;font-size:15vmin;line-height:1.1;color:#3b2a8a}
-.esc .em{display:block;font-size:13vmin;line-height:1.2;position:absolute;top:3%;left:0;right:0}
+.esc .dot{position:absolute;top:6%;left:50%;width:18vmin;height:18vmin;margin-left:-9vmin;border-radius:50%}
+.esc .dig,.espk .dig{display:block;font-size:18vmin;line-height:1.1;color:#3b2a8a}
+.esc .em{display:block;font-size:17vmin;line-height:1.2;position:absolute;top:3%;left:0;right:0}
 .esc .dig{position:absolute;top:3%;left:0;right:0}
 .e12 .es{font-size:4vmin}
+.e12 .em{font-size:14.5vmin}
 .esc .es{position:absolute;left:0;right:0;bottom:19%;font-size:5.4vmin;color:#c2185b}
 .esc .en{position:absolute;left:0;right:0;bottom:5%;font-size:3.4vmin;opacity:.6}
-.espk .em{display:block;font-size:20vmin;line-height:30vmin}
+.espk .em{display:block;font-size:23vmin;line-height:30vmin}
 .espk .dig{font-size:20vmin;line-height:30vmin}
 .ask i{font-style:normal;color:#c2185b}
 #dwb.on{background:#ffce00;color:#7a4a00;box-shadow:0 .5vmin 0 #c48d00}
-@media (orientation:portrait){.esg{top:19vmin}#esp{top:18vmin}.esc,.esc.e12{width:30%;height:22%;margin:1%}.esc .dot{width:10vmin;height:10vmin;margin-left:-5vmin}.esc .dig{font-size:10vmin}.esc .em{font-size:10vmin}.ani .em{font-size:16vmin;margin-top:8%}#dwb{top:11.5vmin}#title{font-size:5.6vmin}}
+@media (orientation:portrait){.esg{top:19vmin}#esp{top:18vmin}.esc,.esc.e12{width:30%;height:22%;margin:1%}.esc .dot{width:12vmin;height:12vmin;margin-left:-6vmin}.esc .dig{font-size:12vmin}.esc .em,.e12 .em{font-size:11.5vmin;top:1%}.esc .es{bottom:18%}.tile .tx{font-size:10vmin!important;margin-top:14%!important}.ani .em{font-size:20vmin;margin-top:8%}.card{left:4vmin;right:4vmin}.tile .em{font-size:15vmin}#dwb{top:11.5vmin}#title{font-size:5.6vmin}}
 .modes button.on{background:#ffce00;color:#7a4a00;box-shadow:0 .8vmin 0 #c48d00}
 #rk{position:absolute;font-size:9vmin;line-height:1;z-index:4;pointer-events:none;-webkit-transition:left 1s ease-in-out,top 1s ease-in-out;transition:left 1s ease-in-out,top 1s ease-in-out}
 #sol .pn{position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;margin:-4vmin 0 0 -4vmin;border-radius:50%;background:#ef3b36;color:#fff;font-size:5vmin;line-height:8vmin;text-align:center;display:none;pointer-events:none}
@@ -239,6 +240,32 @@ var ES_PRAISE = ['\u00a1Muy bien!','\u00a1Excelente!','\u00a1Bravo!','\u00a1S\u0
 var SOUNDS = {};
 (function(){ var a = ['cow','pig','dog','cat','sheep','horse','chicken','lion','monkey','frog','elephant','bee']; for(var i=0;i<a.length;i++) SOUNDS[a[i]] = 'snd/'+a[i]+'.mp3'; })();
 /* where the sounds and photos came from (Wikimedia Commons; licenses as listed there) */
+var PHOTO_CREDITS = [
+  ['Red Apple','CC BY 2.0'],
+  ['Bananas on black background 02','CC BY-SA 4.0'],
+  ['Apis mellifera - Cirsium arvense - Keila','CC BY-SA 4.0'],
+  ['Box.agr','GFDL'],
+  ['Cat close-up 2004 b','CC BY-SA 3.0'],
+  ['Hen with chicks, Raisen district, MP, India','GFDL'],
+  ['CH cow 2','GFDL'],
+  ['DSC09611a Search and Rescue Dog, Austrian Red Cross Perchtoldsdorf, 2024-10','CC BY 4.0'],
+  ['178 Male African bush elephant in Etosha National Park Photo by Giles Laurent','CC BY-SA 4.0'],
+  ['Fantail Goldfish Carrot','CC BY-SA 3.0'],
+  ['Red-eyed Tree Frog - Litoria chloris edit1','GFDL'],
+  ['Domestic horse at Suryachaur and the mountains in the back1','CC BY-SA 4.0'],
+  ['Ljungris July 2013','CC BY-SA 3.0'],
+  ['It\u2019s time to have ice cream on the beach','CC0'],
+  ['Door key for lock type BKS Janus on keyring','CC BY-SA 4.0'],
+  ['011 The lion king Tryggve in the Serengeti National Park Photo by Giles Laurent','CC BY-SA 4.0'],
+  ['Green monkey (Chlorocebus sabaeus) juvenile head','CC BY-SA 4.0'],
+  ['Octopus vulgaris 03','GFDL'],
+  ['Pigs in the Altai Mountains. Village Ortolyk','CC BY-SA 4.0'],
+  ['Red Rabbit Illustration','CC BY-SA 4.0'],
+  ['Swaledale Sheep, Lake District, England - June 2009','CC BY-SA 3.0'],
+  ['Oak tree in Prospect Park (03833)','CC BY-SA 4.0'],
+  ['Violin & bow','CC BY-SA 4.0'],
+  ['Humpback whale (Megaptera novaeangliae) calf Moorea 2','CC BY-SA 4.0']
+];
 var CREDITS = [
   ['Single Cow Moo','CC BY-SA 4.0'],['Mudchute pig 1, 2, 3','CC BY-SA 3.0'],['Barking of a dog 2','CC BY-SA 3.0'],
   ['Meow of a Siamese cat - freemaster2','CC0'],['Sheep bleating','Public domain'],['Wiehern (horse)','Public domain'],
@@ -248,6 +275,7 @@ var CREDITS = [
 var NAME = 'Logan';
 /* real photos (in img/), shown beside the drawings; filled in by name */
 var PHOTOS = {};
+(function(){ var a = ['apple','banana','bee','box','cat','chicken','cow','dog','elephant','fish','frog','horse','house','ice cream','key','lion','monkey','octopus','pig','rabbit','sheep','tree','violin','whale']; for(var i=0;i<a.length;i++) PHOTOS[a[i]] = 'img/'+a[i].replace(/ /g,'_')+'.jpg'; })();
 var PRAISE = ['Yay!','Great job, '+NAME+'!','You did it!','Super!','Hooray!','Blast off!','Out of this world!'];
 var WORDS = [
   ['sun','\u2600\uFE0F'],['moon','\uD83C\uDF19'],['star','\u2B50'],['rocket','\uD83D\uDE80'],['earth','\uD83C\uDF0D'],
@@ -366,15 +394,16 @@ function robot(parts){
       u.rate = 0.9; u.pitch = 1.05; len += parts[i].s.length;
       s.speak(u);
     }
-    vEnd = +new Date() + len*80;
+    vEnd = +new Date() + len*95 + 300;
   }catch(e){}
 }
-var qTimer = null;
+var qTimer = null, vEndAc = 0;
 /* planet taps: let the current sentence finish, then say the newest one (older waiting ones are dropped) */
 function sayQ(text){
   if(qTimer){ clearTimeout(qTimer); qTimer = null; }
   var w = vEnd - (+new Date());
-  if(w > 0) qTimer = setTimeout(function(){ qTimer = null; say(text); }, w + 120); else say(text);
+  if(ac && vEndAc > ac.currentTime) w = Math.max(w, (vEndAc - ac.currentTime)*1000);
+  if(w > 0) qTimer = setTimeout(function(){ qTimer = null; sayNow(text); }, w + 200); else sayNow(text);
 }
 /* speak once the current line has finished, so lines aren't cut off */
 function sayAfter(text, min){ var t = vtoken; later(function(){ if(t!==vtoken) return; var w = vEnd - (+new Date()); if(w > 0) later(function(){ say(text); }, w+150); else say(text); }, min||0); }
@@ -387,7 +416,8 @@ function sayParts(text){
   eng(text.slice(last));
   return out;
 }
-function say(text){
+function say(text){ sayQ(text); }
+function sayNow(text){
   hush();
   vEnd = +new Date() + 400;
   if(!text) return;
@@ -402,7 +432,7 @@ function say(text){
   if(!ac || !ok){ if(!off) robot(parts); return; }
   if(!urls.length) return;
   var t = vtoken, bufs = [], left = urls.length, failed = false;
-  vEnd = +new Date() + 600 + text.length*70;
+  vEnd = +new Date() + 6500; /* while clips load; play() sets the real end */
   var timer = setTimeout(function(){ if(t===vtoken && left>0){ failed = true; if(!off) robot(parts); } }, 6000);
   for(i=0;i<urls.length;i++) (function(n){
     vload(urls[n], keys[n], function(b){
@@ -420,7 +450,7 @@ function play(bufs){
     src.start ? src.start(at) : src.noteOn(at); vsrcs.push(src);
     at += bufs[i].duration + 0.06;
   }
-  vEnd = +new Date() + (at - ac.currentTime)*1000;
+  vEnd = +new Date() + (at - ac.currentTime)*1000; vEndAc = at;
 }
 
 /* ---------- rewards ---------- */
@@ -440,17 +470,17 @@ function anim(el, cls){ if(!el) return; el.className = el.className.replace(/ ?(
 /* ---------- screens ---------- */
 var GAMES = [
   {id:'trace', lab:'Trace', bg:'#ef3b36', pic:'<svg viewBox="0 0 100 70"><path d="M30 6v56h40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 13"/><circle cx="30" cy="6" r="6" fill="#ffd400"/></svg>'},
-  {id:'read', lab:'Read', bg:'#2a6fdb', pic:'<span class="em" style="font-size:11vmin;color:#fff;margin-top:8%">cat</span>'},
+  {id:'read', lab:'Read', bg:'#2a6fdb', pic:'<span class="em tx" style="font-size:15vmin;color:#fff;margin-top:4%">cat</span>'},
   {id:'planets', lab:'Planets', bg:'#3b2a8a', pic:'<svg viewBox="0 0 100 70"><g transform="rotate(-12 50 36)"><path d="M8 36A42 9 0 0 1 92 36" fill="none" stroke="#e8d3a0" stroke-width="5"/><circle cx="50" cy="36" r="22" fill="#f1d48a"/><path d="M28 30h44M29 42h42" stroke="#d9b866" stroke-width="4"/><path d="M8 36A42 9 0 0 0 92 36" fill="none" stroke="#e8d3a0" stroke-width="5"/></g></svg>'},
-  {id:'letters', lab:'ABC', bg:'#8e44c9', pic:'<span class="em" style="font-size:12vmin;color:#fff;margin-top:6%">A b C</span>'},
-  {id:'count', lab:'Count', bg:'#ff8a00', pic:'<span class="em" style="font-size:12vmin;color:#fff;margin-top:6%">1 2 3</span>'},
+  {id:'letters', lab:'ABC', bg:'#8e44c9', pic:'<span class="em tx" style="font-size:14vmin;color:#fff;margin-top:6%">A b C</span>'},
+  {id:'count', lab:'Count', bg:'#ff8a00', pic:'<span class="em tx" style="font-size:14vmin;color:#fff;margin-top:6%">1 2 3</span>'},
   {id:'colors', lab:'Colors', bg:'#e2407e', pic:'<svg viewBox="0 0 100 70"><circle cx="28" cy="30" r="20" fill="#ffd400"/><circle cx="58" cy="24" r="18" fill="#2a6fdb"/><circle cx="74" cy="48" r="18" fill="#3bb54a"/><circle cx="38" cy="54" r="14" fill="#fff"/></svg>'},
   {id:'shapes', lab:'Shapes', bg:'#16a5b8', pic:'<svg viewBox="0 0 100 70"><path d="M24 6 44 40H4z" fill="#ffd400"/><rect x="54" y="8" width="32" height="32" rx="3" fill="#fff"/><circle cx="34" cy="54" r="14" fill="#ff6fb5"/><path d="M70 44l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#ff8a00"/></svg>'},
   {id:'animals', lab:'Animals', bg:'#3bb54a', pic:'<span class="em">\uD83D\uDC2E</span>'},
-  {id:'spanish', lab:'Spanish', bg:'#c2185b', pic:'<span class="em" style="font-size:10vmin;color:#ffe066;margin-top:12%">\u00a1Hola!</span>'}
+  {id:'spanish', lab:'Spanish', bg:'#c2185b', pic:'<span class="em tx" style="font-size:12vmin;color:#ffe066;margin-top:10%">\u00a1Hola!</span>'}
 ];
 function show(screen){
-  clearTimers(); fx.innerHTML='';
+  clearTimers(); fx.innerHTML=''; if(qTimer){ clearTimeout(qTimer); qTimer = null; } hush(); vEnd = 0; vEndAc = 0;
   state.screen = screen;
   $('home').className = screen==='home' ? '' : 'on';
   $('ring').style.display = 'none';
@@ -514,7 +544,8 @@ function settingsScreen(){
   h += '<p>'+VOICES[(function(){ for(var j=0;j<VOICES.length;j++) if(VOICES[j][0]===v) return j; return 0; })()][2]+'</p>';
   h += '<h2>Dwarf planets in the Planets game</h2><button data-act="dwset" data-v="on"'+(dw?' class="on"':'')+'>On</button><button data-act="dwset" data-v="off"'+(dw?'':' class="on"')+'>Off</button>';
   var c = []; for(i=0;i<CREDITS.length;i++) c.push(CREDITS[i][0]+' ('+CREDITS[i][1]+')');
-  h += '<p class="cred">Animal sounds from Wikimedia Commons: '+c.join(', ')+'. Spanish words use a Spanish voice.</p>';
+  var pc = []; for(i=0;i<PHOTO_CREDITS.length;i++) pc.push(PHOTO_CREDITS[i][0]+' ('+PHOTO_CREDITS[i][1]+')');
+  h += '<p class="cred">Animal sounds from Wikimedia Commons: '+c.join(', ')+'.<br>Photos from Wikimedia Commons: '+pc.join(', ')+'.<br>Spanish words use a Spanish voice.</p>';
   stage.innerHTML = h+'</div>';
 }
 
@@ -876,8 +907,7 @@ function spanishScreen(){
     h += '<div class="esg row">';
     for(i=0;i<L.length;i++) h += '<button class="esc'+(L.length>10?' e12':'')+'" data-act="eslearn" data-v="'+i+'">'+esLook(L[i])+'<span class="es">'+L[i][0]+'</span><span class="en">'+L[i][1]+'</span></button>';
     stage.innerHTML = h+'</div>';
-    if(!eshi){ eshi = true; sayAfter('{es:\u00a1Hola, '+NAME+'!} Let\u2019s learn Spanish! Tap a picture to hear it in Spanish!', 300); }
-    else sayAfter('Tap a picture to hear it in Spanish!', 300);
+    if(!eshi){ eshi = true; sayAfter('{es:\u00a1Hola, '+NAME+'!}', 300); }
   } else { stage.innerHTML = h+'<div id="esp"></div>'; esNext(); }
 }
 function esNext(){
@@ -895,14 +925,14 @@ function onEsPick(el){
   if(v===esq.a[0]){
     busy = true; anim(el,'hop');
     var w = pick(ES_PRAISE); party(w);
-    say('{es:'+w+'} {es:'+it[0]+'} means '+it[1]+'!');
+    say('{es:'+w+'} {es:'+it[0]+'}!');
     later(function(){ busy=false; esNext(); }, 2600);
-  } else { anim(el,'wig'); boop(); say('That is {es:'+it[0]+'}. '+esq.prompt); }
+  } else { anim(el,'wig'); boop(); say('{es:'+it[0]+'}'); }
 }
 function onEsLearn(el){
   var it = esList()[+el.getAttribute('data-v')];
   anim(el,'hop');
-  say(esEn(it)+'. In Spanish, {es:'+it[0]+'}. {es:'+it[0]+'}!');
+  say('{es:'+it[0]+'}');
 }
 
 /* ---------- input: one handler for touch and mouse ---------- */
