@@ -220,7 +220,7 @@ function restHtml(){return '<label class="f" style="margin-top:14px">Paste the b
 function vSet(){var t=sel.tab||0;var h='<div class="chips">'+[esc(name(0)),esc(name(1)),'Plan and food','Backup'].map(function(n,i){return btn('stab',n,t===i?'on':'','data-i="'+i+'"');}).join('')+'</div><div class="card">';
   if(t<2)h+=pForm(t)+'<p id="err" class="warn" style="display:none"></p>'+btn('sets','Save','go xl');
   else if(t===2)h+=planForm()+btn('sets','Save','go xl')+'<div class="warn" style="margin-top:20px"><b>Ready for a new block?</b><p>This sets the start date to today and restarts the weeks and rewards. Your history stays.</p>'+btn('block','Start a new block today')+'</div>';
-  else h+='<h2>Backup</h2><p>Your records live only on this device. Once a month, copy this text into an email or note to yourself. It includes your weights and measurements, so keep it private.</p><label class="f">Backup text<textarea id="bk" rows="5" readonly>'+esc(JSON.stringify(S))+'</textarea></label>'+btn('selbk','Select all of it','go')+'<h2 style="margin-top:28px">Restore</h2>'+restHtml()+'<h2 style="margin-top:28px">Erase</h2>'+(sel.wipe?btn('wipe','Yes, erase everything','bad')+btn('nowipe','Keep it','ghost'):btn('askwipe','Erase all records','bad'));
+  else h+='<h2>Backup</h2><p>Your records live only on this device. Once a month, copy this text into an email or note to yourself. It includes your weights and measurements, so keep it private.</p><a class="mailbtn go" href="mailto:?subject='+encodeURIComponent('Strong Together backup')+'&body='+encodeURIComponent(JSON.stringify(S))+'">Email the backup to yourself</a><p style="margin-top:14px">Or copy it by hand: tap Select all, then press and hold the text and tap Copy.</p><label class="f">Backup text<textarea id="bk" rows="5">'+esc(JSON.stringify(S))+'</textarea></label>'+btn('selbk','Select all of it')+'<h2 style="margin-top:28px">Restore</h2>'+restHtml()+'<h2 style="margin-top:28px">Erase</h2>'+(sel.wipe?btn('wipe','Yes, erase everything','bad')+btn('nowipe','Keep it','ghost'):btn('askwipe','Erase all records','bad'));
   return h+'</div>';}
 function val(i){var e=$(i);return e?e.value.replace(/^\s+|\s+$/g,''):undefined;}
 /* keep typed text when the form redraws */
@@ -301,7 +301,7 @@ var ACT={
  back:function(){grab();setupStep--;render();window.scrollTo(0,0);},
  stab:function(a){grab();sel={tab:+a('i')};save();render();},sets:function(){grab();var t=sel.tab||0;if(t<2&&!check(t))return;save();render();toast('Saved.');},
  block:function(){grab();S.plan.start=today();save();render();window.scrollTo(0,0);toast('New block started.');},
- showrest:function(){sel.rest=1;render();},selbk:function(){var b=$('bk');b.focus();b.setSelectionRange(0,b.value.length);toast('Now tap Copy.');},
+ showrest:function(){sel.rest=1;render();},selbk:function(){var b=$('bk');b.focus();b.setSelectionRange(0,b.value.length);toast('Now press and hold the text, then tap Copy.');},
  restore:function(){try{var s=JSON.parse(val('rt'));if(!s||s.v!==1||!s.p||!s.plan||!s.body||!s.log)throw 0;var f=fresh(),k;for(k in f)if(s[k]===undefined)s[k]=f[k];S=s;S.play=null;save();sel={};view='today';render();toast('Backup restored.');}catch(e){toast('That text is not a complete backup. Copy all of it and try again.');}},
  askwipe:function(){sel.wipe=1;render();},nowipe:function(){sel.wipe=0;render();},wipe:function(){S=fresh();save();setupStep=0;sel={};render();window.scrollTo(0,0);}
 };

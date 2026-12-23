@@ -8,7 +8,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;border-radius:12px;background:#d5ded5;min-height:48px;padding:8px 18px;font-weight:600;cursor:pointer;-webkit-appearance:none}
 button:active{opacity:.7}
 button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #8fae2a;outline-offset:1px}
-.go{background:#16382e;color:#fff}.lime{background:#c9ea3a;color:#16241f}.ghost{background:transparent;text-decoration:underline;padding:8px 10px}.bad{background:#f7ddd5;color:#7c2508}
+.go{background:#16382e;color:#fff}
+a.mailbtn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px 18px;font-weight:600;font-size:1.1em}a.mailbtn:active{opacity:.7}.lime{background:#c9ea3a;color:#16241f}.ghost{background:transparent;text-decoration:underline;padding:8px 10px}.bad{background:#f7ddd5;color:#7c2508}
 .xl{font-size:24px;min-height:72px;padding:12px 30px;border-radius:16px}
 #top{background:#16382e;color:#fff;padding:18px 24px 16px}
 #top .row{display:flex;align-items:center;justify-content:space-between}
