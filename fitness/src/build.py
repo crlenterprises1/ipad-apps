@@ -8,7 +8,7 @@ page = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Strong Together">
 <title>Strong Together</title>
-<link rel="apple-touch-icon" href="../icons/fitness.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/fitness.png?v=2">
 <style>
 %s</style></head><body>
 <div id="top"></div><div id="main"></div><div id="nav"></div><div id="play"></div><div id="toast" role="status"></div>
