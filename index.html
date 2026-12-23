@@ -4,54 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Our iPad">
 <title>Our iPad apps</title>
 <link rel="apple-touch-icon" href="icons/menu.png">
 <style>
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; height: 100%; }
   body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: #1b1f3b;
     color: #fff;
-    text-align: center;
+    background: #0b1026;
+    background-image: -webkit-linear-gradient(150deg, #24135e 0%, #0b1026 55%, #071a2e 100%);
+    background-image: linear-gradient(300deg, #24135e 0%, #0b1026 55%, #071a2e 100%);
+    background-attachment: fixed;
     -webkit-text-size-adjust: 100%;
-  }
-  h1 { font-size: 40px; margin: 40px 0 8px; }
-  p.sub { margin: 0 0 32px; color: #c9cbe8; font-size: 20px; }
-  a.app {
-    display: block;
-    width: 80%;
-    max-width: 560px;
-    margin: 0 auto 24px;
-    padding: 28px 20px;
-    border-radius: 24px;
-    color: #1b1f3b;
-    text-decoration: none;
-    font-size: 30px;
-    font-weight: bold;
     -webkit-tap-highlight-color: rgba(0,0,0,0);
+    overflow-x: hidden;
   }
-  a.app span { display: block; font-size: 54px; margin-bottom: 6px; }
-  a.app small { display: block; font-size: 18px; font-weight: normal; margin-top: 6px; }
-  .games { background: #ffd166; }
-  .cal { background: #8fd3ff; }
-  .food { background: #a8e6a1; }
-  .sky { background: #c3b5ff; }
-  .fit { background: #c9ea3a; }
-  .tip { color: #9ea2cf; font-size: 16px; margin: 30px 20px 40px; }
+  /* soft glowing color blobs behind everything */
+  .orb { position: fixed; border-radius: 50%; z-index: 0; pointer-events: none; opacity: .55; }
+  .o1 { width: 520px; height: 520px; left: -160px; top: -140px;
+        background: -webkit-radial-gradient(center, circle, rgba(255,94,158,.55), rgba(255,94,158,0) 70%);
+        background: radial-gradient(circle, rgba(255,94,158,.55), rgba(255,94,158,0) 70%); }
+  .o2 { width: 620px; height: 620px; right: -220px; top: 120px;
+        background: -webkit-radial-gradient(center, circle, rgba(64,156,255,.5), rgba(64,156,255,0) 70%);
+        background: radial-gradient(circle, rgba(64,156,255,.5), rgba(64,156,255,0) 70%); }
+  .o3 { width: 560px; height: 560px; left: 10%; bottom: -260px;
+        background: -webkit-radial-gradient(center, circle, rgba(129,255,180,.32), rgba(129,255,180,0) 70%);
+        background: radial-gradient(circle, rgba(129,255,180,.32), rgba(129,255,180,0) 70%); }
+
+  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 46px 28px 30px; }
+
+  /* clock and greeting */
+  .top { margin-bottom: 34px; }
+  .hello { font-size: 22px; letter-spacing: .5px; color: rgba(255,255,255,.72); margin: 0 0 4px 4px; }
+  .clock { font-size: 96px; font-weight: 200; line-height: 1; letter-spacing: -2px; margin: 0; }
+  .clock small { font-size: 34px; font-weight: 300; letter-spacing: 0; margin-left: 8px; color: rgba(255,255,255,.7); }
+  .date { font-size: 22px; font-weight: 300; color: rgba(255,255,255,.8); margin: 10px 0 0 4px; }
+
+  /* app cards */
+  .grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -9px; }
+  a.app {
+    position: relative; display: block; box-sizing: border-box;
+    width: 50%; padding: 9px; color: #fff; text-decoration: none;
+    -webkit-animation: rise .6s ease-out both; animation: rise .6s ease-out both;
+  }
+  a.app .card {
+    position: relative; overflow: hidden; height: 188px; box-sizing: border-box; padding: 24px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    -webkit-transition: -webkit-transform .15s ease; transition: transform .15s ease;
+  }
+  a.app:active .card { -webkit-transform: scale(.97); transform: scale(.97); background: rgba(255,255,255,.14); }
+  /* a colored glow in each card's corner */
+  a.app .glow { position: absolute; right: -60px; bottom: -80px; width: 220px; height: 220px; border-radius: 50%; opacity: .45; }
+  a.app img { width: 84px; height: 84px; border-radius: 22px; display: block; box-shadow: 0 10px 22px rgba(0,0,0,.35); }
+  a.app b { display: block; font-size: 25px; font-weight: 600; margin-top: 18px; letter-spacing: -.2px; }
+  a.app i { display: block; font-style: normal; font-size: 15px; color: rgba(255,255,255,.68); margin-top: 5px; }
+  a.app .go { position: absolute; top: 26px; right: 26px; width: 36px; height: 36px; border-radius: 50%;
+              background: rgba(255,255,255,.12); text-align: center; line-height: 36px; font-size: 18px; color: rgba(255,255,255,.85); }
+  a.app.big { width: 100%; }
+  a.app.big .card { height: 170px; padding-left: 132px; }
+  a.app.big img { position: absolute; left: 24px; top: 40px; width: 88px; height: 88px; }
+  a.app.big b { margin-top: 34px; font-size: 30px; }
+
+  .g-games { background: -webkit-radial-gradient(center, circle, #ffb02e, rgba(255,176,46,0) 70%); background: radial-gradient(circle, #ffb02e, rgba(255,176,46,0) 70%); }
+  .g-cal   { background: -webkit-radial-gradient(center, circle, #4aa8ff, rgba(74,168,255,0) 70%); background: radial-gradient(circle, #4aa8ff, rgba(74,168,255,0) 70%); }
+  .g-food  { background: -webkit-radial-gradient(center, circle, #ff7a2e, rgba(255,122,46,0) 70%); background: radial-gradient(circle, #ff7a2e, rgba(255,122,46,0) 70%); }
+  .g-sky   { background: -webkit-radial-gradient(center, circle, #8b6cff, rgba(139,108,255,0) 70%); background: radial-gradient(circle, #8b6cff, rgba(139,108,255,0) 70%); }
+  .g-fit   { background: -webkit-radial-gradient(center, circle, #b5f23a, rgba(181,242,58,0) 70%); background: radial-gradient(circle, #b5f23a, rgba(181,242,58,0) 70%); }
+
+  a.app:nth-child(1) { -webkit-animation-delay: .05s; animation-delay: .05s; }
+  a.app:nth-child(2) { -webkit-animation-delay: .12s; animation-delay: .12s; }
+  a.app:nth-child(3) { -webkit-animation-delay: .19s; animation-delay: .19s; }
+  a.app:nth-child(4) { -webkit-animation-delay: .26s; animation-delay: .26s; }
+  a.app:nth-child(5) { -webkit-animation-delay: .33s; animation-delay: .33s; }
+  @-webkit-keyframes rise { from { opacity: 0; -webkit-transform: translateY(18px); } to { opacity: 1; -webkit-transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  .tip { margin: 26px 4px 10px; font-size: 14px; color: rgba(255,255,255,.5); }
+
+  /* wide screens (iPad turned sideways): three across */
+  @media (min-width: 900px) {
+    a.app { width: 33.333%; }
+    a.app.big { width: 66.666%; }
+    a.app.big .card { height: 188px; }
+    a.app.big img { top: 50px; }
+    a.app.big b { margin-top: 44px; }
+  }
+  /* phones */
+  @media (max-width: 560px) {
+    .wrap { padding: 30px 16px 20px; }
+    .clock { font-size: 68px; }
+    a.app, a.app.big { width: 100%; }
+    a.app .card { height: auto; padding-left: 116px; min-height: 120px; }
+    a.app img { position: absolute; left: 18px; top: 18px; width: 80px; height: 80px; }
+    a.app b { margin-top: 10px; font-size: 22px; }
+    a.app.big .card { padding-left: 116px; height: auto; }
+    a.app.big img { left: 18px; top: 18px; width: 80px; height: 80px; }
+    a.app.big b { margin-top: 10px; font-size: 22px; }
+  }
 </style>
 </head>
 <body>
-  <h1>Our iPad apps</h1>
-  <p class="sub">Tap one to open it</p>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="wrap">
+    <div class="top">
+      <p class="hello" id="hello">Hello</p>
+      <p class="clock" id="clock">&nbsp;</p>
+      <p class="date" id="date">&nbsp;</p>
+    </div>
 
-  <a class="app games" href="games/index.html"><span>&#128640;</span>Logan's space games<small>Tracing, reading, planets and more</small></a>
-  <a class="app cal" href="calendar/index.html"><span>&#128197;</span>Family calendar<small>Our week at a glance</small></a>
-  <a class="app food" href="recipes/index.html"><span>&#127859;</span>Family kitchen<small>Recipes, favorites and timers</small></a>
-  <a class="app sky" href="skymap/index.html"><span>&#11088;</span>Sky Map<small>Stars, planets, eclipses and time travel</small></a>
+    <div class="grid">
+      <a class="app big" href="games/index.html"><div class="card"><div class="glow g-games"></div><img src="icons/games.png" alt=""><b>Logan's space games</b><i>Tracing, reading, planets, Spanish and more</i><span class="go">&#8250;</span></div></a>
+      <a class="app" href="fitness/index.html"><div class="card"><div class="glow g-fit"></div><img src="icons/fitness.png" alt=""><b>Strong Together</b><i>Workouts, meals and progress</i><span class="go">&#8250;</span></div></a>
+      <a class="app" href="calendar/index.html"><div class="card"><div class="glow g-cal"></div><img src="icons/calendar.png" alt=""><b>Family calendar</b><i>Our week at a glance</i><span class="go">&#8250;</span></div></a>
+      <a class="app" href="recipes/index.html"><div class="card"><div class="glow g-food"></div><img src="icons/recipes.png" alt=""><b>Family kitchen</b><i>Recipes, favorites and timers</i><span class="go">&#8250;</span></div></a>
+      <a class="app" href="skymap/index.html"><div class="card"><div class="glow g-sky"></div><img src="icons/skymap.png" alt=""><b>Sky Map</b><i>Stars, planets and time travel</i><span class="go">&#8250;</span></div></a>
+    </div>
 
-  <a class="app fit" href="fitness/index.html"><span>&#128170;</span>Strong Together<small>Workouts, meals and progress for two</small></a>
-
-  <p class="tip">Tip: open an app, tap the Share button, then "Add to Home Screen" to give it its own icon.</p>
+    <p class="tip">Tip: open an app, tap Share, then "Add to Home Screen" to give it its own icon.</p>
+  </div>
+<script>
+(function(){
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function tick(){
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var hi = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('hello').innerHTML = hi;
+    document.getElementById('clock').innerHTML = ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m + '<small>' + (h < 12 ? 'AM' : 'PM') + '</small>';
+    document.getElementById('date').innerHTML = DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+  }
+  tick();
+  setInterval(tick, 10000);
+})();
+</script>
 </body>
 </html>
