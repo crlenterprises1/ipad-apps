@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Strong Together">
+<title>Strong Together</title>
+<link rel="apple-touch-icon" href="../icons/fitness.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+html,body{margin:0;padding:0}
+body{font-family:"Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;background:#e9eee8;color:#16241f;font-size:18px;line-height:1.4;-webkit-text-size-adjust:100%}
+h1,h2,h3,.big{font-family:"AvenirNextCondensed-Heavy","Avenir Next Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1.08;margin:0}
+h1{font-size:40px}h2{font-size:30px}h3{font-size:23px}
+p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;border-radius:12px;background:#d5ded5;min-height:48px;padding:8px 18px;font-weight:600;cursor:pointer;-webkit-appearance:none}
+button:active{opacity:.7}
+button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #8fae2a;outline-offset:1px}
+.go{background:#16382e;color:#fff}.lime{background:#c9ea3a;color:#16241f}.ghost{background:transparent;text-decoration:underline;padding:8px 10px}.bad{background:#f7ddd5;color:#7c2508}
+.xl{font-size:24px;min-height:72px;padding:12px 30px;border-radius:16px}
+#top{background:#16382e;color:#fff;padding:18px 24px 16px}
+#top .row{display:flex;align-items:center;justify-content:space-between}
+#top button{background:#295347;color:#fff}
+#top .sub{color:#bfd3c8;margin:4px 0 0}
+.track{display:flex;margin-top:14px}
+.track i{flex:1;height:14px;background:#295347;margin-right:3px;transform:skewX(-20deg);-webkit-transform:skewX(-20deg)}
+.track i.done{background:#8fae2a}.track i.now{background:#c9ea3a;height:22px;margin-top:-4px}
+#main{padding:20px 20px 110px;max-width:1040px;margin:0 auto}
+#nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #c6d0c8;display:flex;z-index:5}
+#nav button{flex:1;background:none;border-radius:0;min-height:70px;padding:6px 2px;color:#53645b;font-size:16px}
+#nav button.on{color:#16241f;box-shadow:inset 0 6px 0 #8fae2a}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:18px}
+.cols{display:flex;margin:0 -9px}.cols>div{flex:1;min-width:0;margin:0 9px 18px}.cols>.card{margin-bottom:18px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.wrap{display:flex;flex-wrap:wrap;margin:0 -8px -8px 0}.wrap>*{margin:0 8px 8px 0}
+.mut{color:#53645b;font-size:16px}.sm{font-size:16px}
+.p0{border-top:8px solid #2456c9}.p1{border-top:8px solid #d9541e}
+.dot{display:inline-block;width:14px;height:14px;border-radius:7px;margin-right:8px;vertical-align:0}.d0{background:#2456c9}.d1{background:#d9541e}
+.tick{display:flex;align-items:center;width:100%;text-align:left;background:#eff3ee;margin-top:8px;padding:8px 12px;min-height:54px;font-weight:600}
+.tick span{flex:1;min-width:0}.tick small{display:block;font-weight:400;color:#53645b;font-size:15px}
+.tick b{width:32px;height:32px;border-radius:16px;border:3px solid #9aaba0;margin-right:12px;flex:none;text-align:center;line-height:26px;font-size:20px;color:transparent}
+.tick.on{background:#e4f0b8}.tick.on b{background:#16382e;border-color:#16382e;color:#fff}
+.dots i{display:inline-block;width:24px;height:24px;border-radius:12px;background:#dfe6df;margin-right:5px;text-align:center;font-style:normal;font-size:13px;line-height:24px;color:#53645b}
+.dots i.g{background:#16382e;color:#fff}
+.note{background:#c9ea3a;border-radius:16px;padding:16px 20px;margin-bottom:18px;font-weight:600;font-size:20px}
+.warn{background:#fff0d0;border-radius:12px;padding:14px 16px;margin:10px 0}
+.meal{display:flex;align-items:center;border-top:1px solid #dfe6df;padding:14px 0}
+.meal>div{flex:1;min-width:0;padding-right:10px}.meal button{margin-left:8px;flex:none}
+.tiles{display:flex;flex-wrap:wrap;margin:0 -6px 12px}.tile{flex:1 1 150px;margin:0 6px 12px;background:#fff;border-radius:14px;padding:14px 16px}
+.tile .big{font-size:36px;display:block;margin:4px 0 2px}
+label.f{display:block;margin:0 0 14px;font-weight:600}
+label.f small{display:block;font-weight:400;color:#53645b}
+input,select,textarea{width:100%;min-height:50px;border:2px solid #b3c1b7;border-radius:10px;background:#fff;padding:8px 12px;margin-top:5px;-webkit-appearance:none}
+select{background:#fff}
+.chips{display:flex;flex-wrap:wrap;margin:6px 0 16px}.chips button{margin:0 8px 8px 0;background:#e3eae3}.chips button.on{background:#16382e;color:#fff}
+.lab{font-weight:600}
+.half{display:flex;margin:0 -7px;flex-wrap:wrap}.half>*{flex:1 1 200px;margin-left:7px!important;margin-right:7px!important}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:8px 6px;border-top:1px solid #dfe6df}th{border:0;color:#53645b;font-weight:600}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cv{display:block;width:100%}
+.badge{flex:1 1 150px;margin:0 8px 12px 0;background:#eff3ee;border-radius:12px;padding:12px;color:#53645b}.badge.on{background:#c9ea3a;color:#16241f}.badge b{display:block}
+.bar{height:16px;background:#dfe6df;border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:16px;background:#8fae2a}
+#play{position:fixed;left:0;top:0;right:0;bottom:0;background:#e9eee8;z-index:10;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#play.open{display:block}
+#play .in{max-width:1040px;margin:0 auto;padding:16px 20px 30px}
+.fig{display:block;margin:0 auto;width:230px;height:230px;max-width:100%}
+.reps{font-size:34px}
+.step{display:flex;align-items:center;margin:10px 0}.step b{min-width:96px;text-align:center;font-size:22px}
+.clock{font-size:92px;text-align:center}
+.center{text-align:center}
+#toast{position:fixed;left:20px;right:20px;top:20px;background:#16241f;color:#fff;border-radius:14px;padding:16px 20px;text-align:center;font-weight:600;z-index:20;display:none}
+@media(max-width:640px){.cols{display:block}h1{font-size:32px}#main{padding:14px 12px 100px}#nav button{font-size:13px}.track i{margin-right:2px}.meal{flex-wrap:wrap}.meal>div{flex:1 1 100%}.meal button{margin:8px 8px 0 0}}
+</style></head><body>
+<div id="top"></div><div id="main"></div><div id="nav"></div><div id="play"></div><div id="toast" role="status"></div>
+<script>
+/* Exercise library and the little moving figure. Side views face right.
+   A pose gives shoulder s, hip p, feet f1 f2, hands w1 w2; elbows and knees are worked out. */
+var STAND={s:[95,47],p:[95,99],f1:[95,178],f2:[95,178],w1:[97,102],w2:[97,102]};
+var UP_PLANK={s:[147,126],p:[99,146],f1:[25,176],f2:[25,176],w1:[142,178],w2:[142,178]};
+var FRONT={s:[100,47],p:[100,99],f1:[92,178],f2:[108,178],w1:[72,98],w2:[128,98]};
+function mix(base,o){var r={},k;for(k in base)r[k]=base[k];for(k in o)r[k]=o[k];return r;}
+/* no: what a person asked to protect. eq: d = dumbbells, b = bands. u: r = reps, s = seconds. side: each side */
+var MOVES={
+ chairsit:{n:'Sit to stand',u:'r',no:[],cue:'Sit back to a chair, touch lightly, then stand tall by pushing through your heels.',prop:'chair',
+  a:mix(STAND,{s:[100,47],p:[100,99],f1:[105,178],f2:[105,178],w1:[108,102],w2:[108,102]}),b:{s:[84,88],p:[66,139],f1:[105,178],f2:[105,178],w1:[134,92],w2:[134,92]}},
+ squat:{n:'Squat',u:'r',no:['knees'],cue:'Feet shoulder width apart. Sit down and back, chest up, knees in line with your toes.',
+  a:mix(STAND,{s:[100,47],p:[100,99],f1:[105,178],f2:[105,178],w1:[108,102],w2:[108,102]}),b:{s:[91,88],p:[70,136],f1:[105,178],f2:[105,178],w1:[141,96],w2:[141,96]}},
+ slowsquat:{n:'Slow squat',u:'r',no:['knees'],cue:'Take 3 slow seconds to go down, pause for 1, then stand up strong.',
+  a:mix(STAND,{s:[100,47],p:[100,99],f1:[105,178],f2:[105,178],w1:[108,102],w2:[108,102]}),b:{s:[91,92],p:[70,140],f1:[105,178],f2:[105,178],w1:[141,98],w2:[141,98]}},
+ goblet:{n:'Goblet squat',u:'r',eq:'d',no:['knees'],load:1,cue:'Hug one dumbbell at your chest. Sit down between your knees and keep your chest up.',db:1,
+  a:{s:[100,47],p:[100,99],f1:[105,178],f2:[105,178],w1:[121,64],w2:[121,64]},b:{s:[91,88],p:[70,136],f1:[105,178],f2:[105,178],w1:[112,104],w2:[112,104]}},
+ bridge:{n:'Glute bridge',u:'r',no:[],cue:'Lie on your back with knees bent. Squeeze and lift your hips, pause, then lower slowly.',lie:1,
+  a:{s:[60,168],p:[112,168],f1:[150,178],f2:[150,178],w1:[108,176],w2:[108,176]},b:{s:[60,168],p:[106,143],f1:[150,178],f2:[150,178],w1:[108,176],w2:[108,176]}},
+ slbridge:{n:'One leg bridge',u:'r',side:1,no:['back'],cue:'Like a glute bridge with one leg held out straight. Keep your hips level.',lie:1,
+  a:{s:[60,168],p:[112,168],f1:[150,178],f2:[188,146],w1:[108,176],w2:[108,176]},b:{s:[60,168],p:[106,143],f1:[150,178],f2:[181,112],w1:[108,176],w2:[108,176]}},
+ hinge:{n:'Hip hinge',u:'r',no:['back'],cue:'Hands on hips, knees soft. Push your hips back until you feel the back of your legs, then stand.',
+  a:mix(STAND,{w1:[100,92],w2:[100,92]}),b:{s:[124,75],p:[79,101],f1:[95,178],f2:[95,178],w1:[90,102],w2:[90,102]}},
+ rdl:{n:'Dumbbell deadlift',u:'r',eq:'d',no:['back'],load:1,cue:'Slide the dumbbells down your thighs as your hips go back. Flat back. Stand up tall.',db:1,
+  a:mix(STAND,{w1:[103,102],w2:[103,102]}),b:{s:[124,75],p:[79,101],f1:[95,178],f2:[95,178],w1:[122,130],w2:[122,130]}},
+ wallpush:{n:'Wall push-up',u:'r',no:[],cue:'Hands on the wall at chest height. Body stays straight as you bend your elbows and press away.',prop:'wall',
+  a:{s:[106,48],p:[95,99],f1:[80,178],f2:[80,178],w1:[160,56],w2:[160,56]},b:{s:[136,60],p:[112,106],f1:[80,178],f2:[80,178],w1:[160,56],w2:[160,56]}},
+ incline:{n:'Counter push-up',u:'r',no:['wrists','shoulders'],cue:'Hands on a sturdy counter. Lower your chest to the edge in one straight line, then press.',prop:'counter',
+  a:{s:[108,67],p:[81,111],f1:[40,178],f2:[40,178],w1:[142,106],w2:[142,106]},b:{s:[131,84],p:[96,122],f1:[40,178],f2:[40,178],w1:[142,106],w2:[142,106]}},
+ pushup:{n:'Push-up',u:'r',no:['wrists','shoulders'],cue:'Hands under shoulders, body in one straight line. Lower with control. Drop to your knees any time.',
+  a:UP_PLANK,b:{s:[154,160],p:[103,168],f1:[25,176],f2:[25,176],w1:[142,178],w2:[142,178]}},
+ floorpress:{n:'Dumbbell floor press',u:'r',eq:'d',no:['shoulders'],load:1,cue:'Lie on your back. Press the dumbbells up over your chest, then lower until your arms touch the floor.',lie:1,db:1,
+  a:{s:[60,168],p:[112,168],f1:[150,178],f2:[150,178],w1:[66,113],w2:[66,113]},b:{s:[60,168],p:[112,168],f1:[150,178],f2:[150,178],w1:[78,140],w2:[78,140]}},
+ superman:{n:'Back raise',u:'r',no:['back','shoulders'],cue:'Lie face down, arms reaching forward. Lift your arms and chest a little, squeeze your upper back.',lie:1,
+  a:{s:[140,171],p:[88,171],f1:[8,174],f2:[8,174],w1:[195,174],w2:[195,174]},b:{s:[136,152],p:[88,171],f1:[8,172],f2:[8,172],w1:[188,130],w2:[188,130]}},
+ wallslide:{n:'Wall slide',u:'r',no:[],front:1,cue:'Back against a wall, arms up like a goalpost. Slide them up only as high as feels good.',
+  a:mix(FRONT,{w1:[62,30],w2:[138,30]}),b:mix(FRONT,{w1:[74,-2],w2:[126,-2]})},
+ row:{n:'Dumbbell row',u:'r',eq:'d',no:['back'],load:1,cue:'Lean forward with a flat back. Pull the dumbbells to your ribs and squeeze your shoulder blades.',db:1,
+  a:{s:[124,75],p:[79,101],f1:[95,178],f2:[95,178],w1:[124,130],w2:[124,130]},b:{s:[124,75],p:[79,101],f1:[95,178],f2:[95,178],w1:[110,102],w2:[110,102]}},
+ bandrow:{n:'Band row',u:'r',eq:'b',no:[],cue:'Fix the band at chest height. Pull your hands to your ribs, elbows close, then let go slowly.',prop:'band',
+  a:mix(STAND,{w1:[148,66],w2:[148,66]}),b:mix(STAND,{w1:[108,76],w2:[108,76]})},
+ press:{n:'Shoulder press',u:'r',eq:'d',no:['shoulders','back'],load:1,front:1,db:1,cue:'Start with dumbbells at your shoulders. Press up without leaning back, then lower slowly.',
+  a:mix(FRONT,{w1:[70,42],w2:[130,42]}),b:mix(FRONT,{w1:[80,-6],w2:[120,-6]})},
+ taps:{n:'Shoulder taps',u:'r',side:1,no:['wrists','shoulders','back'],cue:'Hold a high plank with feet wide. Tap one shoulder, then the other, without rocking.',
+  a:UP_PLANK,b:mix(UP_PLANK,{w1:[166,146]})},
+ splitsquat:{n:'Split squat with support',u:'r',side:1,no:['knees'],cue:'Hold a chair or wall. One foot forward, one back. Lower straight down as far as feels steady.',prop:'support',
+  a:{s:[84,50],p:[84,102],f1:[106,178],f2:[62,175],w1:[134,86],w2:[92,102]},b:{s:[84,80],p:[84,132],f1:[106,178],f2:[46,174],w1:[134,86],w2:[92,130]}},
+ lunge:{n:'Reverse lunge',u:'r',side:1,no:['knees'],cue:'Step one foot back and lower until both knees bend. Push through the front heel to stand.',
+  a:mix(STAND,{s:[106,47],p:[106,99],f1:[110,178],f2:[106,178],w1:[108,102],w2:[108,102]}),b:{s:[92,79],p:[92,131],f1:[110,178],f2:[46,174],w1:[104,130],w2:[104,130]}},
+ dblunge:{n:'Dumbbell reverse lunge',u:'r',side:1,eq:'d',no:['knees'],load:1,db:1,cue:'A dumbbell in each hand. Step back, lower with control, then drive through the front heel.',
+  a:mix(STAND,{s:[106,47],p:[106,99],f1:[110,178],f2:[106,178],w1:[108,103],w2:[108,103]}),b:{s:[92,79],p:[92,131],f1:[110,178],f2:[46,174],w1:[96,135],w2:[96,135]}},
+ sidelift:{n:'Side leg lift',u:'r',side:1,no:[],front:1,cue:'Stand tall and hold a wall if you like. Lift one leg out to the side without leaning.',
+  a:mix(FRONT,{w1:[84,92],w2:[116,92]}),b:mix(FRONT,{f2:[154,158],w1:[84,92],w2:[116,92]})},
+ deadbug:{n:'Dead bug',u:'r',side:1,no:[],cue:'Lie on your back, arms and knees up. Reach one arm and the opposite leg away. Keep your lower back down.',lie:1,
+  a:{s:[70,168],p:[122,168],f1:[160,128],f2:[160,128],w1:[72,113],w2:[72,113]},b:{s:[70,168],p:[122,168],f1:[160,128],f2:[198,150],w1:[72,113],w2:[18,152]}},
+ kneeplank:{n:'Knee plank',u:'s',no:['shoulders'],cue:'Forearms and knees on the floor. Make a straight line from head to knees. Keep breathing.',lie:1,elbowDown:1,
+  a:{s:[147,144],p:[98,163],f1:[30,164],f2:[30,164],w1:[172,175],w2:[172,175]},b:{s:[147,142],p:[98,161],f1:[30,164],f2:[30,164],w1:[172,175],w2:[172,175]}},
+ plank:{n:'Forearm plank',u:'s',no:['shoulders','back'],cue:'Elbows under shoulders. Squeeze your belly and glutes, make one long line, and breathe.',lie:1,elbowDown:1,
+  a:{s:[154,149],p:[103,160],f1:[25,174],f2:[25,174],w1:[180,175],w2:[180,175]},b:{s:[154,147],p:[103,157],f1:[25,174],f2:[25,174],w1:[180,175],w2:[180,175]}},
+ birddog:{n:'Bird dog',u:'r',side:1,no:['wrists'],cue:'On hands and knees. Reach one arm and the opposite leg long, pause, and switch.',
+  a:{s:[137,124],p:[86,138],f1:[46,177],f2:[46,177],w1:[139,178],w2:[139,178]},b:{s:[137,124],p:[86,138],f1:[46,177],f2:[8,130],w1:[139,178],w2:[191,112]}},
+ sidekneeplank:{n:'Side plank on knees',u:'s',side:1,no:['shoulders'],cue:'Lie on your side on one forearm, knees bent. Lift your hips and hold a straight line.',lie:1,elbowDown:1,
+  a:{s:[147,138],p:[99,158],f1:[32,170],f2:[32,170],w1:[166,175],w2:[152,84]},b:{s:[147,136],p:[99,155],f1:[32,170],f2:[32,170],w1:[166,175],w2:[152,82]}},
+ sideplank:{n:'Side plank',u:'s',side:1,no:['shoulders'],cue:'On one forearm, feet stacked. Lift your hips and reach the top arm up.',lie:1,elbowDown:1,
+  a:{s:[150,137],p:[101,154],f1:[25,175],f2:[25,175],w1:[166,175],w2:[154,82]},b:{s:[150,135],p:[101,151],f1:[25,175],f2:[25,175],w1:[166,175],w2:[154,80]}},
+ march:{n:'March in place',u:'s',no:[],fast:1,cue:'Lift your knees and swing your arms. Go at a pace where you can still talk.',
+  a:mix(STAND,{f1:[122,140],w1:[72,92],w2:[122,74]}),b:mix(STAND,{f2:[122,140],w1:[122,74],w2:[72,92]})},
+ stepjack:{n:'Step jacks',u:'s',no:['shoulders'],front:1,fast:1,cue:'Step out to the side and sweep your arms up. No jumping, so it is kind to knees and neighbors.',
+  a:FRONT,b:mix(FRONT,{f1:[62,175],f2:[138,175],w1:[66,2],w2:[134,2]})},
+ jacks:{n:'Jumping jacks',u:'s',no:['shoulders','knees','back'],front:1,fast:1,cue:'Land softly with bent knees. Step instead of jumping whenever you need to.',
+  a:FRONT,b:mix(FRONT,{f1:[62,175],f2:[138,175],w1:[78,-6],w2:[122,-6]})},
+ climber:{n:'Mountain climbers',u:'s',no:['wrists','shoulders','back','knees'],fast:1,cue:'From a high plank, bring one knee in at a time. Slow and steady counts.',
+  a:mix(UP_PLANK,{f1:[104,172]}),b:mix(UP_PLANK,{f2:[104,172]})},
+ calf:{n:'Calf raise',u:'r',no:[],cue:'Hold a wall for balance. Rise onto your toes, pause for a second, and lower slowly.',tip:1,
+  a:STAND,b:{s:[97,37],p:[97,89],f1:[95,168],f2:[95,168],w1:[99,92],w2:[99,92]}},
+ curl:{n:'Dumbbell curl',u:'r',eq:'d',no:['wrists'],load:1,db:1,cue:'Elbows stay by your sides. Curl up, then lower slowly.',
+  a:mix(STAND,{w1:[106,101],w2:[106,101]}),b:mix(STAND,{w1:[117,58],w2:[117,58]})}
+};
+/* easy to hard */
+var CHAIN={
+ squat:['chairsit','squat','slowsquat','goblet'], push:['wallpush','incline','floorpress','pushup'],
+ hinge:['bridge','hinge','slbridge','rdl'], pull:['superman','bandrow','row'], shoulder:['wallslide','press','taps'],
+ lunge:['splitsquat','lunge','dblunge'], core:['deadbug','kneeplank','plank'], core2:['birddog','sidekneeplank','sideplank'],
+ cardio:['march','stepjack','jacks','climber'], calf:['calf'], arms:['curl','calf']
+};
+/* used when everything in a chain is ruled out */
+var FALL={squat:['bridge'],push:['wallpush'],hinge:['bridge'],pull:['wallslide'],shoulder:['wallslide'],lunge:['sidelift'],core:['deadbug'],core2:['deadbug'],cardio:['march'],calf:['calf'],arms:['calf']};
+var WORKOUTS={
+ A:{n:'Push and squat',s:['squat','push','hinge','core','cardio','pull','arms']},
+ B:{n:'Legs and back',s:['lunge','pull','core2','cardio','shoulder','hinge','calf']},
+ C:{n:'Full body',s:['squat','push','pull','core','cardio','core2','calf']}
+};
+function choices(pattern,equip,protect){
+  function ok(id){var m=MOVES[id],i;
+    if(m.eq==='d'&&!equip.d)return false; if(m.eq==='b'&&!equip.b)return false;
+    for(i=0;i<m.no.length;i++)if(protect[m.no[i]])return false; return true;}
+  var out=CHAIN[pattern].filter(ok); return out.length?out:FALL[pattern];
+}
+/* ---- drawing ---- */
+function joint(a,b,l1,l2,sx,sy){
+  var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy)||1,m=Math.min(d,l1+l2-0.01),x=(l1*l1-l2*l2+m*m)/(2*m),
+  h=Math.sqrt(Math.max(0,l1*l1-x*x)),ux=dx/d,uy=dy/d,p=[a[0]+ux*x-uy*h,a[1]+uy*x+ux*h],q=[a[0]+ux*x+uy*h,a[1]+uy*x-ux*h];
+  return (p[0]*sx+p[1]*sy)>(q[0]*sx+q[1]*sy)?p:q;
+}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
+function drawMove(cv,id,t,color){
+  var c=cv.getContext('2d'),W=cv.width,k=W/210,m=MOVES[id],A=m.a,B=m.b,q={},j;
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,cv.height);c.setTransform(k,0,0,k,4*k,(cv.height-190*k));
+  for(j in A)q[j]=lerp(A[j],B[j],t);
+  c.lineCap='round';c.lineJoin='round';
+  function L(p,w,col){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)c.lineTo(p[i][0],p[i][1]);c.stroke();}
+  var INK='#16241f',PR='#a9b7ae',BACK='#8b9a92';
+  L([[-2,184],[204,184]],4,'#c6d0c8');
+  if(m.prop==='chair'){L([[30,96],[36,146],[78,146]],6,PR);L([[36,146],[34,182]],6,PR);L([[74,146],[76,182]],6,PR);}
+  if(m.prop==='wall')L([[168,-4],[168,182]],8,PR);
+  if(m.prop==='counter'){L([[136,112],[200,112]],8,PR);L([[146,112],[146,182]],6,PR);}
+  if(m.prop==='support'){L([[134,90],[134,182]],6,PR);L([[134,140],[172,140],[172,182]],6,PR);}
+  if(m.prop==='band'){L([[196,0],[196,182]],8,PR);L([[q.w1[0],q.w1[1]],[194,66]],4,'#b8860b');}
+  var f=m.front,o=f?14:0,ho=f?7:0;
+  var s1=[q.s[0]-o,q.s[1]+(f?4:0)],s2=[q.s[0]+o,q.s[1]+(f?4:0)],p1=[q.p[0]-ho,q.p[1]],p2=[q.p[0]+ho,q.p[1]];
+  /* which way the joints bend */
+  var kx=1,ky=0,ex=-1,ey=0.3;
+  if(m.lie||A.p[1]>125){kx=0;ky=-1;ex=0;ey=-1;}
+  if(id==='kneeplank'||id==='sidekneeplank'||id==='birddog'||id==='superman'){kx=0;ky=1;}
+  if(m.elbowDown){ex=-0.2;ey=1;}
+  if(id==='floorpress'){ex=0.5;ey=1;} if(id==='bridge'||id==='slbridge'){ex=0;ey=1;}
+  if(id==='row'){ex=-1;ey=-1;} if(id==='pushup'||id==='taps'||id==='climber'||id==='birddog'){ex=-1;ey=-0.2;}
+  if(id==='pushup'||id==='taps'){kx=0;ky=1;} if(id==='climber'){kx=1;ky=1;}
+  if(id==='curl'){ex=-0.6;ey=1;}
+  if(id==='wallpush'||id==='incline'){ex=-0.4;ey=1;}
+  var k1=f?joint(p1,q.f1,40,40,-1,0):joint(p1,q.f1,40,40,kx,ky),k2=f?joint(p2,q.f2,40,40,1,0):joint(p2,q.f2,40,40,kx,ky);
+  var e1=f?joint(s1,q.w1,28,28,-1,0.8):joint(s1,q.w1,28,28,ex,ey),e2=f?joint(s2,q.w2,28,28,1,0.8):joint(s2,q.w2,28,28,ex,ey);
+  function end(j,h,l){var dx=h[0]-j[0],dy=h[1]-j[1],d=Math.sqrt(dx*dx+dy*dy)||1;return d>l?[j[0]+dx/d*l,j[1]+dy/d*l]:h;}
+  var F1=end(k1,q.f1,40),F2=end(k2,q.f2,40),W1=end(e1,q.w1,28),W2=end(e2,q.w2,28);
+  function shoe(p,kn,col){if(m.lie&&q.p[1]>150&&p[0]<60||id==='pushup'||id==='climber'||id==='taps'||id==='birddog')return;
+    if(f){L([p,[p[0]+(p[0]<100?-5:5),p[1]+1]],8,col);return;}
+    if(p[1]<150&&m.lie){L([p,[p[0]+2,p[1]-9]],8,col);return;}
+    L([p,[p[0]+11,p[1]+(m.tip&&t>0?10*t:1)]],8,col);}
+  function bell(p){c.fillStyle='#16241f';if(f){c.fillRect(p[0]-13,p[1]-5,8,10);c.fillRect(p[0]+5,p[1]-5,8,10);c.fillRect(p[0]-8,p[1]-2,16,4);}
+    else{c.beginPath();c.arc(p[0],p[1],8,0,7);c.fill();c.fillStyle='#eef2ec';c.beginPath();c.arc(p[0],p[1],3,0,7);c.fill();}}
+  var far=f?INK:BACK;
+  L([p2,k2,F2],11,far);shoe(F2,k2,far);L([s2,e2,W2],9,far);if(m.db&&f)bell(W2);
+  L([[q.s[0],q.s[1]+(f?6:0)],q.p],f?30:20,color);
+  if(f)L([s1,s2],14,color);
+  var br=id==='bridge'||id==='slbridge',ux=br?-1:q.s[0]-q.p[0],uy=br?0:q.s[1]-q.p[1],ul=Math.sqrt(ux*ux+uy*uy)||1;
+  c.fillStyle=INK;c.beginPath();c.arc(q.s[0]+ux/ul*24,q.s[1]+uy/ul*24,12.5,0,7);c.fill();
+  L([p1,k1,F1],11,INK);shoe(F1,k1,INK);L([s1,e1,W1],9,INK);if(m.db)bell(W1);
+}
+
+/* Ingredient: name, unit, kcal per unit, protein g per unit, aisle, tags. Typical values, so totals are estimates. */
+var ING={
+ egg:['Eggs','',72,6.3,'Dairy and eggs','eggs'],oats:['Rolled oats','cup',300,10,'Pantry','gluten'],milk:['Milk, 2%','cup',122,8,'Dairy and eggs','dairy'],
+ yog:['Plain nonfat Greek yogurt','cup',130,23,'Dairy and eggs','dairy'],cot:['Low-fat cottage cheese','cup',180,24,'Dairy and eggs','dairy'],
+ feta:['Feta','oz',75,4,'Dairy and eggs','dairy'],ched:['Cheddar','oz',115,7,'Dairy and eggs','dairy'],
+ berry:['Berries, fresh or frozen','cup',70,1,'Fruit and vegetables',''],ban:['Bananas','',105,1.3,'Fruit and vegetables',''],apple:['Apples','',95,.5,'Fruit and vegetables',''],
+ pb:['Peanut butter','tbsp',95,3.5,'Pantry','nuts'],alm:['Almonds','oz',164,6,'Pantry','nuts'],bread:['Whole wheat bread','slices',80,4,'Pantry','gluten'],
+ tort:['Whole wheat tortillas, 8 in','',130,4,'Pantry','gluten'],corn_t:['Corn tortillas, 6 in','',55,1.4,'Pantry',''],
+ chick:['Chicken breast','oz',34,6.4,'Meat and fish','meat'],turk:['Lean ground turkey','oz',42,5.3,'Meat and fish','meat'],beef:['Lean ground beef, 93%','oz',43,5.9,'Meat and fish','meat beef'],
+ salm:['Salmon','oz',55,5.8,'Meat and fish','meat fish'],shr:['Shrimp, peeled','oz',24,5.6,'Meat and fish','meat shellfish'],tuna:['Tuna in water, 5 oz cans','cans',120,26,'Pantry','meat fish'],cod:['Cod or other white fish','oz',23,5,'Meat and fish','meat fish'],
+ tofu:['Firm tofu','oz',36,4,'Fruit and vegetables','soy'],bb:['Black beans, cooked','cup',220,14,'Pantry',''],cp:['Chickpeas, cooked','cup',270,14,'Pantry',''],len:['Lentils, cooked','cup',230,18,'Pantry',''],
+ rice:['Brown rice, cooked','cup',215,5,'Pantry',''],quin:['Quinoa, cooked','cup',222,8,'Pantry',''],pasta:['Whole wheat pasta, dry','oz',100,4,'Pantry','gluten'],
+ sweet:['Sweet potatoes','',110,2,'Fruit and vegetables',''],pot:['Potatoes','',160,4,'Fruit and vegetables',''],broc:['Broccoli','cup',31,2.6,'Fruit and vegetables',''],
+ spin:['Spinach','cup',7,.9,'Fruit and vegetables',''],pep:['Bell peppers','',30,1,'Fruit and vegetables',''],on:['Onions','',44,1,'Fruit and vegetables',''],tom:['Tomatoes','',22,1,'Fruit and vegetables',''],
+ car:['Carrots','cup',50,1,'Fruit and vegetables',''],cuc:['Cucumbers','',45,2,'Fruit and vegetables',''],zuc:['Zucchini','',33,2.4,'Fruit and vegetables',''],gb:['Green beans','cup',31,1.8,'Fruit and vegetables',''],
+ greens:['Salad greens','cup',8,.6,'Fruit and vegetables',''],mush:['Mushrooms','cup',15,2,'Fruit and vegetables',''],slaw:['Cabbage slaw mix','cup',20,1,'Fruit and vegetables',''],avo:['Avocados','',240,3,'Fruit and vegetables',''],
+ lem:['Lemons','',15,0,'Fruit and vegetables',''],gar:['Garlic cloves','',4,.2,'Fruit and vegetables',''],oil:['Olive oil','tbsp',119,0,'Pantry',''],hum:['Hummus','tbsp',35,1,'Fruit and vegetables',''],
+ salsa:['Salsa','cup',72,3,'Pantry',''],soy:['Soy sauce','tbsp',9,1,'Pantry','soy gluten'],mar:['Marinara sauce','cup',100,3,'Pantry',''],broth:['Low-salt broth','cup',15,1,'Pantry',''],honey:['Honey','tbsp',64,0,'Pantry',''],
+ chia:['Chia seeds','tbsp',60,2,'Pantry',''],veg:['Frozen mixed vegetables','cup',80,4,'Frozen',''],edam:['Edamame, shelled','cup',188,18,'Frozen','soy'],pop:['Air-popped popcorn','cups',31,1,'Pantry','']
+};
+/* Meal: type, name, minutes, one serving of ingredients, steps */
+var MEALS={
+ b1:['b','Berry protein oats',8,{oats:.5,milk:.75,yog:.5,berry:.75,chia:1},['Simmer the oats and milk for 5 minutes, stirring.','Take off the heat and stir in the yogurt and chia.','Top with berries.']],
+ b2:['b','Veggie scramble on toast',10,{egg:2,cot:.25,spin:1,pep:.5,bread:1,oil:.5},['Soften the pepper in the oil for 3 minutes.','Add the spinach, then the eggs and cottage cheese.','Stir gently until set and pile onto toast.']],
+ b3:['b','Greek yogurt bowl',5,{yog:1,berry:.75,ban:.5,alm:.5,honey:.5},['Spoon the yogurt into bowls.','Top with fruit, almonds and honey.']],
+ b4:['b','Black bean breakfast tacos',12,{corn_t:2,egg:2,bb:.25,salsa:.25,avo:.25},['Warm the beans and tortillas.','Scramble the eggs.','Fill the tortillas and top with salsa and avocado.']],
+ b5:['b','Peanut butter banana toast',5,{bread:2,pb:1.5,ban:.5,chia:.5},['Toast the bread.','Spread with peanut butter and top with banana and chia.']],
+ b6:['b','Tofu veggie scramble',12,{tofu:6,spin:1,pep:.5,mush:.5,oil:.5,corn_t:2},['Crumble the tofu and brown it in the oil for 5 minutes.','Add the vegetables and cook for 4 minutes.','Season with pepper and a little turmeric. Serve in tortillas.']],
+ b7:['b','Overnight oats with apple',5,{oats:.5,yog:.5,milk:.5,apple:.5,chia:1},['Stir everything except the apple together in a jar.','Chill overnight.','Top with chopped apple.']],
+ b8:['b','Sweet potato and egg hash',18,{sweet:1,egg:2,on:.25,pep:.5,oil:.5},['Dice the sweet potato small and cook it in the oil, covered, for 10 minutes.','Add the onion and pepper for 4 minutes.','Crack in the eggs, cover, and cook until set.']],
+ b9:['b','Quinoa fruit bowl',6,{quin:.75,berry:.75,ban:.5,chia:1.5,honey:.5},['Warm the cooked quinoa with a splash of water.','Top with fruit, chia and honey.']],
+ l1:['l','Chicken and hummus wrap',10,{tort:1,chick:4,hum:2,greens:1,cuc:.25,tom:.5},['Slice cooked chicken, or pan-cook it to 165°F.','Spread the hummus on the tortilla.','Add chicken and vegetables, and roll it up.']],
+ l2:['l','Tuna and white potato salad',18,{tuna:1,pot:1,gb:1,greens:1,oil:.75,lem:.5},['Boil the diced potato for 10 minutes, adding the green beans for the last 3.','Drain and cool a little.','Toss with tuna, greens, oil and lemon.']],
+ l3:['l','Chickpea crunch bowl',10,{cp:.75,quin:.5,cuc:.5,tom:1,feta:1,oil:.5,lem:.5},['Chop the cucumber and tomato.','Toss everything with oil and lemon.','Top with feta.']],
+ l4:['l','Turkey taco bowl',15,{turk:4,rice:.5,bb:.25,salsa:.25,greens:2,avo:.25},['Brown the turkey with chili powder and cumin until it reaches 165°F.','Warm the rice and beans.','Build the bowls and top with salsa and avocado.']],
+ l5:['l','Lentil vegetable soup',25,{len:.9,car:.5,on:.25,tom:1,spin:1,broth:1.5,oil:.5,bread:1},['Soften the onion and carrot in the oil for 5 minutes.','Add the tomato, broth and lentils. Simmer for 15 minutes.','Stir in the spinach. Serve with toast.']],
+ l6:['l','Egg and avocado open sandwich',10,{bread:2,egg:2,avo:.25,tom:.5,greens:1},['Boil the eggs for 9 minutes, then cool and slice.','Mash the avocado on toast.','Top with egg, tomato and greens.']],
+ l7:['l','Black bean sweet potato bowl',12,{sweet:1,bb:.75,slaw:1,salsa:.25,avo:.25},['Microwave the sweet potato for 6 to 8 minutes until soft.','Warm the beans.','Top with beans, slaw, salsa and avocado.']],
+ l8:['l','Chicken quinoa salad',12,{chick:4,quin:.6,greens:2,cuc:.25,tom:1,oil:.5,lem:.5},['Pan-cook the chicken to 165°F and slice.','Toss the quinoa and vegetables with oil and lemon.','Lay the chicken on top.']],
+ l9:['l','Cottage cheese loaded potato',10,{pot:1,cot:.75,broc:1,ched:.5},['Microwave the potato for 6 to 8 minutes until soft.','Steam the broccoli.','Split the potato and fill with cottage cheese, broccoli and cheddar.']],
+ d1:['d','Sheet pan chicken and vegetables',35,{chick:6,sweet:1,broc:1.5,on:.25,oil:.75},['Heat the oven to 425°F.','Toss the diced sweet potato with half the oil and roast for 10 minutes.','Add chicken, broccoli and onion with the rest of the oil. Roast for 18 minutes, until the chicken is 165°F.']],
+ d2:['d','Lemon salmon, rice and green beans',22,{salm:5,rice:.6,gb:1.5,oil:.25,lem:.5},['Heat the oven to 400°F.','Bake the salmon with lemon for 12 to 15 minutes, to 145°F.','Steam the green beans and warm the rice.']],
+ d3:['d','Turkey chili',35,{turk:4.5,bb:.5,tom:2,pep:.5,on:.5,broth:.5,oil:.25},['Brown the turkey with the onion and pepper.','Add tomato, broth, beans, chili powder and cumin.','Simmer for 25 minutes. It freezes well.']],
+ d4:['d','Shrimp stir-fry',15,{shr:6,rice:.75,broc:1,pep:1,soy:1,gar:1,oil:.75},['Stir-fry the vegetables in half the oil for 4 minutes and set aside.','Cook the shrimp and garlic for 3 minutes, until pink.','Toss it all with the soy sauce and serve on rice.']],
+ d5:['d','Lean beef and zucchini pasta',22,{beef:4,pasta:2,zuc:1,mar:.5,gar:1},['Boil the pasta.','Brown the beef to 160°F with the garlic, then add zucchini for 4 minutes.','Stir in the marinara and pasta.']],
+ d6:['d','Chickpea spinach curry',22,{cp:.9,spin:2,tom:1.5,on:.5,gar:1,oil:.75,rice:.5},['Soften the onion and garlic in the oil with curry powder.','Add tomato and chickpeas and simmer for 12 minutes.','Stir in the spinach and serve with rice.']],
+ d7:['d','Fish tacos with slaw',18,{cod:6,corn_t:3,slaw:1.5,avo:.25,salsa:.25,oil:.5,lem:.5},['Season the fish with chili powder and cook in the oil for 3 to 4 minutes a side, to 145°F.','Dress the slaw with lemon.','Fill warm tortillas and top with salsa and avocado.']],
+ d8:['d','Tofu and vegetable stir-fry',20,{tofu:7,rice:.5,veg:1,soy:1,gar:1,oil:.5},['Press and cube the tofu. Brown it in the oil for 8 minutes.','Add vegetables and garlic for 5 minutes.','Stir in the soy sauce and serve on rice.']],
+ d9:['d','Stuffed peppers',40,{pep:2,turk:4,rice:.5,mar:.5,on:.25,ched:.5},['Heat the oven to 375°F.','Brown the turkey and onion, then mix in the rice and marinara.','Fill halved peppers, top with cheese, and bake for 25 minutes.']],
+ d10:['d','Lentil bolognese',25,{len:.8,pasta:2,mar:.75,mush:1,on:.25,oil:.25},['Soften the onion and mushrooms in the oil.','Add lentils and marinara and simmer for 10 minutes.','Serve over the cooked pasta.']],
+ d11:['d','Chicken fajita bowl',20,{chick:5,pep:1,on:.5,rice:.5,bb:.25,salsa:.25,oil:.5},['Cook sliced chicken in the oil with cumin and chili powder to 165°F.','Add the peppers and onion for 5 minutes.','Serve over rice and beans with salsa.']],
+ d12:['d','Black bean vegetable chili',30,{bb:1,tom:2,pep:1,on:.5,car:.5,oil:.5,broth:.5,corn_t:1},['Soften the onion, pepper and carrot in the oil.','Add tomato, beans, broth, chili powder and cumin.','Simmer for 20 minutes. Serve with a warm tortilla.']],
+ s1:['s','Apple and peanut butter',2,{apple:1,pb:1},['Slice the apple and dip.']],
+ s2:['s','Cottage cheese and berries',2,{cot:.75,berry:.5},['Spoon and eat.']],
+ s3:['s','Edamame',5,{edam:.75},['Steam or microwave, then add a pinch of salt.']],
+ s4:['s','Carrots, cucumber and hummus',4,{car:1,cuc:.5,hum:3},['Slice and dip.']],
+ s5:['s','Two boiled eggs and a tomato',10,{egg:2,tom:1},['Boil the eggs for 9 minutes and cool.']],
+ s6:['s','Yogurt with honey',2,{yog:.75,honey:.5},['Stir together.']],
+ s7:['s','Banana and almonds',1,{ban:1,alm:.5},['Grab and go.']],
+ s8:['s','Popcorn and an apple',4,{pop:3,apple:1},['Pop the corn without oil.']],
+ s9:['s','Roasted chickpeas',30,{cp:.5,oil:.25},['Dry the chickpeas and toss with oil and paprika.','Roast at 400°F for 25 minutes until crisp.']]
+};
+var MEAL_T={b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snack'};
+var AVOID={dairy:'Dairy',eggs:'Eggs',nuts:'Nuts and peanuts',gluten:'Gluten',soy:'Soy',fish:'Fish',shellfish:'Shellfish',beef:'Beef',meat:'All meat and fish'};
+var HABITS=[['w','Water','6 to 8 glasses'],['m','Moved','20 minutes, any kind'],['v','Vegetables','2 or more servings'],['p','Protein','With every meal'],['z','Sleep','7 hours or more']];
+var NOTES=['Ten minutes counts. Start small and see how you feel.','Missed yesterday? Today is the only one that matters.','Put your workout clothes out tonight.','Cook once, eat twice. Make extra dinner for lunch.',
+'Take the walk together. It is the best part of the day.','Strong is built in the last few easy-looking weeks.','You do not have to feel like it. You only have to start.','Add one more vegetable than you did yesterday.',
+'Ask your teammate how their week is going.','The scale jumps around daily. Watch the trend line.','Rest is when your muscles rebuild. Take it seriously.','A slower rep is a stronger rep.','Fill your water bottles before you sit down.','Two people who show up beat one perfect plan.'];
+
+var KEY='strongtogether.v1',S,view='today',mealDay=0,progP=0,metric='wt',setupStep=0,P=null,anim=null,sel={},saveBad=false;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function iso(d){function z(n){return (n<10?'0':'')+n;}return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());}
+function dte(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2],12);}
+function add(s,n){var d=dte(s);d.setDate(d.getDate()+n);return iso(d);}
+function diff(a,b){return Math.round((dte(b)-dte(a))/864e5);}
+function today(){return iso(new Date());}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function nice(s){var d=dte(s);return MON[d.getMonth()]+' '+d.getDate();}
+function person(n){return {n:n,sex:'',age:'',ft:'',inch:'',wt:'',act:1,exp:0,goal:'lean',gw:'',pro:{},flag:0,adj:{},vol:0};}
+function fresh(){return {v:1,ready:0,plan:{start:today(),weeks:12,days:3,mins:30,equip:{},why:'',rew:['','','']},p:[person(''),person('')],avoid:{},log:{},wo:[],body:[],swap:{},load:[{},{}],load0:[{},{}],shop:{},play:null};}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){S=s;return;}}catch(e){}S=fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveBad=false;}catch(e){saveBad=true;toast('This iPad could not save that. Turn off Private Browsing, or free up some space.');}}
+var tt;function toast(m){var t=$('toast');t.innerHTML=esc(m);t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none';},3500);}
+function name(p){return S.p[p].n||('Partner '+(p+1));}
+function dot(p){return '<i class="dot d'+p+'"></i>';}
+function r1(n){return Math.round(n*10)/10;}
+function fr(n){var w=Math.floor(n+.001),f=Math.round((n-w)*4),t=['','¼','½','¾'];if(f===4){w++;f=0;}return (w||!f?w:'')+t[f];}
+function commas(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,',');}
+
+/* ---- numbers ---- */
+function hgt(p){var x=S.p[p];return (+x.ft)*12+(+x.inch||0);}
+function bodies(p){return S.body.filter(function(b){return b.p===p;}).sort(function(a,b){return a.d<b.d?-1:1;});}
+function lastWith(p,k){var b=bodies(p),i;for(i=b.length-1;i>=0;i--)if(b[i][k])return b[i];return null;}
+function curWt(p){var b=lastWith(p,'wt');return b?b.wt:+S.p[p].wt;}
+function bmi(w,h){return w*703/(h*h);}
+function bmiName(b){return b<18.5?'Underweight range':b<25?'Healthy range':b<30?'Overweight range':'Obesity range';}
+function fat(p,b){var h=hgt(p),v,L=function(x){return Math.log(x)/Math.LN10;};if(!b.waist||!b.neck||!h)return null;
+  if(S.p[p].sex==='m'){if(b.waist<=b.neck)return null;v=86.010*L(b.waist-b.neck)-70.041*L(h)+36.76;}
+  else{if(!b.hip||b.waist+b.hip<=b.neck)return null;v=163.205*L(b.waist+b.hip-b.neck)-97.684*L(h)-78.387;}
+  return v>=4&&v<=60?v:null;}
+function target(p){var x=S.p[p],w=curWt(p),h=hgt(p);if(x.flag||!w||!h||!x.age||x.age<18||!x.sex)return null;
+  var kg=w*.4536,bmr=10*kg+6.25*h*2.54-5*x.age+(x.sex==='m'?5:-161),t=bmr*[1.2,1.375,1.55][x.act],b=bmi(w,h),d=0;
+  if(x.goal==='lean'&&b>=21&&!(x.gw&&w<=+x.gw))d=Math.min(500,t*.2);
+  var fl=x.sex==='m'?1500:1200,k=Math.max(fl,t-d),ref=b>25?(25*h*h/703+.25*(w-25*h*h/703))*.4536:kg;
+  k=Math.round(k/50)*50;return {k:k,lo:Math.round(ref*1.2/5)*5,hi:Math.round(ref*1.6/5)*5,d:Math.max(0,t-k),t:t};}
+function outlook(p){var t=target(p),x=S.p[p],w=curWt(p),n=S.plan.weeks,s;if(!t||x.goal!=='lean'||t.d<100)return '';
+  var hi=Math.min(t.d*7/3500,2)*n,lo=hi*.5;
+  s='Following the plan most days, about '+Math.max(1,Math.round(lo))+' to '+Math.round(hi)+' lb down in '+n+' weeks is realistic.';
+  if(x.gw&&w>+x.gw){var need=w-x.gw,r=t.d*7/3500;s+=' Your goal is '+r1(need)+' lb away, roughly '+Math.max(1,Math.round(need/r))+' to '+Math.round(need/(r*.5))+' weeks.';}
+  return s;}
+
+/* ---- plan ---- */
+function week(d){var n=Math.floor(diff(S.plan.start,d||today())/7)+1;return Math.max(1,n);}
+function phase(w){var r=w/S.plan.weeks;return r<=.34?0:r<=.67?1:2;}
+var PH=['Foundation','Build','Strong'];
+function light(w){return w%4===0&&w<S.plan.weeks;}
+var LIFT={2:[1,4],3:[1,3,5],4:[1,2,4,5]};
+function kind(d){var k=dte(d).getDay();return k===0?'rest':LIFT[S.plan.days].indexOf(k)>=0?'lift':'walk';}
+function isLift(e){return e.t!=='walk';}
+function lifts(p,from,to){return S.wo.filter(function(e){return isLift(e)&&e.w.indexOf(p)>=0&&e.d>=from&&(!to||e.d<=to);}).length;}
+function nextWo(){return 'ABC'.charAt(Math.min(lifts(0,S.plan.start),lifts(1,S.plan.start))%3);}
+function slots(t){var n=S.plan.mins<=20?4:S.plan.mins<=30?6:7;return WORKOUTS[t].s.slice(0,n);}
+function sets(){var w=week();return light(w)||phase(w)===0?(S.plan.mins>30&&!light(w)?3:2):(S.plan.mins>30&&phase(w)===2?4:3);}
+function mins(t){return Math.round(5+slots(t).length*sets()*1.5);}
+function moveFor(p,pt){var c=choices(pt,S.plan.equip,S.p[p].pro),i=(+S.p[p].exp||0)+(S.p[p].adj[pt]||0);i=Math.max(0,Math.min(c.length-1,i));return {id:c[i],i:i,n:c.length};}
+function dose(p,id){var x=S.p[p],r=[0,1,2,0][(week()-1)%4],m=MOVES[id];
+  if(m.u==='s')return Math.max(15,20+5*(+x.exp)+5*r+5*(x.vol||0));
+  return Math.max(5,8+(x.exp>0?2:0)+2*r+2*(x.vol||0)-(m.side?2:0));}
+function doseTxt(p,id){var m=MOVES[id],d=dose(p,id);return d+(m.u==='s'?' seconds':' reps')+(m.side?' each side':'');}
+
+/* ---- daily log ---- */
+function lg(d,p,make){var l=S.log[d];if(!l){l=[{h:{},m:{},x:[]},{h:{},m:{},x:[]}];if(make)S.log[d]=l;}return l[p];}
+function pts(d,p){var l=lg(d,p),n=0,k;for(k in l.h)if(l.h[k])n++;for(k in l.m)if(l.m[k])n++;
+  S.wo.forEach(function(e){if(e.d===d&&e.w.indexOf(p)>=0)n+=isLift(e)?3:2;});return n;}
+function good(d,p){return pts(d,p)>=5;}
+function streak(p){var d=today(),n=0,miss=0;if(good(d,p))n++;d=add(d,-1);while(n<2000){if(good(d,p)){n++;miss=0;}else if(++miss>1)break;d=add(d,-1);}return n;}
+function weekStart(d){return add(d,-((dte(d).getDay()+6)%7));}
+function active(p){var a=weekStart(today()),n=0;S.wo.forEach(function(e){if(e.d>=a&&e.w.indexOf(p)>=0)n+=e.m;});return n;}
+
+/* ---- meals ---- */
+function allowed(t){return Object.keys(MEALS).filter(function(k){var m=MEALS[k],i;if(m[0]!==t)return false;
+  for(i in m[3]){var g=ING[i][5].split(' ');for(var j=0;j<g.length;j++)if(g[j]&&S.avoid[g[j]])return false;}return true;});}
+/* step by 5 only visits every dinner when the list length is not a multiple of 5 */
+function dinnerFix(a,n){return a.length%5?n*5:n;}
+function mealAt(d,t){var a=allowed(t),n=Math.abs(diff('2026-01-01',d)),o=(S.swap[d]||{})[t]||0;if(!a.length)return null;if(t==='b')n=Math.floor(n/2);if(t==='d')n=dinnerFix(a,n);return a[(n+o)%a.length];}
+function nut(id){var m=MEALS[id],k=0,p=0,i;for(i in m[3]){k+=ING[i][2]*m[3][i];p+=ING[i][3]*m[3][i];}return {k:k,p:p};}
+function portions(d,p){var t=target(p),o={b:1,l:1,d:1,s:1},ids={},n={},tot=0,i,ord=['d','l','b','s','l','d','b'],g=0;
+  if(!t)return o;['b','l','d','s'].forEach(function(k){ids[k]=mealAt(d,k);n[k]=ids[k]?nut(ids[k]).k:0;o[k]=.75;tot+=n[k]*.75;});
+  while(tot<t.k-50&&g<60){i=ord[g%7];g++;if(o[i]<2.5){o[i]+=.25;tot+=n[i]*.25;}}return o;}
+function eaten(d,p){var l=lg(d,p),o=portions(d,p),k=0,r=0,t;for(t in l.m)if(l.m[t]){var id=l.m[t]===1?mealAt(d,t):l.m[t].id,q=l.m[t]===1?o[t]:l.m[t].q;if(MEALS[id]){k+=nut(id).k*q;r+=nut(id).p*q;}}
+  l.x.forEach(function(e){k+=+e.k||0;r+=+e.p||0;});return {k:k,p:r};}
+
+/* ---- screens ---- */
+function btn(a,t,c,x){return '<button data-a="'+a+'" class="'+(c||'')+'" '+(x||'')+'>'+t+'</button>';}
+function render(){
+  var m=$('main'),n=$('nav'),t=$('top');
+  if(!S.ready){n.style.display='none';t.innerHTML='<h1>Strong Together</h1><p class="sub">A plan for two. Step '+(setupStep+1)+' of 4</p>';m.innerHTML=setupHtml(setupStep);return;}
+  n.style.display='flex';
+  n.innerHTML=[['today','Today'],['work','Workouts'],['meals','Meals'],['prog','Progress'],['team','Rewards']].map(function(v){return btn('go',v[1],view===v[0]?'on':'','data-v="'+v[0]+'"');}).join('');
+  var w=week(),i,tr='';for(i=1;i<=S.plan.weeks;i++)tr+='<i class="'+(i<w?'done':i===w?'now':'')+'"></i>';
+  var early=diff(today(),S.plan.start);
+  t.innerHTML='<div class="row"><div><h1>'+(early>0?'Starts '+nice(S.plan.start):w>S.plan.weeks?'Plan complete':'Week '+w+' of '+S.plan.weeks)+'</h1><p class="sub">'+(w>S.plan.weeks?'Start your next block in Settings':PH[phase(w)]+' phase'+(light(w)?', lighter recovery week':''))+'</p></div>'+btn('go','Settings','','data-v="set"')+'</div><div class="track">'+tr+'</div>';
+  m.innerHTML=({today:vToday,work:vWork,meals:vMeals,prog:vProg,team:vTeam,set:vSet,rec:vRecipe,shop:vShop})[view]();
+  if(view==='prog')chart();if(view==='work')stills();
+}
+function tick(on,a,t,s,x){return '<button class="tick'+(on?' on':'')+'" data-a="'+a+'" aria-pressed="'+!!on+'" '+x+'><b>&#10003;</b><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></button>';}
+function vToday(){
+  var d=today(),k=kind(d),t=nextWo(),h='',did=S.wo.filter(function(e){return e.d===d;});
+  h+='<div class="note">'+esc(S.plan.why&&dte(d).getDate()%3===0?'Your why: '+S.plan.why:NOTES[Math.abs(diff('2026-01-01',d))%NOTES.length])+'</div>';
+  h+='<div class="card">';
+  if(S.play)h+='<h2>Workout in progress</h2><p>You left off part way through.</p>'+btn('resume','Pick up where you left off','lime xl')+' '+btn('dropplay','Discard it','ghost');
+  else if(did.length&&did.some(isLift))h+='<h2>Workout done today</h2><p>Nice work. Eat well, drink water and let your muscles recover.</p>'+btn('walk','Log a walk or other activity');
+  else if(k==='lift')h+='<h2>Today: '+WORKOUTS[t].n+'</h2><p>'+slots(t).length+' moves, '+sets()+' sets each, about '+mins(t)+' minutes with warm-up.</p><div class="wrap">'+btn('start','Start together','lime xl','data-t="'+t+'" data-w="2"')+btn('start',dot(0)+'Just '+esc(name(0)),'','data-t="'+t+'" data-w="0"')+btn('start',dot(1)+'Just '+esc(name(1)),'','data-t="'+t+'" data-w="1"')+btn('walk','Log a walk instead')+'</div>';
+  else if(k==='walk')h+='<h2>Today: walk '+walkMin()+' minutes</h2><p>Brisk enough to warm up, easy enough to talk. Bikes, swims and playground chases count too.</p><div class="wrap">'+btn('walk','Log it','lime xl')+btn('go','Do a workout instead','','data-v="work"')+'</div>';
+  else h+='<h2>Today: rest and check in</h2><p>Stretch, plan the week and shop. Weigh in once a week, and tape-measure every two weeks.</p><div class="wrap">'+btn('go','Log weight','lime xl','data-v="prog"')+btn('go','See the grocery list','','data-v="shop"')+btn('walk','Log an activity')+'</div>';
+  h+='</div>'+(sel.walk?walkForm():'')+'<div class="cols">';
+  [0,1].forEach(function(p){var l=lg(d,p),n=pts(d,p),o=portions(d,p),tg=target(p);
+    h+='<div class="card p'+p+'"><div class="row"><h2>'+esc(name(p))+'</h2><span class="big" style="font-size:26px">'+n+' pts</span></div><p class="mut">'+(n>=5?'Good day reached':(5-n)+' more for a good day')+'. Good days in a row: '+streak(p)+'</p>';
+    HABITS.forEach(function(x){h+=tick(l.h[x[0]],'habit',x[1],x[2],'data-p="'+p+'" data-k="'+x[0]+'"');});
+    h+='<h3 style="margin-top:18px">Meals</h3>';
+    ['b','l','d','s'].forEach(function(x){var id=mealAt(d,x);h+=tick(l.m[x],'ate',MEAL_T[x],id?esc(MEALS[id][1])+(tg?', '+fr(o[x])+(o[x]>1?' servings':' serving'):''):'Your own choice','data-p="'+p+'" data-k="'+x+'"');});
+    h+='</div>';});
+  h+='</div>'+teamWeek();return h;
+}
+function walkMin(){return Math.min(40,15+5*Math.ceil(week()/2));}
+function walkForm(){var w=sel.walk;return '<div class="card"><h2>Log activity</h2><div class="step">'+btn('wm','&minus;','','data-n="-5" aria-label="Less time"')+'<b>'+w.m+' min</b>'+btn('wm','+','','data-n="5" aria-label="More time"')+'</div><div class="wrap">'+btn('wsave','Both of us','go','data-w="2"')+btn('wsave',dot(0)+esc(name(0)),'','data-w="0"')+btn('wsave',dot(1)+esc(name(1)),'','data-w="1"')+btn('wcancel','Cancel','ghost')+'</div></div>';}
+function teamWeek(){var a=weekStart(today()),h='<div class="card"><h2>This week</h2><div class="cols" style="margin-top:12px">';
+  [0,1].forEach(function(p){var s='',i;for(i=0;i<7;i++){var d=add(a,i);s+='<i class="'+(good(d,p)?'g':'')+'">'+(good(d,p)?'&#10003;':'MTWTFSS'.charAt(i))+'</i>';}
+    h+='<div style="margin-bottom:0"><p class="lab">'+dot(p)+esc(name(p))+'</p><p class="dots">'+s+'</p><p class="sm">'+lifts(p,a)+' of '+S.plan.days+' workouts, '+active(p)+' of 150 active minutes</p></div>';});
+  return h+'</div></div>';}
+
+function vWork(){var h='',nx=nextWo();
+  h+='<h2 style="margin-bottom:12px">Your three workouts</h2><p>They rotate, so if you miss a day just do the next one. Your moves adjust to what each of you chose in Settings.</p>';
+  'ABC'.split('').forEach(function(t){h+='<div class="card"><div class="row"><h2>'+WORKOUTS[t].n+(t===nx?' <span class="mut">up next</span>':'')+'</h2>'+btn('start','Start together',t===nx?'lime':'go','data-t="'+t+'" data-w="2"')+'</div><p class="mut">'+sets()+' sets each, about '+mins(t)+' minutes</p><table><tr><th></th><th>'+dot(0)+esc(name(0))+'</th><th>'+dot(1)+esc(name(1))+'</th></tr>';
+    slots(t).forEach(function(s){var a=moveFor(0,s).id,b=moveFor(1,s).id;h+='<tr><td style="width:76px"><canvas class="still" data-id="'+a+'" width="140" height="140" style="width:70px;height:70px"></canvas>'+(a===b?'':'<canvas class="still" data-id="'+b+'" width="140" height="140" style="width:70px;height:70px"></canvas>')+'</td><td><b>'+MOVES[a].n+'</b><br>'+doseTxt(0,a)+'</td><td><b>'+MOVES[b].n+'</b><br>'+doseTxt(1,b)+'</td></tr>';});
+    h+='</table></div>';});
+  return h+'<div class="warn">Stop if you feel chest pain, dizziness, or sharp joint pain. Get medical help for chest pain or trouble breathing.</div>';}
+function stills(){var a=document.querySelectorAll('canvas.still');for(var i=0;i<a.length;i++)drawMove(a[i],a[i].getAttribute('data-id'),1,'#5f7a6d');}
+
+function vMeals(){var d=add(today(),mealDay),h='<div class="row" style="margin-bottom:14px">'+btn('mday','&lsaquo; Day before','','data-n="-1"')+'<h2>'+(mealDay===0?'Today':DAY[dte(d).getDay()]+', '+nice(d))+'</h2>'+btn('mday','Next day &rsaquo;','','data-n="1"')+'</div><div class="cols">';
+  [0,1].forEach(function(p){var t=target(p),e=eaten(d,p);h+='<div class="card p'+p+'"><h3>'+esc(name(p))+'</h3>';
+    if(t)h+='<p style="margin:6px 0"><span class="big" style="font-size:30px">'+commas(e.k)+'</span> of about '+commas(t.k)+' calories</p><div class="bar"><i style="width:'+Math.min(100,e.k/t.k*100)+'%"></i></div><p class="sm">'+Math.round(e.p)+' g protein eaten. Aim for '+t.lo+' to '+t.hi+' g.</p>';
+    else h+='<p class="sm">'+(S.p[p].flag?'No calorie target, because you noted a health condition. Ask your doctor or a dietitian what is right for you.':'Add age, height and weight in Settings to see a target.')+'</p>';
+    lg(d,p).x.forEach(function(x,i){h+='<p class="sm">'+esc(x.n||'Extra')+', '+(+x.k||0)+' cal '+btn('xdel','Remove','ghost','data-p="'+p+'" data-i="'+i+'"')+'</p>';});
+    h+=sel.food===p?'<label class="f">What was it?<input id="fn"></label><div class="half"><label class="f">Calories<input id="fk" type="number" min="0"></label><label class="f">Protein, g<input id="fp" type="number" min="0"></label></div>'+btn('xsave','Add','go','data-p="'+p+'"')+btn('xcancel','Cancel','ghost'):btn('xadd','Add something else','','data-p="'+p+'"');
+    h+='</div>';});
+  h+='</div><div class="card"><div class="row"><h2>One cook, two portions</h2>'+btn('go','Grocery list','go','data-v="shop"')+'</div>';
+  ['b','l','d','s'].forEach(function(t){var id=mealAt(d,t);h+='<div class="meal">';
+    if(!id)h+='<div><b>'+MEAL_T[t]+'</b><br>None of the built-in meals fit everything you avoid. Use your own and add it above.</div>';
+    else{var n=nut(id),m=MEALS[id];h+='<div><span class="mut">'+MEAL_T[t]+', '+m[2]+' min</span><br><b style="font-size:20px">'+m[1]+'</b><br><span class="sm">'+[0,1].map(function(p){var q=portions(d,p)[t];return dot(p)+fr(q)+(q>1?' servings':' serving')+(S.p[p].flag?'':', '+Math.round(n.k*q/10)*10+' cal, '+Math.round(n.p*q)+' g protein');}).join('<br>')+'</span></div>'+btn('rec','Recipe','go','data-id="'+id+'" data-t="'+t+'"')+btn('swap','Swap','','data-t="'+t+'"');}
+    h+='</div>';});
+  return h+'<p class="mut">Calories are estimates from typical ingredient values. Check labels if either of you has an allergy.</p></div>';}
+function unit(q,u){return u?' '+(u==='cup'&&q>1?'cups':q<=1&&/^(cups|cans|slices)$/.test(u)?u.slice(0,-1):u):'';}
+function amt(q,i){return fr(q)+unit(q,ING[i][1]);}
+function vRecipe(){var id=sel.rec,m=MEALS[id],d=add(today(),mealDay),a=portions(d,0)[m[0]],b=portions(d,1)[m[0]],i,h='<div class="card">'+btn('go','&lsaquo; Back to meals','','data-v="meals"')+'<h1 style="margin:16px 0 6px">'+m[1]+'</h1><p class="mut">'+m[2]+' minutes. Amounts below make both portions.</p><div class="cols"><div><h3>Ingredients</h3><table>';
+  for(i in m[3])h+='<tr><td>'+ING[i][0]+'</td><td><b>'+amt(Math.max(.25,m[3][i]*(a+b)),i)+'</b></td></tr>';
+  h+='</table><p style="margin-top:12px">Serve '+dot(0)+Math.round(a/(a+b)*100)+'% to '+esc(name(0))+' and '+dot(1)+Math.round(b/(a+b)*100)+'% to '+esc(name(1))+'.</p></div><div><h3>Steps</h3><ol style="font-size:20px;padding-left:26px">';
+  m[4].forEach(function(s){h+='<li style="margin-bottom:12px">'+s+'</li>';});return h+'</ol></div></div></div>';}
+function vShop(){var a=today(),sum={},i,j,h='<div class="card">'+btn('go','&lsaquo; Back to meals','','data-v="meals"')+'<h1 style="margin:16px 0 6px">Groceries for 7 days</h1><p>'+nice(a)+' to '+nice(add(a,6))+', both portions included. Tap an item when it is in the cart or already at home.</p>',by={};
+  for(i=0;i<7;i++){var d=add(a,i),A=portions(d,0),B=portions(d,1);['b','l','d','s'].forEach(function(t){var id=mealAt(d,t);if(!id)return;for(j in MEALS[id][3])sum[j]=(sum[j]||0)+MEALS[id][3][j]*(A[t]+B[t]);});}
+  for(j in sum){(by[ING[j][4]]=by[ING[j][4]]||[]).push(j);}
+  ['Fruit and vegetables','Meat and fish','Dairy and eggs','Frozen','Pantry'].forEach(function(c){if(!by[c])return;h+='<h3 style="margin-top:20px">'+c+'</h3><div class="half">';
+    by[c].sort().forEach(function(j){var q=sum[j],g=ING[j],s=g[1]==='oz'?(q>=16?r1(q/16)+' lb':Math.ceil(q)+' oz'):Math.ceil(q)+unit(Math.ceil(q),g[1]);h+=tick(S.shop[j],'shop',g[0],s,'data-k="'+j+'"');});h+='</div>';});
+  return h+'<p style="margin-top:18px">'+btn('shopclear','Clear all ticks')+'</p></div>';}
+
+function vProg(){var p=progP,b=bodies(p),L=lastWith(p,'wt'),h='<div class="chips">'+[0,1].map(function(i){return btn('pp',dot(i)+esc(name(i)),i===p?'on':'','data-p="'+i+'"');}).join('')+'</div>',w=curWt(p),H=hgt(p),f=null,fb=null,i;
+  for(i=b.length-1;i>=0&&f===null;i--){f=fat(p,b[i]);fb=b[i];}
+  var first=b.filter(function(x){return x.wt;})[0],wa=lastWith(p,'waist');
+  function tile(t,v,s){return '<div class="tile"><span class="mut">'+t+'</span><span class="big">'+v+'</span><span class="sm">'+s+'</span></div>';}
+  h+='<div class="tiles">';
+  h+=tile('Weight',L?r1(L.wt)+' lb':'None yet',first&&L&&first!==L?(L.wt===first.wt?'Same as the start':r1(Math.abs(L.wt-first.wt))+' lb '+(L.wt<first.wt?'down':'up')+' since the start'):'Log it once a week');
+  h+=tile('BMI',w&&H?r1(bmi(w,H)).toFixed(1):'–',w&&H?bmiName(bmi(w,H)):'Needs height and weight');
+  var fw=fb&&f!==null?(fb.wt||w):0;
+  h+=tile('Body fat, estimate',f!==null?Math.round(f)+'%':'–',f!==null?'Give or take 3 to 4 points':'Needs neck, waist'+(S.p[p].sex==='m'?'':' and hips'));
+  h+=tile('Lean mass, estimate',f!==null?Math.round(fw*(1-f/100))+' lb':'–',f!==null?Math.round(fw*f/100)+' lb is fat':'Muscle, bone and water');
+  h+=tile('Waist to height',wa&&H?(wa.waist/H).toFixed(2):'–',wa&&H?(wa.waist/H<.5?'Under 0.50, in the healthy zone':'Aim for under 0.50 over time'):'Needs waist');
+  h+='</div>';if(outlook(p))h+='<p>'+outlook(p)+'</p>';
+  h+='<div class="card"><h2>Trend</h2><div class="chips" style="margin-top:10px">'+[['wt','Weight'],['waist','Waist'],['hip','Hips'],['fat','Body fat'],['bmi','BMI']].map(function(m){return btn('met',m[1],metric===m[0]?'on':'','data-m="'+m[0]+'"');}).join('')+'</div><div id="tip" class="sm" style="min-height:26px"></div><canvas id="ch" class="cv"></canvas></div>';
+  h+='<div class="card"><h2>Add numbers for '+esc(name(p))+'</h2><p class="mut">Weight in pounds, tape in inches. Leave anything blank that you did not measure.</p><div class="half"><label class="f">Date<input type="date" id="bd" value="'+today()+'" max="'+today()+'"></label>'+
+    [['wt','Weight'],['neck','Neck'],['waist','Waist'],['hip','Hips'],['chest','Chest'],['arm','Upper arm'],['thigh','Thigh']].map(function(x){return '<label class="f">'+x[1]+'<input type="number" step="0.1" id="b_'+x[0]+'"></label>';}).join('')+'</div>'+btn('bsave','Save numbers','go xl')+
+    '<p class="mut" style="margin-top:12px">Measure in the morning, relaxed, tape snug but not tight. Neck: just below the voice box. Waist: '+(S.p[p].sex==='m'?'level with the belly button':'the narrowest point')+'. Hips: the widest point.</p></div>';
+  if(b.length){h+='<div class="card"><h2>History</h2><div class="scroll"><table><tr><th>Date</th><th>Weight</th><th>Neck</th><th>Waist</th><th>Hips</th><th>Chest</th><th>Arm</th><th>Thigh</th><th>Body fat</th><th></th></tr>';
+    b.slice().reverse().forEach(function(x){var g=fat(p,x);h+='<tr><td>'+nice(x.d)+'</td>'+['wt','neck','waist','hip','chest','arm','thigh'].map(function(k){return '<td>'+(x[k]||'')+'</td>';}).join('')+'<td>'+(g!==null?Math.round(g)+'%':'')+'</td><td>'+(sel.del===x.d?btn('bdel','Really delete','bad','data-d="'+x.d+'"'):btn('bask','Delete','','data-d="'+x.d+'"'))+'</td></tr>';});h+='</table></div></div>';}
+  return h;}
+function series(){var p=progP;return bodies(p).map(function(b){var v=metric==='fat'?fat(p,b):metric==='bmi'?(b.wt&&hgt(p)?bmi(b.wt,hgt(p)):null):b[metric];return {d:b.d,v:v};}).filter(function(x){return x.v;});}
+function chart(pick){var c=$('ch');if(!c)return;var D=series(),W=c.parentNode.clientWidth-40,H=280,R=Math.min(2,window.devicePixelRatio||1),g=c.getContext('2d'),u={wt:' lb',waist:' in',hip:' in',fat:'%',bmi:''}[metric],col=['#2456c9','#d9541e'][progP];
+  if(D.length<2)H=120;c.width=W*R;c.height=H*R;c.style.height=H+'px';c.style.width=W+'px';g.scale(R,R);g.font='15px "Avenir Next",Arial';g.fillStyle='#53645b';
+  if(D.length<2){$('tip').innerHTML='';g.fillText(D.length?'One entry so far. Your trend line starts with the next one.':'Nothing here yet. Add your first numbers below.',0,50);return;}
+  var lo=1e9,hi=-1e9;D.forEach(function(x){lo=Math.min(lo,x.v);hi=Math.max(hi,x.v);});var sp=Math.max(hi-lo,metric==='wt'?6:2),raw=sp/3,st=[.5,1,2,5,10,20,50].filter(function(s){return s>=raw;})[0]||100;
+  lo=Math.floor((lo-.1*sp)/st)*st;hi=Math.ceil((hi+.1*sp)/st)*st;var x0=52,x1=W-16,y0=H-34,y1=14,n=Math.max(1,diff(D[0].d,D[D.length-1].d));
+  function X(d){return x0+(x1-x0)*diff(D[0].d,d)/n;}function Y(v){return y0-(y0-y1)*(v-lo)/(hi-lo);}
+  g.lineWidth=1;g.strokeStyle='#dfe6df';g.textAlign='right';for(var v=lo;v<=hi+.01;v+=st){g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke();g.fillText(r1(v),x0-8,Y(v)+5);}
+  g.textAlign='left';g.fillText(nice(D[0].d),x0,H-8);g.textAlign='right';g.fillText(nice(D[D.length-1].d),x1,H-8);
+  g.strokeStyle=col;g.lineWidth=2;g.lineJoin='round';g.beginPath();D.forEach(function(x,i){g[i?'lineTo':'moveTo'](X(x.d),Y(x.v));});g.stroke();
+  if(pick===undefined)pick=D.length-1;D.forEach(function(x,i){if(D.length>30&&i!==pick)return;g.beginPath();g.arc(X(x.d),Y(x.v),i===pick?8:5,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(X(x.d),Y(x.v),i===pick?6:4,0,7);g.fillStyle=col;g.fill();});
+  $('tip').innerHTML='<b>'+r1(D[pick].v)+u+'</b> on '+nice(D[pick].d)+'. Tap a point to see others.';
+  c.onclick=function(e){var r=c.getBoundingClientRect(),m=e.clientX-r.left,b=0,q=1e9;D.forEach(function(x,i){var k=Math.abs(X(x.d)-m);if(k<q){q=k;b=i;}});chart(b);};}
+
+function rewards(){var need=S.plan.weeks*S.plan.days*2*.8,n=lifts(0,S.plan.start)+lifts(1,S.plan.start);return [1,2,3].map(function(i){var k=Math.ceil(need*i/3);return {k:k,n:Math.min(n,k),on:n>=k,t:S.plan.rew[i-1]};});}
+function vTeam(){var h='<div class="card"><h2>Rewards you earn together</h2><p>Every workout either of you finishes counts. Pick treats you will both look forward to.</p>';
+  rewards().forEach(function(r,i){h+='<div style="margin-top:16px"><div class="row"><b>'+(r.on?'&#10003; Earned: ':'')+esc(r.t||['First reward','Second reward','Big finish'][i])+'</b><span class="sm">'+r.n+' of '+r.k+' workouts</span></div><div class="bar"><i style="width:'+r.n/r.k*100+'%"></i></div></div>';});
+  h+=btn('go','Choose your rewards','','data-v="set"')+'</div><div class="cols">';
+  [0,1].forEach(function(p){var w=lifts(p,'0'),a=S.wo.reduce(function(n,e){return n+(e.w.indexOf(p)>=0?e.m:0);},0),b=bodies(p).length,hv=false,k,g=0,tog=S.wo.filter(function(e){return e.w.length===2;}).length;for(k in S.load[p])if(S.load[p][k]>S.load0[p][k])hv=true;for(k in S.log)if(good(k,p))g++;
+    h+='<div class="card p'+p+'"><h2>'+esc(name(p))+'</h2><p class="mut">'+w+(w===1?' workout, ':' workouts, ')+a+' active minutes, '+g+(g===1?' good day':' good days')+'</p><div class="wrap">';
+    [['First workout',w>=1,'Showed up'],['Regular',w>=10,'10 workouts'],['Solid',w>=25,'25 workouts'],['Unstoppable',w>=50,'50 workouts'],['Better together',tog>=5,'5 sessions as a pair'],['Heavier',hv,'Beat your first weight'],['Good week',streak(p)>=7,'7 good days in a row'],['Good month',g>=30,'30 good days'],['300 club',a>=300,'300 active minutes'],['Tracker',b>=4,'4 check-ins']].forEach(function(x){h+='<div class="badge'+(x[1]?' on':'')+'"><b>'+(x[1]?'&#10003; ':'')+x[0]+'</b><span class="sm">'+x[2]+'</span></div>';});
+    h+='</div></div>';});
+  return h+'</div>'+teamWeek();}
+
+/* ---- setup and settings ---- */
+function inp(id,l,v,t,s){return '<label class="f">'+l+(s?'<small>'+s+'</small>':'')+'<input id="'+id+'" type="'+(t||'text')+'" value="'+esc(v)+'"'+(t==='number'?' step="any"':'')+'></label>';}
+function chips(l,path,opts,cur,multi){return '<div class="lab">'+l+'</div><div class="chips">'+opts.map(function(o){var on=multi?cur[o[0]]:String(cur)===String(o[0]);return btn('chip',o[1],on?'on':'','data-path="'+path+'" data-v="'+o[0]+'" data-multi="'+(multi?1:'')+'" aria-pressed="'+!!on+'"');}).join('')+'</div>';}
+function pForm(p){var x=S.p[p],q='p.'+p+'.';
+  return inp('n','Name',x.n)+chips('Sex, for the calorie and body fat formulas',q+'sex',[['f','Female'],['m','Male']],x.sex)+
+  '<div class="half">'+inp('age','Age',x.age,'number')+inp('ft','Height, feet',x.ft,'number')+inp('inch','Height, inches',x.inch,'number')+(S.ready?'':inp('wt','Weight today, lb',x.wt,'number'))+'</div>'+
+  chips('Main goal',q+'goal',[['lean','Get leaner and stronger'],['strong','Get stronger, same weight'],['fit','Feel fitter']],x.goal)+(x.goal==='lean'?inp('gw','Goal weight, lb',x.gw,'number','Optional. Losing 5% of your weight is a great first goal.'):'')+
+  chips('Your normal day, not counting workouts',q+'act',[[0,'Mostly sitting'],[1,'Some walking'],[2,'On my feet']],x.act)+chips('Strength training',q+'exp',[[0,'New to it'],[1,'Getting back to it'],[2,'Already active']],x.exp)+
+  chips('Protect any sore spots',q+'pro',[['knees','Knees'],['back','Lower back'],['shoulders','Shoulders'],['wrists','Wrists']],x.pro,1)+
+  chips('Do any of these apply? Pregnant or breastfeeding, heart or kidney disease, diabetes medicine, or a past eating disorder',q+'flag',[[0,'No'],[1,'Yes']],x.flag)+(+x.flag?'<div class="warn">Talk with your doctor before you start. The app will leave out calorie targets for you and keep everything else.</div>':'');}
+function planForm(){var x=S.plan;return chips('How long?','plan.weeks',[[8,'8 weeks'],[12,'12 weeks'],[16,'16 weeks'],[20,'20 weeks']],x.weeks)+chips('Workouts a week','plan.days',[[2,'2'],[3,'3'],[4,'4']],x.days)+chips('Time for each one','plan.mins',[[20,'20 min'],[30,'30 min'],[45,'45 min']],x.mins)+
+  chips('Equipment you have. Leave blank for none.','plan.equip',[['d','Dumbbells or a gym'],['b','Resistance band']],x.equip,1)+'<label class="f">Start date<input id="start" type="date" value="'+x.start+'"></label>'+
+  chips('Foods to leave out','avoid',Object.keys(AVOID).map(function(k){return [k,AVOID[k]];}),S.avoid,1)+
+  inp('why','Why are you doing this?',x.why,'text','You will see it on tough days.')+inp('r0','First reward',x.rew[0],'text','For example, a date night')+inp('r1','Second reward',x.rew[1])+inp('r2','Big finish',x.rew[2]);}
+function setupHtml(i){
+  if(i===0)return '<div class="card"><h2>Lean, fit and strong, as a team</h2><p style="margin-top:10px">You get short workouts with moving pictures, meals you cook once for two, and one place to track it all.</p><p>Everything you type stays on this device. If you want this on your home screen, add it there first, then set it up from that icon. Safari and the icon keep separate records.</p><p>This is general fitness guidance for healthy adults, not medical advice.</p>'+btn('next','Set up our plan','lime xl')+'</div>'+'<div class="card"><h3>Have a backup from before?</h3>'+btn('showrest','Restore it')+(sel.rest?restHtml():'')+'</div>';
+  if(i===3)return '<div class="card"><h2 style="margin-bottom:16px">Your plan together</h2>'+planForm()+btn('back','Back')+' '+btn('next','Start the plan','lime xl')+'</div>';
+  return '<div class="card p'+(i-1)+'"><h2 style="margin-bottom:16px">'+(i===1?'First person':'Second person')+'</h2>'+pForm(i-1)+'<p id="err" class="warn" style="display:none"></p>'+btn('back','Back')+' '+btn('next','Next','lime xl')+'</div>';}
+function restHtml(){return '<label class="f" style="margin-top:14px">Paste the backup text<textarea id="rt" rows="4"></textarea></label>'+btn('restore','Replace everything with this backup','bad');}
+function vSet(){var t=sel.tab||0;var h='<div class="chips">'+[esc(name(0)),esc(name(1)),'Plan and food','Backup'].map(function(n,i){return btn('stab',n,t===i?'on':'','data-i="'+i+'"');}).join('')+'</div><div class="card">';
+  if(t<2)h+=pForm(t)+'<p id="err" class="warn" style="display:none"></p>'+btn('sets','Save','go xl');
+  else if(t===2)h+=planForm()+btn('sets','Save','go xl')+'<div class="warn" style="margin-top:20px"><b>Ready for a new block?</b><p>This sets the start date to today and restarts the weeks and rewards. Your history stays.</p>'+btn('block','Start a new block today')+'</div>';
+  else h+='<h2>Backup</h2><p>Your records live only on this device. Once a month, copy this text into an email or note to yourself. It includes your weights and measurements, so keep it private.</p><label class="f">Backup text<textarea id="bk" rows="5" readonly>'+esc(JSON.stringify(S))+'</textarea></label>'+btn('selbk','Select all of it','go')+'<h2 style="margin-top:28px">Restore</h2>'+restHtml()+'<h2 style="margin-top:28px">Erase</h2>'+(sel.wipe?btn('wipe','Yes, erase everything','bad')+btn('nowipe','Keep it','ghost'):btn('askwipe','Erase all records','bad'));
+  return h+'</div>';}
+function val(i){var e=$(i);return e?e.value.replace(/^\s+|\s+$/g,''):undefined;}
+/* keep typed text when the form redraws */
+function grab(){var p=!S.ready?setupStep-1:(view==='set'?(sel.tab||0):-1),x;
+  if((p===0||p===1)&&$('n')){x=S.p[p];['n','age','ft','inch','wt','gw'].forEach(function(k){var v=val(k);if(v!==undefined)x[k]=k==='n'||v===''?v:(parseFloat(v)||'');});}
+  if($('why')){S.plan.why=val('why');S.plan.rew=[val('r0'),val('r1'),val('r2')];if(/^\d{4}-\d\d-\d\d$/.test(val('start')))S.plan.start=val('start');}}
+function check(p){var x=S.p[p],h=hgt(p),w=S.ready?curWt(p):+x.wt,e='';
+  if(!x.sex)e='Choose which formula to use, female or male.';else if(!x.age||x.age<18||x.age>100)e='This plan is for adults. Enter an age from 18 to 100.';else if(!(h>=48&&h<=90)||x.inch>=12)e='Check the height. For 5 foot 6, enter 5 feet and 6 inches.';else if(!S.ready&&!(w>=70&&w<=700))e='Enter today’s weight in pounds.';
+  else if(x.goal==='lean'&&x.gw&&bmi(x.gw,h)<18.5)e='That goal weight is below the healthy range for this height. Choose '+Math.ceil(18.5*h*h/703)+' lb or more.';
+  if(e){var b=$('err');b.innerHTML=e;b.style.display='block';b.scrollIntoView(false);return false;}return true;}
+
+/* ---- workout player ---- */
+var warm=['March in place','Big arm circles, both ways','Slow hip hinges','Easy half squats','Shoulder rolls and side bends','March with high knees'],cool=['Calf stretch at a wall, each side','Stand and hold one foot behind you, each side','Reach for your toes with soft knees','Open your chest, hands behind you'];
+function startPlay(t,w){P={t:t,w:w===2?[0,1]:[w],i:-1,set:1,at:Date.now(),rest:0,hold:0,ms:0};S.play=P;save();openPlay();}
+function openPlay(){$('play').className='open';$('play').scrollTop=0;drawPlay();}
+function closePlay(){$('play').className='';if(anim)clearInterval(anim);anim=null;render();}
+function drawPlay(){if(anim)clearInterval(anim);anim=null;
+  var sl=slots(P.t),n=sl.length,h='<div class="in"><div class="row"><div><span class="mut">'+WORKOUTS[P.t].n+'</span><h2>'+(P.i<0?'Warm-up':P.i<n?'Move '+(P.i+1)+' of '+n:P.i===n?'Cool down':'Finished')+'</h2></div>'+btn('pclose','Pause and exit')+'</div>',cv=[];
+  if(P.i<0||P.i===n){var a=P.i<0?warm:cool;h+='<div class="card" style="margin-top:14px"><div class="clock big" id="clk">'+(P.i<0?'3:00':'2:00')+'</div><p class="center">'+(P.i<0?'30 seconds of each. Keep it easy.':'30 seconds of each. Breathe slowly.')+'</p><ol id="wl" style="font-size:22px">'+a.map(function(x){return '<li style="padding:4px 8px;border-radius:8px">'+x+'</li>';}).join('')+'</ol><div class="center">'+(P.hold?'':btn('timer','Start the clock','lime xl','data-s="'+a.length*30+'"'))+' '+btn('pnext',P.i<0?'Go to the first move':'Finish','go xl')+'</div></div>';}
+  else if(P.i>n){h+='<div class="card center" style="margin-top:14px"><h1>You did it</h1><p style="font-size:20px;margin-top:8px">How did that feel? The app uses this to set your next workout.</p>';
+    P.w.forEach(function(p){h+='<p class="lab" style="margin-top:18px">'+dot(p)+esc(name(p))+'</p><div class="chips" style="justify-content:center">'+[[1,'Too easy'],[0,'Just right'],[-1,'Too hard']].map(function(o){return btn('feel',o[1],(P.f||{})[p]===o[0]?'on':'','data-p="'+p+'" data-v="'+o[0]+'"');}).join('')+'</div>';});
+    h+=btn('pdone','Save workout','lime xl')+'</div>';}
+  else if(P.rest)h+='<div class="card center" style="margin-top:14px"><h2>Rest</h2><div class="clock big" id="clk"></div><p style="font-size:20px">Next: '+(P.set<=sets()?'set '+P.set+' of '+sets():'')+' '+P.w.map(function(p){return MOVES[moveFor(p,sl[P.i]).id].n;}).filter(function(x,i,a){return a.indexOf(x)===i;}).join(' and ')+'</p>'+btn('skiprest','Skip the rest','lime xl')+'</div>';
+  else{var sec=0;h+='<div class="cols" style="margin-top:14px">';
+    P.w.forEach(function(p){var m=moveFor(p,sl[P.i]),M=MOVES[m.id];if(M.u==='s')sec=Math.max(sec,dose(p,m.id));cv.push([p,m.id]);
+      h+='<div class="card p'+p+'"><div class="row"><b>'+dot(p)+esc(name(p))+'</b><span class="big reps">'+doseTxt(p,m.id)+'</span></div><canvas class="fig" id="fig'+p+'" width="460" height="460"></canvas><h2>'+M.n+'</h2><p style="margin-top:6px">'+M.cue+'</p>';
+      if(M.load)h+='<p class="lab" style="margin-bottom:0">Dumbbell weight, each</p><div class="step">'+btn('lb','&minus;','','data-p="'+p+'" data-id="'+m.id+'" data-n="-2.5" aria-label="Lighter"')+'<b>'+(S.load[p][m.id]?S.load[p][m.id]+' lb':'Choose')+'</b>'+btn('lb','+','','data-p="'+p+'" data-id="'+m.id+'" data-n="2.5" aria-label="Heavier"')+'</div>';
+      h+='<div class="wrap">'+(m.i>0?btn('adj','Easier move','','data-p="'+p+'" data-s="'+sl[P.i]+'" data-n="-1"'):'')+(m.i<m.n-1?btn('adj','Harder move','','data-p="'+p+'" data-s="'+sl[P.i]+'" data-n="1"'):'')+'</div></div>';});
+    h+='</div><div class="card center"><h2>Set '+P.set+' of '+sets()+'</h2>'+(sec?'<div class="clock big" id="clk">'+(P.hold?'':sec)+'</div>':'')+'<div class="wrap" style="justify-content:center;margin-top:12px">'+(sec&&!P.hold?btn('timer','Start '+sec+' seconds','lime xl','data-s="'+sec+'"'):'')+btn('setdone','Set done',(sec?'go':'lime')+' xl')+btn('pskip','Skip this move','ghost')+'</div></div>';}
+  $('play').innerHTML=h+'</div>';
+  var t0=Date.now(),lastBeep=-1;function frame(){var now=Date.now();
+    cv.forEach(function(c){var e=$('fig'+c[0]),m=MOVES[c[1]],per=m.fast?1100:c[1]==='slowsquat'?5200:3400,x=((now-t0)%per)/per,t=(1-Math.cos(x*2*Math.PI))/2;t=t<.5?2*t*t:1-2*(1-t)*(1-t);if(e)drawMove(e,c[1],t,['#2456c9','#d9541e'][c[0]]);});
+    var end=P&&(P.rest||P.hold);if(end&&$('clk')){var s=Math.max(0,Math.ceil((end-now)/1000));$('clk').innerHTML=s>90||P.i<0||P.i>=n?Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60:s;
+      if($('wl')&&P.hold){var L=$('wl').children,k=L.length-Math.ceil(s/30);for(var q=0;q<L.length;q++)L[q].style.background=q===k?'#c9ea3a':'';if(s%30===0&&s!==lastBeep){lastBeep=s;beep(660,.15);}}
+      else if(s<=3&&s>0&&s!==lastBeep){lastBeep=s;beep(520,.1);}
+      if(s<=0){beep(880,.4);if(P.rest){P.rest=0;save();drawPlay();}else{P.hold=0;if(P.i<0||P.i===n)advance();else drawPlay();toast(P.i>=0&&P.i<n?'Time. Switch sides if the move calls for it, or tap Set done.':'Time to move on.');}}}}
+  frame();if(cv.length||P.rest||P.hold)anim=setInterval(frame,60);}
+function advance(){P.i++;P.set=1;P.rest=0;P.hold=0;save();$('play').scrollTop=0;drawPlay();}
+var AC;function beep(f,l){if(!AC)return;try{var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.25,AC.currentTime);g.gain.linearRampToValueAtTime(0,AC.currentTime+l);o.start(0);o.stop(AC.currentTime+l);}catch(e){}}
+function unlock(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C){try{AC=new C();}catch(e){return;}}}if(AC){beep(30,.01);if(AC.resume)try{AC.resume();}catch(e){}}document.removeEventListener('touchend',unlock);document.removeEventListener('click',unlock);}
+document.addEventListener('touchend',unlock);document.addEventListener('click',unlock);
+
+/* ---- actions ---- */
+function who(v){v=+v;return v===2?[0,1]:[v];}
+var ACT={
+ go:function(a){view=a('v');sel={};if(view==='meals'||view==='today')mealDay=view==='meals'?mealDay:0;render();window.scrollTo(0,0);},
+ habit:function(a){var h=lg(today(),+a('p'),1).h,k=a('k');cheer(+a('p'),function(){h[k]=h[k]?0:1;});},
+ ate:function(a){var d=today(),p=+a('p'),k=a('k'),m=lg(d,p,1).m;cheer(p,function(){m[k]=m[k]?0:(mealAt(d,k)?{id:mealAt(d,k),q:portions(d,p)[k]}:1);});},
+ walk:function(){sel.walk={m:walkMin()};render();},wcancel:function(){sel.walk=null;render();},wm:function(a){sel.walk.m=Math.max(5,Math.min(240,sel.walk.m+(+a('n'))));render();},
+ wsave:function(a){S.wo.push({d:today(),t:'walk',w:who(a('w')),m:sel.walk.m});sel.walk=null;save();render();toast('Logged. Every minute counts.');},
+ start:function(a){if(S.play){view='today';render();window.scrollTo(0,0);toast('You have a workout in progress. Finish or discard it first.');return;}startPlay(a('t'),+a('w'));},
+ resume:function(){P=S.play;if(P.rest&&P.rest<Date.now())P.rest=0;P.hold=0;P.at=Date.now()-(P.ms||0);openPlay();},dropplay:function(){S.play=null;P=null;save();render();},
+ pclose:function(){P.ms=Date.now()-P.at;P.hold=0;save();closePlay();},pnext:function(){advance();},pskip:function(){advance();},
+ timer:function(a){P.hold=Date.now()+a('s')*1000;drawPlay();},skiprest:function(){P.rest=0;save();drawPlay();},
+ setdone:function(){P.hold=0;P.any=1;if(P.set>=sets()){P.i++;P.set=1;}else P.set++;P.rest=P.i<slots(P.t).length?Date.now()+45000:0;save();$('play').scrollTop=0;drawPlay();},
+ adj:function(a){var x=S.p[+a('p')],s=a('s'),m=moveFor(+a('p'),s);x.adj[s]=m.i+(+a('n'))-(+x.exp||0);P.hold=0;save();drawPlay();},
+ lb:function(a){var p=+a('p'),i=a('id'),v=Math.max(0,(S.load[p][i]||0)+(+a('n')));S.load[p][i]=v;save();drawPlay();},
+ feel:function(a){P.f=P.f||{};P.f[+a('p')]=+a('v');drawPlay();},
+ pdone:function(){if(!P.any){S.play=null;P=null;save();closePlay();toast('No sets were done, so nothing was saved.');return;}
+   P.w.forEach(function(p){var x=S.p[p],f=(P.f||{})[p]||0,k;x.vol=Math.max(-2,Math.min(3,(x.vol||0)+f));for(k in S.load[p])if(S.load[p][k]&&!S.load0[p][k])S.load0[p][k]=S.load[p][k];});
+   var before=rewards(),m=Math.max(5,Math.min(Math.round((Date.now()-P.at)/60000),mins(P.t)+25));S.wo.push({d:today(),t:P.t,w:P.w,m:m});S.play=null;P=null;save();view='today';closePlay();window.scrollTo(0,0);
+   var g=rewards().filter(function(r,i){return r.on&&!before[i].on;})[0];toast(g?'Reward earned: '+(g.t||'time to celebrate'):'Workout saved. That is 3 points each.');},
+ mday:function(a){mealDay=Math.max(-7,Math.min(13,mealDay+(+a('n'))));sel.food=null;render();},
+ swap:function(a){var d=add(today(),mealDay),t=a('t');S.swap[d]=S.swap[d]||{};S.swap[d][t]=(S.swap[d][t]||0)+1;save();render();},
+ rec:function(a){view='rec';sel.rec=a('id');render();window.scrollTo(0,0);},shop:function(a){S.shop[a('k')]=S.shop[a('k')]?0:1;save();render();},shopclear:function(){S.shop={};save();render();},
+ xadd:function(a){sel.food=+a('p');render();$('fn').focus();},xcancel:function(){sel.food=null;render();},
+ xsave:function(a){var k=parseFloat(val('fk'))||0,p=parseFloat(val('fp'))||0,n=val('fn');if(!n&&!k){toast('Type what it was, or the calories.');return;}lg(add(today(),mealDay),+a('p'),1).x.push({n:n,k:Math.max(0,Math.min(5000,k)),p:Math.max(0,Math.min(400,p))});sel.food=null;save();render();},
+ xdel:function(a){lg(add(today(),mealDay),+a('p'),1).x.splice(+a('i'),1);save();render();},
+ pp:function(a){progP=+a('p');render();},met:function(a){metric=a('m');render();},
+ bsave:function(){var e={d:val('bd'),p:progP},n=0,R={wt:[70,700],neck:[9,30],waist:[18,90],hip:[24,100],chest:[24,90],arm:[6,35],thigh:[10,50]},k,v,L={wt:'weight',hip:'hips',arm:'upper arm'};
+   if(!/^\d{4}-\d\d-\d\d$/.test(e.d)||e.d>today()){toast('Pick today or an earlier date.');return;}
+   for(k in R){v=val('b_'+k);if(v==='')continue;v=parseFloat(v);if(!(v>=R[k][0]&&v<=R[k][1])){toast('Check the '+(L[k]||k)+' number. It should be between '+R[k][0]+' and '+R[k][1]+'.');return;}e[k]=v;n++;}
+   if(!n){toast('Type at least one number first.');return;}
+   var o=S.body.filter(function(b){return b.p===progP&&b.d===e.d;})[0];if(o){for(k in e)o[k]=e[k];}else S.body.push(e);save();render();window.scrollTo(0,0);toast('Saved.');},
+ bask:function(a){sel.del=a('d');render();},bdel:function(a){var d=a('d');S.body=S.body.filter(function(b){return !(b.p===progP&&b.d===d);});sel.del=null;save();render();},
+ chip:function(a){grab();var q=a('path').split('.'),o=S,i,v=a('v');if(a('multi')){for(i=0;i<q.length;i++)o=o[q[i]];o[v]=o[v]?0:1;}else{for(i=0;i<q.length-1;i++)o=o[q[i]];o[q[i]]=/^\d+$/.test(v)?+v:v;}save();render();},
+ next:function(){grab();var i=setupStep;if((i===1||i===2)&&!check(i-1))return;if(i===3){[0,1].forEach(function(p){if(S.p[p].wt)S.body.push({d:today(),p:p,wt:+S.p[p].wt});});S.ready=1;view='today';}else setupStep++;sel={};save();render();window.scrollTo(0,0);},
+ back:function(){grab();setupStep--;render();window.scrollTo(0,0);},
+ stab:function(a){grab();sel={tab:+a('i')};save();render();},sets:function(){grab();var t=sel.tab||0;if(t<2&&!check(t))return;save();render();toast('Saved.');},
+ block:function(){grab();S.plan.start=today();save();render();window.scrollTo(0,0);toast('New block started.');},
+ showrest:function(){sel.rest=1;render();},selbk:function(){var b=$('bk');b.focus();b.setSelectionRange(0,b.value.length);toast('Now tap Copy.');},
+ restore:function(){try{var s=JSON.parse(val('rt'));if(!s||s.v!==1||!s.p||!s.plan||!s.body||!s.log)throw 0;var f=fresh(),k;for(k in f)if(s[k]===undefined)s[k]=f[k];S=s;S.play=null;save();sel={};view='today';render();toast('Backup restored.');}catch(e){toast('That text is not a complete backup. Copy all of it and try again.');}},
+ askwipe:function(){sel.wipe=1;render();},nowipe:function(){sel.wipe=0;render();},wipe:function(){S=fresh();save();setupStep=0;sel={};render();window.scrollTo(0,0);}
+};
+function cheer(p,f){var b=good(today(),p);f();save();render();if(!b&&good(today(),p))toast(name(p)+' has a good day on the board.');}
+document.body.addEventListener('click',function(e){var t=e.target;while(t&&t!==document.body&&!(t.getAttribute&&t.getAttribute('data-a')))t=t.parentNode;if(!t||t===document.body||!t.getAttribute)return;var a=ACT[t.getAttribute('data-a')];if(a)a(function(k){return t.getAttribute('data-'+k);});});
+var seen=today();function roll(){if(today()!==seen){seen=today();mealDay=0;if(!P||$('play').className!=='open')if(S.ready&&view!=='set')render();}}
+setInterval(roll,60000);window.addEventListener('pageshow',roll);window.addEventListener('resize',function(){if(view==='prog'&&S.ready)chart();});
+load();render();
+</script></body></html>
