@@ -15,6 +15,7 @@ var ING={
  spin:['Spinach','cup',7,.9,'Fruit and vegetables',''],pep:['Bell peppers','',30,1,'Fruit and vegetables',''],on:['Onions','',44,1,'Fruit and vegetables',''],tom:['Tomatoes','',22,1,'Fruit and vegetables',''],
  car:['Carrots','cup',50,1,'Fruit and vegetables',''],cuc:['Cucumbers','',45,2,'Fruit and vegetables',''],zuc:['Zucchini','',33,2.4,'Fruit and vegetables',''],gb:['Green beans','cup',31,1.8,'Fruit and vegetables',''],
  greens:['Salad greens','cup',8,.6,'Fruit and vegetables',''],mush:['Mushrooms','cup',15,2,'Fruit and vegetables',''],slaw:['Cabbage slaw mix','cup',20,1,'Fruit and vegetables',''],avo:['Avocados','',240,3,'Fruit and vegetables',''],
+ ew:['Liquid egg whites','cup',126,26,'Dairy and eggs','eggs'],kab:['Kabocha squash, cubed, skin on','cup',39,1.3,'Fruit and vegetables',''],caul:['Cauliflower rice','cup',27,2,'Frozen',''],
  lem:['Lemons','',15,0,'Fruit and vegetables',''],gar:['Garlic cloves','',4,.2,'Fruit and vegetables',''],oil:['Olive oil','tbsp',119,0,'Pantry',''],hum:['Hummus','tbsp',35,1,'Fruit and vegetables',''],
  salsa:['Salsa','cup',72,3,'Pantry',''],soy:['Soy sauce','tbsp',9,1,'Pantry','soy gluten'],mar:['Marinara sauce','cup',100,3,'Pantry',''],broth:['Low-salt broth','cup',15,1,'Pantry',''],honey:['Honey','tbsp',64,0,'Pantry',''],
  chia:['Chia seeds','tbsp',60,2,'Pantry',''],veg:['Frozen mixed vegetables','cup',80,4,'Frozen',''],edam:['Edamame, shelled','cup',188,18,'Frozen','soy'],pop:['Air-popped popcorn','cups',31,1,'Pantry','']
@@ -33,6 +34,12 @@ var MEALS={
  b10:['b','Eggs, toast and berries',8,{egg:2,bread:1,berry:.5,oil:.25},['Fry or scramble the eggs in the oil.','Serve with toast and berries.']],
  b11:['b','Cottage cheese fruit bowl',2,{cot:1,berry:.75,alm:.5},['Spoon the cottage cheese into bowls and add the fruit and almonds.']],
  b12:['b','Banana berry tofu smoothie',4,{tofu:6,ban:1,berry:.75,chia:.5},['Blend everything with a cup of cold water until smooth.']],
+ b13:['b','Yogurt, berries and seeds',3,{yog:1,berry:.5,chia:2,alm:.5},['Stir the chia into the yogurt.','Top with berries and almonds.']],
+ b14:['b','Mushroom spinach eggs',9,{egg:3,spin:2,mush:1,ched:.5,oil:.25},['Soften the mushrooms in the oil for 4 minutes and stir in the spinach.','Add the eggs and cheese and cook until set.']],
+ b15:['b','Peppery tofu scramble bowl',10,{tofu:7,spin:2,pep:1,mush:1,oil:.25},['Crumble the tofu into the hot oil and brown it for 5 minutes.','Add the vegetables for 4 minutes and season with turmeric and pepper.']],
+ b16:['b','Mushroom and pepper egg white wrap',10,{ew:.75,mush:1,spin:1,pep:.5,salsa:.25},['Cook the egg whites as thin wraps in a nonstick pan, or use store-bought egg white wraps.','Cook the vegetables in the same pan for 4 minutes.','Fill the wraps and add the salsa.']],
+ b17:['b','Fluffy egg white berry oats',7,{oats:.5,ew:.5,berry:.75,ban:.5},['Simmer the oats in a cup of water for 4 minutes.','Whisk in the egg whites and stir for 2 minutes, until thick and cooked.','Top with the fruit.']],
+ b18:['b','Yogurt, banana and berries',3,{yog:1,berry:.75,ban:.5,honey:.5},['Spoon the yogurt into bowls and top with the fruit and honey.']],
  l1:['l','Chicken and hummus wrap',5,{tort:1,rot:3,hum:2,greens:1,cuc:.25,tom:.5},['Slice the cooked chicken.','Spread the hummus on the tortilla.','Add chicken and vegetables, and roll it up.']],
  l2:['l','Tuna and white potato salad',18,{tuna:1,pot:1,gb:1,greens:1,oil:.75,lem:.5},['Boil the diced potato for 10 minutes, adding the green beans for the last 3.','Drain and cool a little.','Toss with tuna, greens, oil and lemon.']],
  l3:['l','Chickpea crunch bowl',10,{cp:.75,quin:.5,cuc:.5,tom:1,feta:1,oil:.5,lem:.5},['Chop the cucumber and tomato.','Toss everything with oil and lemon.','Top with feta.']],
@@ -48,6 +55,29 @@ var MEALS={
  l13:['l','Tuna avocado toast',5,{tuna:1,avo:.4,bread:2,tom:.5},['Mash the tuna with the avocado and pepper.','Pile onto toast with sliced tomato.']],
  l14:['l','Edamame quinoa bowl',6,{edam:.75,quin:.5,car:.5,cuc:.5,oil:.25},['Microwave the edamame and a pouch of cooked quinoa.','Toss with the vegetables and oil.']],
  l15:['l','Lentil salsa bowl',4,{len:.9,rice:.25,salsa:.25,greens:1,avo:.25},['Microwave canned lentils, drained, with a pouch of cooked rice.','Top with greens, salsa and avocado.']],
+ l16:['l','Chicken avocado salad',6,{rot:4,greens:3,cuc:.5,tom:1,avo:.4,oil:.25},['Slice the chicken and vegetables.','Toss with the oil and a squeeze of lemon.']],
+ l17:['l','Tuna avocado stuffed peppers',6,{tuna:1,avo:.4,pep:1.5,cuc:.5},['Mash the tuna with the avocado.','Fill halved raw peppers and serve with cucumber.']],
+ v1:['ld','Big kabocha chicken bowl',10,{rot:4,kab:2.5,greens:3,pep:1,cuc:.5,salsa:.25},['Microwave the kabocha, covered with a splash of water, for 6 to 8 minutes until soft.','Chop the vegetables into a huge bowl.','Top with kabocha, chicken and salsa.']],
+ v2:['ld','Big taco salad',12,{turk:5,greens:4,pep:1,tom:1.5,slaw:1,salsa:.25,avo:.25},['Brown the turkey with taco spices until it reaches 165°F.','Fill a huge bowl with the vegetables.','Top with turkey, salsa and avocado.']],
+ v3:['ld','Big shrimp and cauliflower rice bowl',12,{shr:7,caul:2,broc:2,pep:1,mush:1,soy:1,oil:.5},['Stir-fry the vegetables in half the oil for 5 minutes.','Cook the shrimp in the rest for 3 to 4 minutes, until pink.','Microwave the cauliflower rice and pile it all into a huge bowl with the soy sauce.']],
+ v4:['ld','Big tuna crunch salad',7,{tuna:1,greens:4,cuc:1,tom:1,pep:1,slaw:1,oil:.5},['Chop everything into a huge bowl.','Add the tuna, oil and plenty of vinegar and pepper, then toss.']],
+ v5:['ld','Big tofu kabocha bowl',12,{tofu:7,kab:2,broc:2,greens:2,soy:1},['Microwave the kabocha for 6 to 8 minutes until soft and steam the broccoli.','Brown the tofu in a dry nonstick pan.','Pile it all on the greens with the soy sauce.']],
+ v6:['ld','Big egg roll bowl',12,{turk:5,slaw:4,mush:1,car:.25,gar:1,soy:1},['Brown the turkey with the garlic until it reaches 165°F.','Add the slaw, mushrooms and carrot for 4 minutes.','Stir in the soy sauce.']],
+ v7:['ld','Big lentil and kabocha salad',10,{len:.9,kab:1.5,greens:3,tom:1,cuc:.5},['Microwave the kabocha for 6 to 8 minutes until soft.','Chop the vegetables into a huge bowl.','Add warm canned lentils, the kabocha and plenty of vinegar.']],
+ v8:['ld','Big black bean pepper bowl',10,{bb:.75,kab:1.5,greens:3,pep:1.5,salsa:.5},['Microwave the kabocha for 6 to 8 minutes until soft.','Chop the peppers and greens into a huge bowl.','Top with warm canned beans, kabocha and salsa.']],
+ v9:['ld','Big chicken zucchini noodle bowl',10,{rot:4.5,zuc:2,mush:1,spin:2,mar:.5},['Peel the zucchini into ribbons and cook with the mushrooms for 4 minutes.','Stir in the spinach, marinara and chicken until hot.']],
+ v10:['ld','Big white fish and squash bowl',12,{cod:7,kab:2,gb:2,greens:2,lem:.5,oil:.25},['Microwave the kabocha for 6 to 8 minutes until soft and steam the green beans.','Pan-cook the fish in the oil for 3 to 4 minutes a side, to 145°F.','Pile it all on the greens with lemon.']],
+ v11:['ld','Big veggie egg salad bowl',12,{egg:3,greens:4,tom:1,cuc:.5,pep:1,avo:.25},['Boil the eggs for 9 minutes, then cool and slice.','Chop the vegetables into a huge bowl.','Top with egg, avocado and vinegar.']],
+ v12:['ld','Big crunchy tofu slaw bowl',10,{tofu:7,slaw:3,cuc:1,pep:1,soy:1,oil:.5},['Brown the cubed tofu in the oil for 6 minutes.','Toss the vegetables with the soy sauce and some vinegar.','Top with the tofu.']],
+ v13:['ld','Big pepper and lentil salad',7,{len:.6,pep:1.5,greens:4,cuc:.5,tom:1,avo:.25},['Chop the vegetables into a huge bowl.','Add canned lentils, avocado, lemon and pepper.']],
+ v14:['ld','Chicken, squash and mushroom egg white wraps',12,{ew:.5,rot:3.5,kab:1.5,mush:1.5,spin:1,pep:.5},['Microwave the kabocha for 6 to 8 minutes until soft.','Cook the egg whites as thin wraps in a nonstick pan, or use store-bought egg white wraps.','Cook the vegetables in the same pan for 4 minutes, then fill the wraps with everything. Extra filling goes on the side.']],
+ v15:['ld','Turkey salad egg white wraps',8,{ew:.5,turkd:4,greens:3,tom:1,cuc:.5,hum:1.5},['Cook the egg whites as thin wraps in a nonstick pan, or use store-bought egg white wraps.','Spread with hummus and fill with turkey and vegetables.','Serve the rest as a big side salad.']],
+ v16:['ld','Shrimp and zucchini egg white wraps',12,{ew:.5,shr:5,zuc:1.5,pep:1,slaw:1,salsa:.25},['Cook the egg whites as thin wraps in a nonstick pan, or use store-bought egg white wraps.','Cook the shrimp, zucchini and pepper in the same pan for 5 minutes, until the shrimp are pink.','Fill the wraps and top with slaw and salsa.']],
+ v17:['ld','Black bean and pepper egg white wraps',12,{ew:.75,bb:.4,mush:1,pep:1,spin:2,salsa:.25},['Cook the egg whites as thin wraps in a nonstick pan, or use store-bought egg white wraps.','Cook the vegetables and canned beans in the same pan for 4 minutes.','Fill the wraps and add the salsa.']],
+ v18:['ld','Beef and mushroom egg white wraps',12,{ew:.5,beef:4,mush:2,on:.25,greens:3,tom:1},['Cook the egg whites as thin wraps in a nonstick pan, or use store-bought egg white wraps.','Brown the beef to 160°F with the mushrooms and onion.','Fill the wraps and serve on the salad.']],
+ v19:['ld','Avocado and mushroom egg white wraps',11,{ew:1,avo:.4,mush:2,spin:2,tom:1},['Cook the egg whites as thin wraps in a nonstick pan, or use store-bought egg white wraps.','Cook the mushrooms and spinach in the same pan for 4 minutes.','Fill the wraps with everything.']],
+ e14:['d','Chicken, potato and green beans',10,{rot:4,pot:1,gb:2,lem:.5},['Microwave the potatoes for 6 to 8 minutes until soft.','Steam the green beans in their bag.','Add the chicken and squeeze over the lemon.']],
+ e15:['d','White fish, rice and vegetables',12,{cod:7,rice:.75,veg:1.5,soy:.5},['Cook the fish in a nonstick pan for 3 to 4 minutes a side, to 145°F.','Microwave the vegetables and a pouch of cooked rice.','Serve with the soy sauce.']],
  d1:['d','Sheet pan chicken and vegetables',35,{chick:6,sweet:1,broc:1.5,on:.25,oil:.75},['Heat the oven to 425°F.','Toss the diced sweet potato with half the oil and roast for 10 minutes.','Add chicken, broccoli and onion with the rest of the oil. Roast for 18 minutes, until the chicken is 165°F.']],
  d2:['d','Lemon salmon, rice and green beans',22,{salm:5,rice:.6,gb:1.5,oil:.25,lem:.5},['Heat the oven to 400°F.','Bake the salmon with lemon for 12 to 15 minutes, to 145°F.','Steam the green beans and warm the rice.']],
  d3:['d','Turkey chili',35,{turk:4.5,bb:.5,tom:2,pep:.5,on:.5,broth:.5,oil:.25},['Brown the turkey with the onion and pepper.','Add tomato, broth, beans, chili powder and cumin.','Simmer for 25 minutes. It freezes well.']],
@@ -70,6 +100,13 @@ var MEALS={
  e8:['d','Warm lentil tomato bowl',7,{len:1,quin:.5,tom:1,spin:2,oil:.5},['Microwave canned lentils, drained, with a pouch of cooked quinoa.','Stir in the spinach until it wilts, then the tomato and oil.']],
  e9:['d','No-cook chicken hummus plate',5,{rot:4,hum:3,cuc:.5,tom:1,tort:1},['Slice the vegetables.','Plate everything and eat it with the warm tortilla.']],
  e10:['d','Black bean loaded potato',10,{pot:1,bb:.75,salsa:.25,greens:1,avo:.25},['Microwave the potatoes for 6 to 8 minutes until soft.','Warm the canned beans.','Split the potatoes and fill with beans, salsa, greens and avocado.']],
+ e11:['d','Bunless burger plate',12,{beef:5.5,greens:3,tom:1,pep:.5,ched:.5},['Shape and pan-cook the burgers to 160°F.','Melt the cheese on top.','Serve on the salad vegetables with mustard.']],
+ e12:['d','Salmon and lemon green beans',12,{salm:6,gb:2,lem:.5,oil:.5},['Pan-cook the salmon for 4 minutes a side, to 145°F.','Steam the green beans, then toss with the oil and lemon.']],
+ e13:['d','Tofu broccoli stir-fry',12,{tofu:8,broc:2,pep:1,soy:1,oil:.5},['Brown the cubed tofu in the oil for 6 minutes.','Add the vegetables and soy sauce for 4 minutes.']],
+ s10:['s','Cinnamon kabocha',8,{kab:2},['Microwave with a splash of water until soft and dust with cinnamon.']],
+ s11:['s','Pepper strips and cottage cheese',3,{pep:1,cot:.5},['Slice and dip.']],
+ s12:['s','Turkey cucumber rolls',3,{turkd:3,cuc:.5},['Wrap cucumber sticks in the turkey.']],
+ s13:['s','Almonds and a few berries',1,{alm:.75,berry:.25},['Eat slowly.']],
  s1:['s','Apple and peanut butter',2,{apple:1,pb:1},['Slice the apple and dip.']],
  s2:['s','Cottage cheese and berries',2,{cot:.75,berry:.5},['Spoon and eat.']],
  s3:['s','Edamame',5,{edam:.75},['Steam or microwave, then add a pinch of salt.']],
@@ -87,10 +124,15 @@ var NOTES=['Ten minutes counts. Start small and see how you feel.','Missed yeste
 'Take the walk together. It is the best part of the day.','Strong is built in the last few easy-looking weeks.','You do not have to feel like it. You only have to start.','Add one more vegetable than you did yesterday.',
 'Ask your teammate how their week is going.','The scale jumps around daily. Watch the trend line.','Rest is when your muscles rebuild. Take it seriously.','A slower rep is a stronger rep.','Fill your water bottles before you sit down.','Two people who show up beat one perfect plan.'];
 /* grams in one unit, for the kitchen scale. Meat and fish marked raw are weighed before cooking. */
-var GR={egg:50,oats:80,milk:244,yog:227,cot:226,feta:28,ched:28,berry:145,ban:118,apple:182,pb:16,alm:28,bread:32,tort:45,corn_t:26,chick:28.35,rot:28.35,turkd:28.35,turk:28.35,beef:28.35,salm:28.35,shr:28.35,tuna:113,cod:28.35,
- tofu:28.35,bb:172,cp:164,len:198,rice:195,quin:185,pasta:28.35,sweet:130,pot:173,broc:91,spin:30,pep:119,on:110,tom:123,car:128,cuc:300,zuc:196,gb:100,greens:47,mush:70,slaw:70,avo:150,lem:48,gar:3,oil:13.5,hum:15,salsa:260,soy:16,mar:250,broth:240,honey:21,chia:12,veg:130,edam:155,pop:8};
+var GR={egg:50,ew:243,oats:80,milk:244,yog:227,cot:226,feta:28,ched:28,berry:145,ban:118,apple:182,pb:16,alm:28,bread:32,tort:45,corn_t:26,chick:28.35,rot:28.35,turkd:28.35,turk:28.35,beef:28.35,salm:28.35,shr:28.35,tuna:113,cod:28.35,
+ tofu:28.35,bb:172,cp:164,len:198,rice:195,quin:185,pasta:28.35,sweet:130,pot:173,broc:91,spin:30,pep:119,on:110,tom:123,car:128,cuc:300,zuc:196,gb:100,greens:47,mush:70,slaw:70,avo:150,lem:48,gar:3,oil:13.5,hum:15,salsa:260,soy:16,mar:250,broth:240,honey:21,chia:12,veg:130,edam:155,pop:8,kab:116,caul:107};
 var RAW={chick:1,turk:1,beef:1,salm:1,shr:1,cod:1};
 /* protein foods grow with the protein goal, energy foods with the calorie goal, everything else stays put */
-var PF='egg yog cot chick rot turkd turk beef salm shr tuna cod tofu edam'.split(' '),EF='oats milk ban apple berry pb alm bread tort corn_t bb cp len rice quin pasta sweet pot avo hum chia feta ched pop'.split(' ');
+var PF='egg ew yog cot chick rot turkd turk beef salm shr tuna cod tofu edam'.split(' '),EF='oats milk ban apple berry pb alm bread tort corn_t bb cp len rice quin pasta sweet pot avo hum chia feta ched pop'.split(' ');
 /* dishes cooked in one pot or pan, shared out by weight */
 var MIX={b2:1,b6:1,b8:1,l5:1,d3:1,d4:1,d5:1,d6:1,d8:1,d9:1,d10:1,d12:1,s9:1};
+/* fat and carbs, grams in one unit */
+var FC={egg:[5,.4],ew:[.4,1.8],oats:[5,54],milk:[4.8,12],yog:[.7,8],cot:[5,10],feta:[6,1],ched:[9.5,.5],berry:[.5,17],ban:[.4,27],apple:[.3,25],pb:[8,3.5],alm:[14,6],bread:[1,14],tort:[3.5,22],corn_t:[.7,11],chick:[.75,0],rot:[1.3,0],turkd:[.5,1],turk:[2.2,0],beef:[2,0],salm:[3.5,0],shr:[.2,0],tuna:[1,0],cod:[.2,0],tofu:[2.2,.8],
+ bb:[.9,41],cp:[4,45],len:[.8,40],rice:[1.7,45],quin:[3.5,39],pasta:[.6,21],sweet:[.1,26],pot:[.2,37],broc:[.3,6],spin:[.1,1],pep:[.2,7],on:[.1,10],tom:[.2,5],car:[.3,12],cuc:[.3,11],zuc:[.6,6],gb:[.2,7],greens:[.1,1.5],mush:[.2,2.3],slaw:[.1,4.5],avo:[22,13],lem:[0,4],gar:[0,1],oil:[13.5,0],hum:[2.5,2.2],
+ salsa:[.4,16],soy:[0,1],mar:[3,16],broth:[0,1],honey:[0,17],chia:[3.7,5],veg:[.3,16],edam:[8,14],pop:[.4,6],kab:[.1,10],caul:[.3,5.3]};
+MIX.v6=1;MIX.v9=1;MIX.e13=1;MIX.b14=1;MIX.b15=1;
