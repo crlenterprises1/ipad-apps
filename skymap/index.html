@@ -91,7 +91,7 @@ li.none { color: #aab3e0; }
     <select id="viewSel" class="sel"><option value="flat">Flat whole sky</option><option value="surface">From the ground</option><option value="chart">Star chart</option><option value="dome">Dome view</option></select><button id="btnMenu">&#9776; Menu</button>
   </div>
 </div>
-<div id="zoom"><button id="btnZoomIn">+</button><button id="btnZoomOut">&#8722;</button></div>
+<div id="zoom"><button id="btnNorth" style="display:none;font-size:13px;line-height:14px">&#8635;<br>Level</button><button id="btnZoomIn">+</button><button id="btnZoomOut">&#8722;</button></div>
 <div id="bottom">
   <button id="bTravel" style="background:#ffcf3f;color:#1a1d33;font-weight:bold">Time travel</button><button id="bHold">&#128204; Sky Hold</button><span class="gap"></span><button id="stepB">&#9664; Back</button><select id="stepSel" class="sel"></select><button id="stepF">Next &#9654;</button><span class="gap"></span><button id="playB">&#9664;&#9664;</button><button id="bNow">Now</button><button id="playF">&#9654;&#9654;</button><select id="speedSel" class="sel"></select>
 </div>
@@ -962,7 +962,7 @@ function saturnRingTilt(st) {
   var STEPS = [{ l: '1 second', s: 1 }, { l: '1 minute', s: 60 }, { l: '10 minutes', s: 600 }, { l: '30 minutes', s: 1800 }, { l: '1 hour', s: 3600 }, { l: '6 hours', s: 21600 }, { l: '1 day', s: 86400 }, { l: '1 week', s: 604800 }, { l: '1 month', m: 1 }, { l: '1 year', m: 12 }, { l: '10 years', m: 120 }, { l: '100 years', m: 1200 }];
   var S = {
     t: Date.now(), live: true, az: 180, alt: 40, fov: 100, ffov: 360, falt: 0, sfov: 80, ra: 90, dec: 0, cfov: 360, play: 0, sensor: false, sel: null, target: null,
-    sf: null, su: null, headOff: null, lastOri: 0, hold: null
+    sf: null, su: null, headOff: null, lastOri: 0, hold: null, rot: 0
   };
 
   /* ---------- data prep ---------- */
@@ -1259,6 +1259,18 @@ function saturnRingTilt(st) {
     var a = [], i; for (i = 0; i <= n; i++) a.push(axis(i / n * 2 * Math.PI)); return a;
   }
 
+  var VOFF = [0, 0];
+  // screen point -> point in the (possibly turned) drawing
+  function toView(x, y) {
+    if (!S.rot || S.sensor) return [x, y];
+    var cx = W / 2, cy = H / 2, dx = x - cx, dy = y - cy, co = Math.cos(-S.rot), si = Math.sin(-S.rot);
+    return [cx + dx * co - dy * si + VOFF[0], cy + dx * si + dy * co + VOFF[1]];
+  }
+  function setRot(r) {
+    r = Math.atan2(Math.sin(r), Math.cos(r));
+    if (Math.abs(r) < 4 * RAD) r = 0;
+    S.rot = r; $('btnNorth').style.display = r ? 'block' : 'none'; dirty = true;
+  }
   function render() {
     dirty = false;
     var c = getState(), L = cfg.layers;
@@ -1266,6 +1278,14 @@ function saturnRingTilt(st) {
     var MS = mulMM(CAM, c.EP), MD = mulMM(CAM, c.E), MC = CAM;
     hits = [];
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var rW = W, rH = H, rCX = CX, rCY = CY, rotOn = S.rot && !S.sensor;
+    if (rotOn) {
+      // draw into a square big enough to cover the screen at any angle, then turn it
+      var VD = Math.ceil(Math.sqrt(W * W + H * H));
+      ctx.translate(W / 2, H / 2); ctx.rotate(S.rot); ctx.translate(-VD / 2, -VD / 2);
+      VOFF = [(VD - W) / 2, (VD - H) / 2];
+      W = VD; H = VD; CX += VOFF[0]; CY += VOFF[1];
+    } else VOFF = [0, 0];
     var sa = c.sunAlt;
     if (c.solarCov > 0.5 && sa > -2) { var cv = Math.pow((c.solarCov - 0.5) / 0.5, 3); if (c.totality) cv = 1; sa = sa - cv * (sa + 9); }
     var dayF = !L.daylight ? 0 : (sa > 0 ? 1 : (sa > -10 ? (sa + 10) / 10 : 0));
@@ -1452,7 +1472,8 @@ function saturnRingTilt(st) {
     if (tp && tp[2] > -0.5 && onScreen(tp, 0)) {
       ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tp[0], tp[1], 18, 0, 6.2832); ctx.stroke(); ctx.lineWidth = 1;
     }
-    if (S.target && (MODE === 'dome' || MODE === 'surface')) {
+    if (rotOn) { W = rW; H = rH; CX = rCX; CY = rCY; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+    if (S.target && (MODE === 'dome' || MODE === 'surface') && !rotOn) {
       var tv = selVec(S.target, c), cv = mulMV(MC, tv);
       var pt = proj(cv);
       if (!pt || pt[0] < 30 || pt[0] > W - 30 || pt[1] < 70 || pt[1] > H - 80) drawArrow(cv, selName(S.target));
@@ -1808,7 +1829,7 @@ function saturnRingTilt(st) {
     e.preventDefault();
     var t = e.touches;
     if (t.length === 1) tch = { mode: 'drag', x: t[0].clientX, y: t[0].clientY, sx: t[0].clientX, sy: t[0].clientY, time: Date.now(), moved: false };
-    else if (t.length >= 2) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; tch = { mode: 'pinch', d: Math.sqrt(dx * dx + dy * dy), fov: getFov(), moved: true }; }
+    else if (t.length >= 2) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; tch = { mode: 'pinch', d: Math.sqrt(dx * dx + dy * dy), fov: getFov(), moved: true, a: Math.atan2(dy, dx), rot: S.rot }; }
   }, false);
   cvs.addEventListener('touchmove', function (e) {
     e.preventDefault();
@@ -1821,6 +1842,7 @@ function saturnRingTilt(st) {
     } else if (tch.mode === 'pinch' && t.length >= 2) {
       var ex = t[0].clientX - t[1].clientX, ey = t[0].clientY - t[1].clientY, d = Math.sqrt(ex * ex + ey * ey);
       setFov(tch.fov * tch.d / d);
+      if (!S.sensor) setRot(tch.rot + norm180((Math.atan2(ey, ex) - tch.a) * DEG) * RAD);
     }
   }, false);
   cvs.addEventListener('touchend', function (e) {
@@ -1829,6 +1851,7 @@ function saturnRingTilt(st) {
     if (e.touches.length === 0) tch = { mode: null };
   }, false);
   function dragBy(dx, dy) {
+    if (S.rot && !S.sensor) { var co = Math.cos(-S.rot), si = Math.sin(-S.rot), rx = dx * co - dy * si; dy = dx * si + dy * co; dx = rx; }
     if (MODE === 'flat') { S.az = norm360(S.az - dx / PPD); S.falt += dy / PPD; dirty = true; return; }
     if (MODE === 'chart') { S.ra = norm360(S.ra + dx / PPD); S.dec += dy / PPD; dirty = true; return; }
     var dpp = MODE === 'surface' ? S.sfov / W : S.fov / Math.min(W, H);
@@ -1851,6 +1874,7 @@ function saturnRingTilt(st) {
   }
 
   function tapAt(x, y) {
+    var vp = toView(x, y); x = vp[0]; y = vp[1];
     var best = null, bd = 30 * 30, i, h, d;
     for (i = 0; i < hits.length; i++) {
       h = hits[i]; d = (h.x - x) * (h.x - x) + (h.y - y) * (h.y - y);
@@ -2262,6 +2286,7 @@ function saturnRingTilt(st) {
   for (ji = 0; ji < jb.length; ji++) jb[ji].onclick = function () { var a = this.getAttribute('data-j').split(','); jump(a[0], +a[1]); };
   $('tNow').onclick = function () { goLive(); closePanels(); };
   $('clock').onclick = function () { if (openPanel('pTime')) fillTime(); };
+  $('btnNorth').onclick = function () { setRot(0); };
   $('bHold').onclick = function () { setHold(!S.hold); };
   $('bTravel').onclick = function () { if (openPanel('pTime')) fillTime(); };
   function goLive() { S.t = Date.now(); S.live = true; S.play = 0; dirty = true; cardKey = ''; }
