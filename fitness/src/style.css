@@ -62,4 +62,5 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;p
 .clock{font-size:92px;text-align:center}
 .center{text-align:center}
 #toast{position:fixed;left:20px;right:20px;top:20px;background:#16241f;color:#fff;border-radius:14px;padding:16px 20px;text-align:center;font-weight:600;z-index:20;display:none}
-@media(max-width:640px){.cols{display:block}h1{font-size:32px}#main{padding:14px 12px 100px}#nav button{font-size:13px}.track i{margin-right:2px}.meal{flex-wrap:wrap}.meal>div{flex:1 1 100%}.meal button{margin:8px 8px 0 0}}
+.plates td,.get td{padding:6px 6px 6px 0;font-size:17px;vertical-align:top}.plates td+td,.get td+td{text-align:right}.plates .top td{background:#e4f0b8;padding-left:6px}
+@media(max-width:640px){.plates>div{margin-bottom:6px}.row{flex-wrap:wrap}.cols{display:block}h1{font-size:32px}#main{padding:14px 12px 100px}#nav button{font-size:13px}.track i{margin-right:2px}.meal{flex-wrap:wrap}.meal>div{flex:1 1 100%}.meal button{margin:8px 8px 0 0}}

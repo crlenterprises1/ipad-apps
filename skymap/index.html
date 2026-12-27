@@ -24,6 +24,7 @@ button.on { background: #ffcf3f; color: #1a1d33; font-weight: bold; }
 #home { display: inline-block; color: #eef1ff; text-decoration: none; background: rgba(40,52,96,0.85); border-radius: 10px; padding: 9px 11px; font-size: 15px; margin-right: 4px; vertical-align: top; }
 #bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px; text-align: center; }
 #bottom button { margin: 0 2px; min-width: 52px; }
+#bottom button.on { background: #4fd1a0; color: #10142a; font-weight: bold; }
 select.sel { -webkit-appearance: none; border: 0; border-radius: 10px; background: rgba(70,60,130,0.9); color: #fff; font-size: 14px; padding: 9px 10px; margin: 0 2px; font-family: inherit; }
 #bottom .gap { display: inline-block; width: 14px; }
 #zoom { position: absolute; right: 8px; bottom: 64px; }
@@ -90,9 +91,9 @@ li.none { color: #aab3e0; }
     <select id="viewSel" class="sel"><option value="flat">Flat whole sky</option><option value="surface">From the ground</option><option value="chart">Star chart</option><option value="dome">Dome view</option></select><button id="btnMenu">&#9776; Menu</button>
   </div>
 </div>
-<div id="zoom"><button id="btnZoomIn">+</button><button id="btnZoomOut">&#8722;</button></div>
+<div id="zoom"><button id="btnNorth" style="display:none;font-size:13px;line-height:14px">&#8635;<br>Level</button><button id="btnZoomIn">+</button><button id="btnZoomOut">&#8722;</button></div>
 <div id="bottom">
-  <button id="bTravel" style="background:#ffcf3f;color:#1a1d33;font-weight:bold">Time travel</button><span class="gap"></span><button id="stepB">&#9664; Back</button><select id="stepSel" class="sel"></select><button id="stepF">Next &#9654;</button><span class="gap"></span><button id="playB">&#9664;&#9664;</button><button id="bNow">Now</button><button id="playF">&#9654;&#9654;</button><select id="speedSel" class="sel"></select>
+  <button id="bTravel" style="background:#ffcf3f;color:#1a1d33;font-weight:bold">Time travel</button><button id="bHold">&#128204; Sky Hold</button><span class="gap"></span><button id="stepB">&#9664; Back</button><select id="stepSel" class="sel"></select><button id="stepF">Next &#9654;</button><span class="gap"></span><button id="playB">&#9664;&#9664;</button><button id="bNow">Now</button><button id="playF">&#9654;&#9654;</button><select id="speedSel" class="sel"></select>
 </div>
 <div id="warn">Far from today: planet and star positions are less exact (best 3000 BC to AD 3000).</div>
 <div id="card"></div>
@@ -961,7 +962,7 @@ function saturnRingTilt(st) {
   var STEPS = [{ l: '1 second', s: 1 }, { l: '1 minute', s: 60 }, { l: '10 minutes', s: 600 }, { l: '30 minutes', s: 1800 }, { l: '1 hour', s: 3600 }, { l: '6 hours', s: 21600 }, { l: '1 day', s: 86400 }, { l: '1 week', s: 604800 }, { l: '1 month', m: 1 }, { l: '1 year', m: 12 }, { l: '10 years', m: 120 }, { l: '100 years', m: 1200 }];
   var S = {
     t: Date.now(), live: true, az: 180, alt: 40, fov: 100, ffov: 360, falt: 0, sfov: 80, ra: 90, dec: 0, cfov: 360, play: 0, sensor: false, sel: null, target: null,
-    sf: null, su: null, headOff: null, lastOri: 0
+    sf: null, su: null, headOff: null, lastOri: 0, hold: null, rot: 0
   };
 
   /* ---------- data prep ---------- */
@@ -1110,10 +1111,55 @@ function saturnRingTilt(st) {
 
   /* ---------- sky state cache ---------- */
   var cache = { t: null };
+  function addTrail(b) {
+    var tr = S.hold.trail, i, n, a, last;
+    for (i = 0; i < BODY_ORDER.length; i++) {
+      n = BODY_ORDER[i]; a = tr[n] || (tr[n] = []); last = a[a.length - 1];
+      if (last && sepDeg(last.v, b[n].eq) < 0.08) continue;
+      a.push({ v: b[n].eq, t: S.t }); if (a.length > 500) a.shift();
+    }
+  }
+  function setHold(on) {
+    if (on) { var st = skyState(S.t); S.hold = { lst: lstDeg(st, cfg.lon), t0: S.t, trail: {} }; }
+    else S.hold = null;
+    var bh = $('bHold'); bh.className = on ? 'on' : ''; bh.innerHTML = on ? '\ud83d\udccc Sky Hold ON' : '\ud83d\udccc Sky Hold';
+    toast(on ? 'Sky Hold on: the stars stay still. Step or play time to watch the planets and Moon move.' : 'Sky Hold off: the sky turns normally again.');
+    dirty = true;
+  }
+  function drawTrails(c, MC) {
+    var tr = S.hold.trail, i, j, n, a, p, q, k;
+    ctx.lineWidth = 1.5;
+    for (i = 0; i < BODY_ORDER.length; i++) {
+      n = BODY_ORDER[i]; a = tr[n]; if (!a || a.length < 2) continue;
+      ctx.strokeStyle = PINFO[n].c; ctx.fillStyle = PINFO[n].c; ctx.globalAlpha = 0.55;
+      q = null;
+      for (j = 0; j < a.length; j++) {
+        p = proj(mulMV(MC, unit(mulMV(c.E, a[j].v))));
+        if (p && q && Math.abs(p[0] - q[0]) < W / 3 && Math.abs(p[1] - q[1]) < H / 3) { ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+        if (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 1.6, 0, 6.2832); ctx.fill(); }
+        q = p;
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.lineWidth = 1;
+  }
+  function drawHoldBanner() {
+    var t1 = '\ud83d\udccc SKY HOLD', t2 = fmtDate(S.t, true) + '   ' + fmtTimeSec(S.t), tr = S.play ? (S.play > 0 ? '\u25b6\u25b6 ' : '\u25c0\u25c0 ') + SPEEDS[cfg.speed].l : 'paused', t3 = 'Stars held as seen ' + fmtDate(S.hold.t0, false) + ', ' + fmtTime(S.hold.t0) + ' (horizon is for that moment). Dotted lines show where things have been.';
+    ctx.font = 'bold 26px Helvetica, Arial, sans-serif';
+    var w = Math.max(ctx.measureText(t2).width + 170, 300), bx = (W - w) / 2, bt = $('bottom').offsetTop || (H - 50), by = bt - 64;
+    ctx.fillStyle = 'rgba(10,14,34,0.82)'; ctx.fillRect(bx, by, w, 56);
+    ctx.strokeStyle = '#4fd1a0'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, w, 56); ctx.lineWidth = 1;
+    ctx.fillStyle = '#4fd1a0'; ctx.font = 'bold 14px Helvetica, Arial, sans-serif'; ctx.fillText(t1, bx + 12, by + 25); ctx.fillStyle = S.play ? '#ffcf3f' : 'rgba(200,210,255,0.7)'; ctx.font = 'bold 13px Helvetica, Arial, sans-serif'; ctx.fillText(tr, bx + 12, by + 44);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 26px Helvetica, Arial, sans-serif'; ctx.fillText(t2, bx + 150, by + 37);
+    ctx.font = '12px Helvetica, Arial, sans-serif'; ctx.fillStyle = 'rgba(200,210,255,0.85)';
+    var w3 = ctx.measureText(t3).width; ctx.fillStyle = 'rgba(10,14,34,0.7)'; ctx.fillRect(Math.max(0, (W - w3) / 2 - 6), by - 22, Math.min(W, w3 + 12), 18); ctx.fillStyle = 'rgba(200,210,255,0.9)'; ctx.fillText(t3, Math.max(6, (W - w3) / 2), by - 9);
+  }
   function getState() {
-    if (cache.t === S.t && cache.lat === cfg.lat && cache.lon === cfg.lon) return cache;
-    var st = skyState(S.t), lst = lstDeg(st, cfg.lon), E = eqToEnuMatrix(lst, cfg.lat);
-    cache = { t: S.t, lat: cfg.lat, lon: cfg.lon, st: st, E: E, EP: mulMM(E, st.P) };
+    if (cache.t === S.t && cache.lat === cfg.lat && cache.lon === cfg.lon && cache.hold === S.hold) return cache;
+    var st = skyState(S.t), lst = lstDeg(st, cfg.lon), Ereal = eqToEnuMatrix(lst, cfg.lat);
+    // Sky Hold: keep the sidereal angle of the moment the hold began, so the stars stay put
+    var E = S.hold ? eqToEnuMatrix(S.hold.lst, cfg.lat) : Ereal;
+    cache = { t: S.t, lat: cfg.lat, lon: cfg.lon, hold: S.hold, st: st, E: E, EP: mulMM(E, st.P) };
     var b = {}, i, n, v;
     for (i = 0; i < BODY_ORDER.length; i++) {
       n = BODY_ORDER[i];
@@ -1121,7 +1167,8 @@ function saturnRingTilt(st) {
       b[n] = { enu: unit(mulMV(E, v)), eq: v };
     }
     cache.b = b;
-    cache.sunAlt = altAz(b.sun.enu).alt;
+    cache.sunAlt = altAz(S.hold ? unit(mulMV(Ereal, b.sun.eq)) : b.sun.enu).alt;
+    if (S.hold) addTrail(b);
     var ms = st.bodies.moon, mv = b.moon.eq, sd = Math.sqrt(dot(mv, mv)) * EARTH_R;
     cache.moonSize = Math.asin(1737.4 / sd) * DEG;
     var su = st.bodies.sun.eq, anti = [-su[0], -su[1], -su[2]];
@@ -1212,6 +1259,18 @@ function saturnRingTilt(st) {
     var a = [], i; for (i = 0; i <= n; i++) a.push(axis(i / n * 2 * Math.PI)); return a;
   }
 
+  var VOFF = [0, 0];
+  // screen point -> point in the (possibly turned) drawing
+  function toView(x, y) {
+    if (!S.rot || S.sensor) return [x, y];
+    var cx = W / 2, cy = H / 2, dx = x - cx, dy = y - cy, co = Math.cos(-S.rot), si = Math.sin(-S.rot);
+    return [cx + dx * co - dy * si + VOFF[0], cy + dx * si + dy * co + VOFF[1]];
+  }
+  function setRot(r) {
+    r = Math.atan2(Math.sin(r), Math.cos(r));
+    if (Math.abs(r) < 4 * RAD) r = 0;
+    S.rot = r; $('btnNorth').style.display = r ? 'block' : 'none'; dirty = true;
+  }
   function render() {
     dirty = false;
     var c = getState(), L = cfg.layers;
@@ -1219,6 +1278,14 @@ function saturnRingTilt(st) {
     var MS = mulMM(CAM, c.EP), MD = mulMM(CAM, c.E), MC = CAM;
     hits = [];
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var rW = W, rH = H, rCX = CX, rCY = CY, rotOn = S.rot && !S.sensor;
+    if (rotOn) {
+      // draw into a square big enough to cover the screen at any angle, then turn it
+      var VD = Math.ceil(Math.sqrt(W * W + H * H));
+      ctx.translate(W / 2, H / 2); ctx.rotate(S.rot); ctx.translate(-VD / 2, -VD / 2);
+      VOFF = [(VD - W) / 2, (VD - H) / 2];
+      W = VD; H = VD; CX += VOFF[0]; CY += VOFF[1];
+    } else VOFF = [0, 0];
     var sa = c.sunAlt;
     if (c.solarCov > 0.5 && sa > -2) { var cv = Math.pow((c.solarCov - 0.5) / 0.5, 3); if (c.totality) cv = 1; sa = sa - cv * (sa + 9); }
     var dayF = !L.daylight ? 0 : (sa > 0 ? 1 : (sa > -10 ? (sa + 10) / 10 : 0));
@@ -1351,6 +1418,7 @@ function saturnRingTilt(st) {
         hits.push({ x: p[0], y: p[1], kind: 'shower', id: i, pri: 0 });
       }
     }
+    if (S.hold) drawTrails(c, MC);
     // planets, sun, moon
     var bodyPix = {};
     for (i = BODY_ORDER.length - 1; i >= 0; i--) {
@@ -1404,11 +1472,13 @@ function saturnRingTilt(st) {
     if (tp && tp[2] > -0.5 && onScreen(tp, 0)) {
       ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tp[0], tp[1], 18, 0, 6.2832); ctx.stroke(); ctx.lineWidth = 1;
     }
-    if (S.target && (MODE === 'dome' || MODE === 'surface')) {
+    if (rotOn) { W = rW; H = rH; CX = rCX; CY = rCY; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+    if (S.target && (MODE === 'dome' || MODE === 'surface') && !rotOn) {
       var tv = selVec(S.target, c), cv = mulMV(MC, tv);
       var pt = proj(cv);
       if (!pt || pt[0] < 30 || pt[0] > W - 30 || pt[1] < 70 || pt[1] > H - 80) drawArrow(cv, selName(S.target));
     }
+    if (S.hold) drawHoldBanner();
     if (cfg.layers.night) nightFilter();
     updateClock();
     updateCard();
@@ -1759,7 +1829,7 @@ function saturnRingTilt(st) {
     e.preventDefault();
     var t = e.touches;
     if (t.length === 1) tch = { mode: 'drag', x: t[0].clientX, y: t[0].clientY, sx: t[0].clientX, sy: t[0].clientY, time: Date.now(), moved: false };
-    else if (t.length >= 2) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; tch = { mode: 'pinch', d: Math.sqrt(dx * dx + dy * dy), fov: getFov(), moved: true }; }
+    else if (t.length >= 2) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; tch = { mode: 'pinch', d: Math.sqrt(dx * dx + dy * dy), fov: getFov(), moved: true, a: Math.atan2(dy, dx), rot: S.rot }; }
   }, false);
   cvs.addEventListener('touchmove', function (e) {
     e.preventDefault();
@@ -1772,6 +1842,7 @@ function saturnRingTilt(st) {
     } else if (tch.mode === 'pinch' && t.length >= 2) {
       var ex = t[0].clientX - t[1].clientX, ey = t[0].clientY - t[1].clientY, d = Math.sqrt(ex * ex + ey * ey);
       setFov(tch.fov * tch.d / d);
+      if (!S.sensor) setRot(tch.rot + norm180((Math.atan2(ey, ex) - tch.a) * DEG) * RAD);
     }
   }, false);
   cvs.addEventListener('touchend', function (e) {
@@ -1780,6 +1851,7 @@ function saturnRingTilt(st) {
     if (e.touches.length === 0) tch = { mode: null };
   }, false);
   function dragBy(dx, dy) {
+    if (S.rot && !S.sensor) { var co = Math.cos(-S.rot), si = Math.sin(-S.rot), rx = dx * co - dy * si; dy = dx * si + dy * co; dx = rx; }
     if (MODE === 'flat') { S.az = norm360(S.az - dx / PPD); S.falt += dy / PPD; dirty = true; return; }
     if (MODE === 'chart') { S.ra = norm360(S.ra + dx / PPD); S.dec += dy / PPD; dirty = true; return; }
     var dpp = MODE === 'surface' ? S.sfov / W : S.fov / Math.min(W, H);
@@ -1802,6 +1874,7 @@ function saturnRingTilt(st) {
   }
 
   function tapAt(x, y) {
+    var vp = toView(x, y); x = vp[0]; y = vp[1];
     var best = null, bd = 30 * 30, i, h, d;
     for (i = 0; i < hits.length; i++) {
       h = hits[i]; d = (h.x - x) * (h.x - x) + (h.y - y) * (h.y - y);
@@ -2213,6 +2286,8 @@ function saturnRingTilt(st) {
   for (ji = 0; ji < jb.length; ji++) jb[ji].onclick = function () { var a = this.getAttribute('data-j').split(','); jump(a[0], +a[1]); };
   $('tNow').onclick = function () { goLive(); closePanels(); };
   $('clock').onclick = function () { if (openPanel('pTime')) fillTime(); };
+  $('btnNorth').onclick = function () { setRot(0); };
+  $('bHold').onclick = function () { setHold(!S.hold); };
   $('bTravel').onclick = function () { if (openPanel('pTime')) fillTime(); };
   function goLive() { S.t = Date.now(); S.live = true; S.play = 0; dirty = true; cardKey = ''; }
 
@@ -2230,7 +2305,7 @@ function saturnRingTilt(st) {
     o = ''; for (i = 0; i < SPEEDS.length; i++) o += '<option value="' + i + '">Play ' + SPEEDS[i].l + '</option>'; $('speedSel').innerHTML = o; $('speedSel').value = cfg.speed;
   })();
   $('stepSel').onchange = function () { cfg.step = +this.value; save(); };
-  $('speedSel').onchange = function () { cfg.speed = +this.value; save(); dirty = true; };
+  $('speedSel').onchange = function () { cfg.speed = +this.value; save(); if (!S.play) { S.play = 1; S.live = false; lastTick = 0; } dirty = true; };
   $('bNow').onclick = goLive;
   $('playF').onclick = function () { S.play = S.play > 0 ? 0 : 1; S.live = false; lastTick = 0; dirty = true; };
   $('playB').onclick = function () { S.play = S.play < 0 ? 0 : -1; S.live = false; lastTick = 0; dirty = true; };
@@ -2448,8 +2523,8 @@ function saturnRingTilt(st) {
   var lastTick = 0, lastLive = 0, lastPl = 0, plT = null;
   function loop(ts) {
     if (S.play) {
-      if (lastTick) { var dt = Math.min(0.2, (ts - lastTick) / 1000); S.t += S.play * SPEEDS[cfg.speed].v * dt * 1000; cardKey = cardKey && Math.random() < 0.1 ? '' : cardKey; dirty = true; }
-      lastTick = ts;
+      if (lastTick) { var dt = Math.min(2, Math.max(0, (Date.now() - lastTick) / 1000)); S.t += S.play * SPEEDS[cfg.speed].v * dt * 1000; cardKey = cardKey && Math.random() < 0.1 ? '' : cardKey; dirty = true; }
+      lastTick = Date.now();
     } else if (S.live && Date.now() - lastLive > 1000) { S.t = Date.now(); lastLive = Date.now(); dirty = true; }
     if (dirty) render();
     if (Date.now() - lastPl > 1000) { lastPl = Date.now(); if (plT !== S.t) { plT = S.t; updatePlanets(); drawCardScope(); } }

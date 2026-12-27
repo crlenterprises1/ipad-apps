@@ -11,7 +11,7 @@ function nice(s){var d=dte(s);return MON[d.getMonth()]+' '+d.getDate();}
 function person(n){return {n:n,sex:'',age:'',ft:'',inch:'',wt:'',act:1,exp:0,goal:'lean',gw:'',pro:{},flag:0,adj:{},vol:0};}
 function fresh(){return {v:1,ready:0,plan:{start:today(),weeks:12,days:3,mins:30,equip:{},why:'',rew:['','','']},p:[person(''),person('')],avoid:{},log:{},wo:[],body:[],swap:{},load:[{},{}],load0:[{},{}],shop:{},play:null};}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){S=s;return;}}catch(e){}S=fresh();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveBad=false;ySoon();}catch(e){saveBad=true;toast('This iPad could not save that. Turn off Private Browsing, or free up some space.');}}
+function save(){plateC={};try{localStorage.setItem(KEY,JSON.stringify(S));saveBad=false;ySoon();}catch(e){saveBad=true;toast('This iPad could not save that. Turn off Private Browsing, or free up some space.');}}
 var tt;function toast(m){var t=$('toast');t.innerHTML=esc(m);t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none';},3500);}
 function name(p){return S.p[p].n||('Partner '+(p+1));}
 function dot(p){return '<i class="dot d'+p+'"></i>';}
@@ -34,7 +34,7 @@ function target(p){var x=S.p[p],w=curWt(p),h=hgt(p);if(x.flag||!w||!h||!x.age||x
   var kg=w*.4536,bmr=10*kg+6.25*h*2.54-5*x.age+(x.sex==='m'?5:-161),t=bmr*[1.2,1.375,1.55][x.act],b=bmi(w,h),d=0;
   if(x.goal==='lean'&&b>=21&&!(x.gw&&w<=+x.gw))d=Math.min(500,t*.2);
   var fl=x.sex==='m'?1500:1200,k=Math.max(fl,t-d),ref=b>25?(25*h*h/703+.25*(w-25*h*h/703))*.4536:kg;
-  k=Math.round(k/50)*50;return {k:k,lo:Math.round(ref*1.2/5)*5,hi:Math.round(ref*1.6/5)*5,d:Math.max(0,t-k),t:t};}
+  k=Math.round(k/50)*50;return {k:k,p:Math.round(Math.min(ref*(x.prot?2:1.6),k*.35/4)/5)*5,d:Math.max(0,t-k),t:t};}
 function outlook(p){var t=target(p),x=S.p[p],w=curWt(p),n=S.plan.weeks,s;if(!t||x.goal!=='lean'||t.d<100)return '';
   var hi=Math.min(t.d*7/3500,2)*n,lo=hi*.5;
   s='Following the plan most days, about '+Math.max(1,Math.round(lo))+' to '+Math.round(hi)+' lb down in '+n+' weeks is realistic.';
@@ -74,17 +74,51 @@ function allowed(t){return Object.keys(MEALS).filter(function(k){var m=MEALS[k],
   for(i in m[3]){var g=ING[i][5].split(' ');for(var j=0;j<g.length;j++)if(g[j]&&S.avoid[g[j]])return false;}return true;});}
 /* step by 5 only visits every dinner when the list length is not a multiple of 5 */
 function dinnerFix(a,n){return a.length%5?n*5:n;}
-function mealAt(d,t){var a=allowed(t),n=Math.abs(diff('2026-01-01',d)),o=(S.swap[d]||{})[t]||0;if(!a.length)return null;if(t==='b')n=Math.floor(n/2);if(t==='d')n=dinnerFix(a,n);return a[(n+o)%a.length];}
-function nut(id){var m=MEALS[id],k=0,p=0,i;for(i in m[3]){k+=ING[i][2]*m[3][i];p+=ING[i][3]*m[3][i];}return {k:k,p:p};}
-function portions(d,p){var t=target(p),o={b:1,l:1,d:1,s:1},ids={},n={},tot=0,i,ord=['d','l','b','s','l','d','b'],g=0;
-  if(!t)return o;['b','l','d','s'].forEach(function(k){ids[k]=mealAt(d,k);n[k]=ids[k]?nut(ids[k]).k:0;o[k]=.75;tot+=n[k]*.75;});
-  while(tot<t.k-50&&g<60){i=ord[g%7];g++;if(o[i]<2.5){o[i]+=.25;tot+=n[i]*.25;}}return o;}
-function eaten(d,p){var l=lg(d,p),o=portions(d,p),k=0,r=0,t;for(t in l.m)if(l.m[t]){var id=l.m[t]===1?mealAt(d,t):l.m[t].id,q=l.m[t]===1?o[t]:l.m[t].q;if(MEALS[id]){k+=nut(id).k*q;r+=nut(id).p*q;}}
+function quick(k){var m=MEALS[k];return m[2]<=12&&m[4].length<=3&&Object.keys(m[3]).length<=6;}
+/* these are best made fresh */
+function keeps(k){return !/^(b2|b4|b5|b10|b12|l6|l11|l12|l13|d2|e2|e5|e6)$/.test(k);}
+function mealAt(d,t){var a=allowed(t),n=Math.abs(diff('2026-01-01',d)),o=(S.swap[d]||{})[t]||0,q;q=a.filter(S.plan.prep?keeps:quick);if(q.length)a=q;if(!a.length)return null;
+  if(S.plan.prep&&(t==='b'||t==='l')){q=diff('2026-01-04',d);n=Math.floor(q/7)*2+((q%7+7)%7>3?1:0);n=((n%a.length)+a.length)%a.length;}else if(t==='b'&&!S.plan.prep)n=Math.floor(n/2);if(t==='d')n=S.plan.prep?((Math.floor(diff('2026-01-04',d)/2)*3%a.length)+a.length)%a.length:dinnerFix(a,n);return a[(n+o)%a.length];}
+function nutOf(g){var k=0,p=0,i;for(i in g){k+=ING[i][2]*g[i];p+=ING[i][3]*g[i];}return {k:k,p:p};}
+/* round to something you can measure */
+function stepOf(i){var u=ING[i][1];return i==='egg'?1:/^(bread|tort|corn_t|oz|tbsp)$/.test(i)||u==='oz'||u==='tbsp'||u==='slices'?.5:.25;}
+function rnd(q,i){var s=stepOf(i);return Math.max(s,Math.round(q/s)*s);}
+/* amounts that bring one meal to P grams of protein and K calories */
+function fit(id,P,K,n){var g=MEALS[id][3],o={},v={k:0,p:0},a={k:0,p:0},e={k:0,p:0},i,x,y,D,c;
+  for(i in g){c=PF.indexOf(i)>=0?a:EF.indexOf(i)>=0?e:v;c.k+=ING[i][2]*g[i]*n;c.p+=ING[i][3]*g[i]*n;}
+  function cl(z,lo,hi){return Math.max(lo,Math.min(hi,z));}
+  D=a.p*e.k-a.k*e.p;if(a.p&&e.k&&D>1){x=cl(((P-v.p)*e.k-(K-v.k)*e.p)/D,.5,2.2);y=cl((K-v.k-x*a.k)/e.k,.25,2.5);}
+  else if(a.p){x=cl((P-v.p)/a.p,.5,2.2);y=1;}else{x=1;y=cl((K-v.k)/(e.k||1),.4,2);}
+  for(i in g)o[i]=rnd(g[i]*n*(PF.indexOf(i)>=0?x:EF.indexOf(i)>=0?y:1),i);if(o.egg)o.egg=Math.min(o.egg,3*n);return o;}
+var SHARE={b:[.25,.25],l:[.3,.3],d:[.32,.33],s:[.13,.12]},TOPS=[['yog',1.5],['cot',1.5],['edam',1],['rot',5],['egg',3],['tofu',9],['tuna',1.5]],plateC={};
+/* the whole day for both people: what to cook, what goes on each plate, and small extras when the meals fall short */
+var SIDES=[['ban',2],['alm',1.5],['apple',2],['pb',3],['bread',3],['rice',1.5],['sweet',2]];
+function plates(d){if(plateC[d])return plateC[d];var T=[target(0),target(1)],R={m:{},top:[[],[]],sum:[{k:0,p:0},{k:0,p:0}]},tn=Math.abs(diff('2026-01-01',d));
+  /* each meal takes its share of what is still open, so one light meal is made up by the next */
+  function goal(p,t){if(!T[p])return null;var o='bld'.indexOf(t),a=0,b=0;'blds'.split('').slice(o).forEach(function(x){a+=SHARE[x][0];b+=SHARE[x][1];});return {p:(T[p].p-R.sum[p].p)*SHARE[t][0]/a,k:(T[p].k-R.sum[p].k)*SHARE[t][1]/b};}
+  ['b','l','d'].forEach(function(t){meal(t,goal(0,t),goal(1,t));});var id=mealAt(d,'s'),low=id?nutOf(MEALS[id][3]):{k:0,p:0};
+  function pick(L,p){return L.filter(function(x){return ING[x[0]][5].split(' ').every(function(g){return !g||!S.avoid[g];})&&!(id&&MEALS[id][3][x[0]])&&!R.top[p].some(function(u){return u.i===x[0];});});}
+  function extra(p,x,q){q=Math.min(x[1],rnd(q,x[0]));R.top[p].push({i:x[0],q:q,k:q*ING[x[0]][2],p:q*ING[x[0]][3]});}
+  function got(p){var k=0,g=0;R.top[p].forEach(function(u){k+=u.k;g+=u.p;});return {k:k,p:g};}
+  [0,1].forEach(function(p){if(!T[p])return;var n,sh,c;for(n=0;n<2;n++){sh=T[p].p-R.sum[p].p-low.p*.7-got(p).p;if(sh<(n?9:6))return;c=pick(TOPS,p);if(!c.length&&!n)c=pick([['len',1.25]],p);if(!c.length)return;c=c[tn%c.length];extra(p,c,sh/ING[c[0]][3]);}});
+  meal('s',left(0),left(1));[0,1].forEach(function(p){if(T[p]){var sh=T[p].k-R.sum[p].k-got(p).k,c=pick(SIDES,p);if(sh>90&&c.length){c=c[tn%c.length];extra(p,c,sh/ING[c[0]][2]);sh=T[p].k-R.sum[p].k-got(p).k;c=pick(SIDES,p);if(sh>140&&c.length)extra(p,c[tn%c.length],sh/ING[c[tn%c.length][0]][2]);}}
+    var g=got(p);R.sum[p].k+=g.k;R.sum[p].p+=g.p;});
+  function left(p){if(!T[p])return null;var x=got(p);return {p:T[p].p-R.sum[p].p-x.p,k:T[p].k-R.sum[p].k-x.k};}
+  function meal(t,A,B){var id=mealAt(d,t);if(!id)return;var g=MEALS[id][3],o={id:id,mix:!!MIX[id],who:[null,null],n:[null,null],share:null,all:{}},G=[A,B],i,b=nutOf(g);
+    if(o.mix){var a=[0,1].map(function(p){return G[p]?{p:Math.max(3,G[p].p),k:Math.max(b.k*.5,Math.min(b.k*2,G[p].k))}:b;}),K=a[0].k+a[1].k,f=Math.max(.2,Math.min(.8,Math.round(a[0].k/K*20)/20));
+      o.all=fit(id,a[0].p+a[1].p,K,2);o.share=[f,1-f];[0,1].forEach(function(p){o.who[p]={};for(i in o.all)o.who[p][i]=o.all[i]*o.share[p];});}
+    else{[0,1].forEach(function(p){if(G[p])o.who[p]=fit(id,G[p].p,G[p].k,1);else{o.who[p]={};for(i in g)o.who[p][i]=rnd(g[i],i);}for(i in o.who[p])o.all[i]=(o.all[i]||0)+o.who[p][i];});}
+    [0,1].forEach(function(p){o.n[p]=nutOf(o.who[p]);R.sum[p].k+=o.n[p].k;R.sum[p].p+=o.n[p].p;});R.m[t]=o;}
+  return plateC[d]=R;}
+/* k and p are stored when a meal is ticked; older entries only have a serving size */
+function eaten(d,p){var l=lg(d,p),R=plates(d),k=0,r=0,t,v,n;for(t in l.m)if(l.m[t]){v=l.m[t];if(v===1){v=meal1(R,t,p);if(!v)continue;}if(v.k!==undefined){k+=v.k;r+=v.p;}else if(MEALS[v.id]){n=nutOf(MEALS[v.id][3]);k+=n.k*v.q;r+=n.p*v.q;}}
   l.x.forEach(function(e){k+=+e.k||0;r+=+e.p||0;});return {k:k,p:r};}
+function meal1(R,t,p){var o=R.m[t],u=t==='s'?R.top[p]:[],k,g;if(!o&&!u.length)return null;k=o?o.n[p].k:0;g=o?o.n[p].p:0;u.forEach(function(x){k+=x.k;g+=x.p;});return {id:o?o.id:'',k:Math.round(k),p:Math.round(g)};}
 
 /* ---- screens ---- */
 function btn(a,t,c,x){return '<button data-a="'+a+'" class="'+(c||'')+'" '+(x||'')+'>'+t+'</button>';}
 function render(){
+  plateC={};
   var m=$('main'),n=$('nav'),t=$('top');
   if(!S.ready){n.style.display='none';t.innerHTML='<h1>Strong Together</h1><p class="sub">A plan for two. Step '+(setupStep+1)+' of 4</p>';m.innerHTML=setupHtml(setupStep);return;}
   n.style.display='flex';
@@ -92,7 +126,7 @@ function render(){
   var w=week(),i,tr='';for(i=1;i<=S.plan.weeks;i++)tr+='<i class="'+(i<w?'done':i===w?'now':'')+'"></i>';
   var early=diff(today(),S.plan.start);
   t.innerHTML='<div class="row"><div><h1>'+(early>0?'Starts '+nice(S.plan.start):w>S.plan.weeks?'Plan complete':'Week '+w+' of '+S.plan.weeks)+'</h1><p class="sub">'+(w>S.plan.weeks?'Start your next block in Settings':PH[phase(w)]+' phase'+(light(w)?', lighter recovery week':''))+'</p></div>'+btn('go','Settings','','data-v="set"')+'</div><div class="track">'+tr+'</div>';
-  m.innerHTML=({today:vToday,work:vWork,meals:vMeals,prog:vProg,team:vTeam,set:vSet,rec:vRecipe,shop:vShop})[view]();
+  m.innerHTML=({today:vToday,work:vWork,meals:vMeals,prog:vProg,team:vTeam,set:vSet,rec:vRecipe,shop:vShop,prep:vPrep})[view]();
   if(view==='prog')chart();if(view==='work')stills();
 }
 function tick(on,a,t,s,x){return '<button class="tick'+(on?' on':'')+'" data-a="'+a+'" aria-pressed="'+!!on+'" '+x+'><b>&#10003;</b><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></button>';}
@@ -106,11 +140,11 @@ function vToday(){
   else if(k==='walk')h+='<h2>Today: walk '+walkMin()+' minutes</h2><p>Brisk enough to warm up, easy enough to talk. Bikes, swims and playground chases count too.</p><div class="wrap">'+btn('walk','Log it','lime xl')+btn('go','Do a workout instead','','data-v="work"')+'</div>';
   else h+='<h2>Today: rest and check in</h2><p>Stretch, plan the week and shop. Weigh in once a week, and tape-measure every two weeks.</p><div class="wrap">'+btn('go','Log weight','lime xl','data-v="prog"')+btn('go','See the grocery list','','data-v="shop"')+btn('walk','Log an activity')+'</div>';
   h+='</div>'+(sel.walk?walkForm():'')+'<div class="cols">';
-  [0,1].forEach(function(p){var l=lg(d,p),n=pts(d,p),o=portions(d,p),tg=target(p);
+  [0,1].forEach(function(p){var l=lg(d,p),n=pts(d,p),R=plates(d),tg=target(p);
     h+='<div class="card p'+p+'"><div class="row"><h2>'+esc(name(p))+'</h2><span class="big" style="font-size:26px">'+n+' pts</span></div><p class="mut">'+(n>=5?'Good day reached':(5-n)+' more for a good day')+'. Good days in a row: '+streak(p)+'</p>';
     HABITS.forEach(function(x){h+=tick(l.h[x[0]],'habit',x[1],x[2],'data-p="'+p+'" data-k="'+x[0]+'"');});
     h+='<h3 style="margin-top:18px">Meals</h3>';
-    ['b','l','d','s'].forEach(function(x){var id=mealAt(d,x);h+=tick(l.m[x],'ate',MEAL_T[x],id?esc(MEALS[id][1])+(tg?', '+fr(o[x])+(o[x]>1?' servings':' serving'):''):'Your own choice','data-p="'+p+'" data-k="'+x+'"');});
+    ['b','l','d','s'].forEach(function(x){var id=mealAt(d,x);h+=tick(l.m[x],'ate',MEAL_T[x],id?esc(MEALS[id][1])+(x==='s'?R.top[p].map(function(u){return ' + '+short(u);}).join(''):'')+(tg?', '+meal1(R,x,p).p+' g protein':''):'Your own choice','data-p="'+p+'" data-k="'+x+'"');});
     h+='</div>';});
   h+='</div>'+teamWeek();return h;
 }
@@ -131,25 +165,43 @@ function stills(){var a=document.querySelectorAll('canvas.still');for(var i=0;i<
 
 function vMeals(){var d=add(today(),mealDay),h='<div class="row" style="margin-bottom:14px">'+btn('mday','&lsaquo; Day before','','data-n="-1"')+'<h2>'+(mealDay===0?'Today':DAY[dte(d).getDay()]+', '+nice(d))+'</h2>'+btn('mday','Next day &rsaquo;','','data-n="1"')+'</div><div class="cols">';
   [0,1].forEach(function(p){var t=target(p),e=eaten(d,p);h+='<div class="card p'+p+'"><h3>'+esc(name(p))+'</h3>';
-    if(t)h+='<p style="margin:6px 0"><span class="big" style="font-size:30px">'+commas(e.k)+'</span> of about '+commas(t.k)+' calories</p><div class="bar"><i style="width:'+Math.min(100,e.k/t.k*100)+'%"></i></div><p class="sm">'+Math.round(e.p)+' g protein eaten. Aim for '+t.lo+' to '+t.hi+' g.</p>';
-    else h+='<p class="sm">'+(S.p[p].flag?'No calorie target, because you noted a health condition. Ask your doctor or a dietitian what is right for you.':'Add age, height and weight in Settings to see a target.')+'</p>';
+    if(t)h+='<p style="margin:6px 0"><span class="big" style="font-size:30px">'+commas(e.k)+'</span> of about '+commas(t.k)+' calories</p><div class="bar"><i style="width:'+Math.min(100,e.k/t.k*100)+'%"></i></div><p style="margin:6px 0"><span class="big" style="font-size:30px">'+Math.round(e.p)+'</span> of '+t.p+' g protein</p><div class="bar"><i style="width:'+Math.min(100,e.p/t.p*100)+'%"></i></div><p class="sm">The plates below add up to '+Math.round(plates(d).sum[p].p)+' g protein and '+commas(Math.round(plates(d).sum[p].k/10)*10)+' calories.'+(t.p-plates(d).sum[p].p>12?' That is short on protein, because of the foods you leave out. A protein powder that suits your diet can fill the gap.':'')+'</p>';
+    else h+='<p class="sm">'+(S.p[p].flag?'No calorie or protein target, because you noted a health condition. Ask your doctor or a dietitian what is right for you.':'Add age, height and weight in Settings to see a target.')+'</p>';
     lg(d,p).x.forEach(function(x,i){h+='<p class="sm">'+esc(x.n||'Extra')+', '+(+x.k||0)+' cal '+btn('xdel','Remove','ghost','data-p="'+p+'" data-i="'+i+'"')+'</p>';});
     h+=sel.food===p?'<label class="f">What was it?<input id="fn"></label><div class="half"><label class="f">Calories<input id="fk" type="number" min="0"></label><label class="f">Protein, g<input id="fp" type="number" min="0"></label></div>'+btn('xsave','Add','go','data-p="'+p+'"')+btn('xcancel','Cancel','ghost'):btn('xadd','Add something else','','data-p="'+p+'"');
     h+='</div>';});
-  h+='</div><div class="card"><div class="row"><h2>One cook, two portions</h2>'+btn('go','Grocery list','go','data-v="shop"')+'</div>';
-  ['b','l','d','s'].forEach(function(t){var id=mealAt(d,t);h+='<div class="meal">';
-    if(!id)h+='<div><b>'+MEAL_T[t]+'</b><br>None of the built-in meals fit everything you avoid. Use your own and add it above.</div>';
-    else{var n=nut(id),m=MEALS[id];h+='<div><span class="mut">'+MEAL_T[t]+', '+m[2]+' min</span><br><b style="font-size:20px">'+m[1]+'</b><br><span class="sm">'+[0,1].map(function(p){var q=portions(d,p)[t];return dot(p)+fr(q)+(q>1?' servings':' serving')+(S.p[p].flag?'':', '+Math.round(n.k*q/10)*10+' cal, '+Math.round(n.p*q)+' g protein');}).join('<br>')+'</span></div>'+btn('rec','Recipe','go','data-id="'+id+'" data-t="'+t+'"')+btn('swap','Swap','','data-t="'+t+'"');}
+  var R=plates(d);h+='</div><div class="chips" style="margin-top:0">'+btn('cook','Quick, no prep',S.plan.prep?'':'on','data-n="0"')+btn('cook','Prep for the week',S.plan.prep?'on':'','data-n="1"')+'</div><div class="row" style="margin-bottom:14px"><h2>Your plates</h2>'+'<div>'+(S.plan.prep?btn('go','Prep list','lime','data-v="prep"')+' ':'')+btn('go','Grocery list','go','data-v="shop"')+'</div></div>';
+  ['b','l','d','s'].forEach(function(t){var o=R.m[t];h+='<div class="card">';
+    if(!o)h+='<b>'+MEAL_T[t]+'</b><br>None of the built-in meals fit everything you avoid. Use your own and add it above.';
+    else{h+='<div class="row"><div><span class="mut">'+MEAL_T[t]+', '+MEALS[o.id][2]+' min</span><h3>'+MEALS[o.id][1]+'</h3></div><div style="flex:none">'+btn('rec','How to make it','go','data-id="'+o.id+'" data-t="'+t+'"')+' '+btn('swap','Swap','','data-t="'+t+'"')+'</div></div>'+plateHtml(R,t);}
     h+='</div>';});
-  return h+'<p class="mut">Calories are estimates from typical ingredient values. Check labels if either of you has an allergy.</p></div>';}
+  return h+'<p class="mut">A kitchen scale makes this easy: go by the grams. Meat and fish marked raw are weighed before cooking and lose about a quarter of their weight in the pan. Rice, quinoa, beans and lentils are weighed cooked. Protein and calories are estimates from typical values. Check labels if either of you has an allergy.</p>';}
+function gm(q,i){var g=q*GR[i];return g<20?Math.round(g):Math.round(g/5)*5;}
+function near(q){return q<.25?'under \u00bc':fr(Math.round(q*4)/4);}
+function line(i,q){var u=ING[i][1];return '<b>'+near(q)+unit(q,u)+(RAW[i]?' raw':'')+'</b> <span class="mut" style="white-space:nowrap">('+gm(q,i)+' g)</span>';}
+function short(u){return near(u.q)+unit(u.q,ING[u.i][1])+' '+ING[u.i][0].split(',')[0].toLowerCase().replace('greek','Greek');}
+function sorted(g){return Object.keys(g).sort(function(a,b){function k(i){return PF.indexOf(i)>=0?0:EF.indexOf(i)>=0?1:2;}return k(a)-k(b)||g[b]*ING[b][2]-g[a]*ING[a][2];});}
+function plateHtml(R,t){var o=R.m[t],h='<div class="cols plates">';
+  [0,1].forEach(function(p){var u=t==='s'?R.top[p]:[],T=target(p),N=meal1(R,t,p);h+='<div><p class="lab" style="margin:12px 0 4px">'+dot(p)+esc(name(p))+(T?': '+N.p+' g protein, '+Math.round(N.k/10)*10+' cal':'')+'</p>'+(o.mix?'<p class="sm" style="margin:0 0 4px">'+Math.round(o.share[p]*100)+'% of the pan, which holds:</p>':'')+'<table>';
+    sorted(o.who[p]).forEach(function(i){h+='<tr><td>'+ING[i][0]+'</td><td>'+line(i,o.who[p][i])+'</td></tr>';});
+    u.forEach(function(x){h+='<tr class="top"><td>Plus '+ING[x.i][0].toLowerCase().replace('greek','Greek')+'</td><td>'+line(x.i,x.q)+'</td></tr>';});h+='</table></div>';});return h+'</div>';}
 function unit(q,u){return u?' '+(u==='cup'&&q>1?'cups':q<=1&&/^(cups|cans|slices)$/.test(u)?u.slice(0,-1):u):'';}
 function amt(q,i){return fr(q)+unit(q,ING[i][1]);}
-function vRecipe(){var id=sel.rec,m=MEALS[id],d=add(today(),mealDay),a=portions(d,0)[m[0]],b=portions(d,1)[m[0]],i,h='<div class="card">'+btn('go','&lsaquo; Back to meals','','data-v="meals"')+'<h1 style="margin:16px 0 6px">'+m[1]+'</h1><p class="mut">'+m[2]+' minutes. Amounts below make both portions.</p><div class="cols"><div><h3>Ingredients</h3><table>';
-  for(i in m[3])h+='<tr><td>'+ING[i][0]+'</td><td><b>'+amt(Math.max(.25,m[3][i]*(a+b)),i)+'</b></td></tr>';
-  h+='</table><p style="margin-top:12px">Serve '+dot(0)+Math.round(a/(a+b)*100)+'% to '+esc(name(0))+' and '+dot(1)+Math.round(b/(a+b)*100)+'% to '+esc(name(1))+'.</p></div><div><h3>Steps</h3><ol style="font-size:20px;padding-left:26px">';
-  m[4].forEach(function(s){h+='<li style="margin-bottom:12px">'+s+'</li>';});return h+'</ol></div></div></div>';}
+function vRecipe(){var d=add(today(),mealDay),R=plates(d),t=sel.t,o=R.m[t],id=o.id,m=MEALS[id],h='<div class="card">'+btn('go','&lsaquo; Back to meals','','data-v="meals"')+'<h1 style="margin:16px 0 6px">'+m[1]+'</h1><p class="mut">'+m[2]+' minutes, for both of you.</p><div class="cols"><div><h3>Get out</h3><table>';
+  sorted(o.all).forEach(function(i){h+='<tr><td>'+ING[i][0]+'</td><td>'+line(i,o.all[i])+'</td></tr>';});
+  h+='</table></div><div><h3>Do this</h3><ol style="font-size:20px;padding-left:26px">';m[4].forEach(function(s){h+='<li style="margin-bottom:12px">'+s+'</li>';});
+  if(o.mix)h+='<li>Weigh the finished pan of food. Give '+esc(name(0))+' '+Math.round(o.share[0]*100)+'% and '+esc(name(1))+' '+Math.round(o.share[1]*100)+'%.</li>';
+  return h+'</ol></div></div><h3>On each plate</h3>'+plateHtml(R,t)+'</div>';}
+/* prep view: runs of the same meal become one cooking job with filled containers */
+function vPrep(){var a=today(),J=[],i,h='<div class="card">'+btn('go','&lsaquo; Back to meals','','data-v="meals"')+'<h1 style="margin:16px 0 6px">Prep list</h1><p>Big cook on Sunday, a small one on Thursday, and dinners cooked once for two nights. This list starts today.</p><p class="mut">Chill food within 2 hours. Eat it within 4 days, and freeze anything you will not get to. Reheat until steaming, 165&deg;F. Cut fruit and avocado on the day.</p></div>';
+  ['b','l','d'].forEach(function(t){var c=null;for(i=0;i<7;i++){var d=add(a,i),o=plates(d).m[t];if(!o){c=null;continue;}if(c&&c.o.id===o.id&&c.n<4&&!(t!=='d'&&dte(d).getDay()===0)){c.n++;c.to=d;}else{c={t:t,o:o,n:1,d:d,to:d};J.push(c);}}});
+  J.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:'bld'.indexOf(x.t)-'bld'.indexOf(y.t);});var last='';
+  J.forEach(function(c){var z={},j,m=MEALS[c.o.id];for(j in c.o.all)z[j]=c.o.all[j]*c.n;if(c.d!==last){last=c.d;h+='<h2 style="margin:6px 0 12px">Cook '+(c.d===a?'today':'on '+DAY[dte(c.d).getDay()]+', '+nice(c.d))+'</h2>';}
+    h+='<div class="card"><span class="mut">'+MEAL_T[c.t]+' for '+(c.n===1?'one day':c.n+' days, '+nice(c.d)+' to '+nice(c.to))+'</span><h3>'+m[1]+'</h3><div class="cols"><div style="margin-bottom:0"><p class="lab" style="margin:12px 0 4px">Get out, in total</p><table class="get">'+sorted(z).map(function(j){return '<tr><td>'+ING[j][0]+'</td><td>'+line(j,z[j])+'</td></tr>';}).join('')+'</table></div><div style="margin-bottom:0"><p class="lab" style="margin:12px 0 4px">Do this</p><ol style="margin:0;padding-left:24px">'+m[4].map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol></div></div><p class="lab" style="margin:16px 0 0">'+(c.n>1?'Fill '+c.n*2+' containers, '+c.n+' of each':'On each plate')+'</p>'+plateHtml({m:(function(q){q[c.t]=c.o;return q;})({}),top:[[],[]]},c.t)+'</div>';});
+  return h;}
 function vShop(){var a=today(),sum={},i,j,h='<div class="card">'+btn('go','&lsaquo; Back to meals','','data-v="meals"')+'<h1 style="margin:16px 0 6px">Groceries for 7 days</h1><p>'+nice(a)+' to '+nice(add(a,6))+', both portions included. Tap an item when it is in the cart or already at home.</p>',by={};
-  for(i=0;i<7;i++){var d=add(a,i),A=portions(d,0),B=portions(d,1);['b','l','d','s'].forEach(function(t){var id=mealAt(d,t);if(!id)return;for(j in MEALS[id][3])sum[j]=(sum[j]||0)+MEALS[id][3][j]*(A[t]+B[t]);});}
+  for(i=0;i<7;i++){var d=add(a,i),R=plates(d);['b','l','d','s'].forEach(function(t){var o=R.m[t];if(!o)return;for(j in o.all)sum[j]=(sum[j]||0)+o.all[j];});
+    R.top.forEach(function(L){L.forEach(function(u){sum[u.i]=(sum[u.i]||0)+u.q;});});}
   for(j in sum){(by[ING[j][4]]=by[ING[j][4]]||[]).push(j);}
   ['Fruit and vegetables','Meat and fish','Dairy and eggs','Frozen','Pantry'].forEach(function(c){if(!by[c])return;h+='<h3 style="margin-top:20px">'+c+'</h3><div class="half">';
     by[c].sort().forEach(function(j){var q=sum[j],g=ING[j],s=g[1]==='oz'?(q>=16?r1(q/16)+' lb':Math.ceil(q)+' oz'):Math.ceil(q)+unit(Math.ceil(q),g[1]);h+=tick(S.shop[j],'shop',g[0],s,'data-k="'+j+'"');});h+='</div>';});
@@ -207,9 +259,9 @@ function pForm(p){var x=S.p[p],q='p.'+p+'.';
   chips('Main goal',q+'goal',[['lean','Get leaner and stronger'],['strong','Get stronger, same weight'],['fit','Feel fitter']],x.goal)+(x.goal==='lean'?inp('gw','Goal weight, lb',x.gw,'number','Optional. Losing 5% of your weight is a great first goal.'):'')+
   chips('Your normal day, not counting workouts',q+'act',[[0,'Mostly sitting'],[1,'Some walking'],[2,'On my feet']],x.act)+chips('Strength training',q+'exp',[[0,'New to it'],[1,'Getting back to it'],[2,'Already active']],x.exp)+
   chips('Protect any sore spots',q+'pro',[['knees','Knees'],['back','Lower back'],['shoulders','Shoulders'],['wrists','Wrists']],x.pro,1)+
-  chips('Do any of these apply? Pregnant or breastfeeding, heart or kidney disease, diabetes medicine, or a past eating disorder',q+'flag',[[0,'No'],[1,'Yes']],x.flag)+(+x.flag?'<div class="warn">Talk with your doctor before you start. The app will leave out calorie targets for you and keep everything else.</div>':'');}
+  chips('Do any of these apply? Pregnant or breastfeeding, heart or kidney disease, diabetes medicine, or a past eating disorder',q+'flag',[[0,'No'],[1,'Yes']],x.flag)+chips('Protein goal',q+'prot',[[0,'Build and keep muscle'],[1,'Higher, for hard training']],x.prot||0)+(+x.flag?'<div class="warn">Talk with your doctor before you start. The app will leave out calorie and protein targets for you and keep everything else.</div>':'');}
 function planForm(){var x=S.plan;return chips('How long?','plan.weeks',[[8,'8 weeks'],[12,'12 weeks'],[16,'16 weeks'],[20,'20 weeks']],x.weeks)+chips('Workouts a week','plan.days',[[2,'2'],[3,'3'],[4,'4']],x.days)+chips('Time for each one','plan.mins',[[20,'20 min'],[30,'30 min'],[45,'45 min']],x.mins)+
-  chips('Equipment you have. Leave blank for none.','plan.equip',[['d','Dumbbells or a gym'],['b','Resistance band']],x.equip,1)+'<label class="f">Start date<input id="start" type="date" value="'+x.start+'"></label>'+
+  chips('How do you like to cook?','plan.prep',[[0,'Quick, no prep'],[1,'Prep for the week']],x.prep||0)+chips('Equipment you have. Leave blank for none.','plan.equip',[['d','Dumbbells or a gym'],['b','Resistance band']],x.equip,1)+'<label class="f">Start date<input id="start" type="date" value="'+x.start+'"></label>'+
   chips('Foods to leave out','avoid',Object.keys(AVOID).map(function(k){return [k,AVOID[k]];}),S.avoid,1)+
   inp('why','Why are you doing this?',x.why,'text','You will see it on tough days.')+inp('r0','First reward',x.rew[0],'text','For example, a date night')+inp('r1','Second reward',x.rew[1])+inp('r2','Big finish',x.rew[2]);}
 function setupHtml(i){
@@ -269,7 +321,7 @@ function who(v){v=+v;return v===2?[0,1]:[v];}
 var ACT={
  go:function(a){view=a('v');sel={};if(view==='meals'||view==='today')mealDay=view==='meals'?mealDay:0;render();window.scrollTo(0,0);},
  habit:function(a){var h=lg(today(),+a('p'),1).h,k=a('k');cheer(+a('p'),function(){h[k]=h[k]?0:1;});},
- ate:function(a){var d=today(),p=+a('p'),k=a('k'),m=lg(d,p,1).m;cheer(p,function(){m[k]=m[k]?0:(mealAt(d,k)?{id:mealAt(d,k),q:portions(d,p)[k]}:1);});},
+ ate:function(a){var d=today(),p=+a('p'),k=a('k'),m=lg(d,p,1).m;cheer(p,function(){m[k]=m[k]?0:(meal1(plates(d),k,p)||1);});},
  walk:function(){sel.walk={m:walkMin()};render();},wcancel:function(){sel.walk=null;render();},wm:function(a){sel.walk.m=Math.max(5,Math.min(240,sel.walk.m+(+a('n'))));render();},
  wsave:function(a){S.wo.push({i:newId(),d:today(),t:'walk',w:who(a('w')),m:sel.walk.m});sel.walk=null;save();render();toast('Logged. Every minute counts.');},
  start:function(a){if(S.play){view='today';render();window.scrollTo(0,0);toast('You have a workout in progress. Finish or discard it first.');return;}startPlay(a('t'),+a('w'));},
@@ -286,7 +338,7 @@ var ACT={
    var g=rewards().filter(function(r,i){return r.on&&!before[i].on;})[0];toast(g?'Reward earned: '+(g.t||'time to celebrate'):'Workout saved. That is 3 points each.');},
  mday:function(a){mealDay=Math.max(-7,Math.min(13,mealDay+(+a('n'))));sel.food=null;render();},
  swap:function(a){var d=add(today(),mealDay),t=a('t');S.swap[d]=S.swap[d]||{};S.swap[d][t]=(S.swap[d][t]||0)+1;save();render();},
- rec:function(a){view='rec';sel.rec=a('id');render();window.scrollTo(0,0);},shop:function(a){S.shop[a('k')]=S.shop[a('k')]?0:1;save();render();},shopclear:function(){S.shop={};save();render();},
+ rec:function(a){view='rec';sel.t=a('t');render();window.scrollTo(0,0);},cook:function(a){S.plan.prep=+a('n');save();render();},shop:function(a){S.shop[a('k')]=S.shop[a('k')]?0:1;save();render();},shopclear:function(){S.shop={};save();render();},
  xadd:function(a){sel.food=+a('p');render();$('fn').focus();},xcancel:function(){sel.food=null;render();},
  xsave:function(a){var k=parseFloat(val('fk'))||0,p=parseFloat(val('fp'))||0,n=val('fn');if(!n&&!k){toast('Type what it was, or the calories.');return;}lg(add(today(),mealDay),+a('p'),1).x.push({i:newId(),n:n,k:Math.max(0,Math.min(5000,k)),p:Math.max(0,Math.min(400,p))});sel.food=null;save();render();},
  xdel:function(a){lg(add(today(),mealDay),+a('p'),1).x.splice(+a('i'),1);save();render();},

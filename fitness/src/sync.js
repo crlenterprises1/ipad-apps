@@ -15,10 +15,10 @@ function yStr(s){var a=0xdeadbeef,b=0x41c6ce57,i,c;function mul(x,y){var h=(x>>>
   for(i=0;i<s.length;i++){c=s.charCodeAt(i);a=im(a^c,2654435761);b=im(b^c,1597334677);}
   a=im(a^(a>>>16),2246822507)^im(b^(b>>>13),3266489909);b=im(b^(b>>>16),2246822507)^im(a^(a>>>13),3266489909);return (b>>>0).toString(36)+(a>>>0).toString(36);}
 
-var PK=['n','sex','age','ft','inch','wt','act','exp','goal','gw','flag','vol'],BK=['wt','neck','waist','hip','chest','arm','thigh'];
+var PK=['n','sex','age','ft','inch','wt','act','exp','goal','gw','flag','vol','prot'],BK=['wt','neck','waist','hip','chest','arm','thigh'];
 function flat(){yIds();var o={},k,d,t;function put(key,v){if(v!==undefined&&v!==null)o[key]=v;}
   function all(pre,x){for(var j in x)put(pre+j,x[j]);}
-  put('ready',S.ready);['start','weeks','days','mins','why'].forEach(function(j){put('plan|'+j,S.plan[j]);});all('equip|',S.plan.equip);[0,1,2].forEach(function(i){put('rew|'+i,S.plan.rew[i]);});
+  put('ready',S.ready);['start','weeks','days','mins','why','prep'].forEach(function(j){put('plan|'+j,S.plan[j]);});all('equip|',S.plan.equip);[0,1,2].forEach(function(i){put('rew|'+i,S.plan.rew[i]);});
   all('avoid|',S.avoid);all('shop|',S.shop);
   [0,1].forEach(function(p){PK.forEach(function(j){put('p|'+p+'|'+j,S.p[p][j]);});all('pro|'+p+'|',S.p[p].pro);all('adj|'+p+'|',S.p[p].adj);all('load|'+p+'|',S.load[p]);all('load0|'+p+'|',S.load0[p]);});
   for(d in S.swap)for(t in S.swap[d])put('swap|'+d+'|'+t,S.swap[d][t]);
