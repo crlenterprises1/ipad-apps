@@ -11,7 +11,7 @@ function nice(s){var d=dte(s);return MON[d.getMonth()]+' '+d.getDate();}
 function person(n){return {n:n,sex:'',age:'',ft:'',inch:'',wt:'',act:1,exp:0,goal:'lean',gw:'',pro:{},flag:0,adj:{},vol:0};}
 function fresh(){return {v:1,ready:0,plan:{start:today(),weeks:12,days:3,mins:30,equip:{},why:'',rew:['','','']},p:[person(''),person('')],avoid:{},log:{},wo:[],body:[],swap:{},load:[{},{}],load0:[{},{}],shop:{},play:null};}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){S=s;return;}}catch(e){}S=fresh();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveBad=false;}catch(e){saveBad=true;toast('This iPad could not save that. Turn off Private Browsing, or free up some space.');}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveBad=false;ySoon();}catch(e){saveBad=true;toast('This iPad could not save that. Turn off Private Browsing, or free up some space.');}}
 var tt;function toast(m){var t=$('toast');t.innerHTML=esc(m);t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none';},3500);}
 function name(p){return S.p[p].n||('Partner '+(p+1));}
 function dot(p){return '<i class="dot d'+p+'"></i>';}
@@ -213,14 +213,15 @@ function planForm(){var x=S.plan;return chips('How long?','plan.weeks',[[8,'8 we
   chips('Foods to leave out','avoid',Object.keys(AVOID).map(function(k){return [k,AVOID[k]];}),S.avoid,1)+
   inp('why','Why are you doing this?',x.why,'text','You will see it on tough days.')+inp('r0','First reward',x.rew[0],'text','For example, a date night')+inp('r1','Second reward',x.rew[1])+inp('r2','Big finish',x.rew[2]);}
 function setupHtml(i){
-  if(i===0)return '<div class="card"><h2>Lean, fit and strong, as a team</h2><p style="margin-top:10px">You get short workouts with moving pictures, meals you cook once for two, and one place to track it all.</p><p>Everything you type stays on this device. If you want this on your home screen, add it there first, then set it up from that icon. Safari and the icon keep separate records.</p><p>This is general fitness guidance for healthy adults, not medical advice.</p>'+btn('next','Set up our plan','lime xl')+'</div>'+'<div class="card"><h3>Have a backup from before?</h3>'+btn('showrest','Restore it')+(sel.rest?restHtml():'')+'</div>';
+  if(i===0)return '<div class="card"><h2>Lean, fit and strong, as a team</h2><p style="margin-top:10px">You get short workouts with moving pictures, meals you cook once for two, and one place to track it all.</p><p>Everything you type stays on this device'+(STORE?' unless you turn on sync':'')+'. If you want this on your home screen, add it there first, then set it up from that icon. Safari and the icon keep separate records.</p><p>This is general fitness guidance for healthy adults, not medical advice.</p>'+btn('next','Set up our plan','lime xl')+'</div>'+'<div class="card"><h3>Have a backup from before?</h3>'+btn('showrest','Restore it')+(sel.rest?restHtml():'')+'</div>'+(STORE?'<div class="card"><h3 style="margin-bottom:10px">Already using this on another iPad?</h3>'+joinHtml()+'</div>':'');
   if(i===3)return '<div class="card"><h2 style="margin-bottom:16px">Your plan together</h2>'+planForm()+btn('back','Back')+' '+btn('next','Start the plan','lime xl')+'</div>';
   return '<div class="card p'+(i-1)+'"><h2 style="margin-bottom:16px">'+(i===1?'First person':'Second person')+'</h2>'+pForm(i-1)+'<p id="err" class="warn" style="display:none"></p>'+btn('back','Back')+' '+btn('next','Next','lime xl')+'</div>';}
 function restHtml(){return '<label class="f" style="margin-top:14px">Paste the backup text<textarea id="rt" rows="4"></textarea></label>'+btn('restore','Replace everything with this backup','bad');}
-function vSet(){var t=sel.tab||0;var h='<div class="chips">'+[esc(name(0)),esc(name(1)),'Plan and food','Backup'].map(function(n,i){return btn('stab',n,t===i?'on':'','data-i="'+i+'"');}).join('')+'</div><div class="card">';
+function vSet(){var t=sel.tab||0;var h='<div class="chips">'+[esc(name(0)),esc(name(1)),'Plan and food','Backup'].concat(STORE?['Sync']:[]).map(function(n,i){return btn('stab',n,t===i?'on':'','data-i="'+i+'"');}).join('')+'</div><div class="card">';
   if(t<2)h+=pForm(t)+'<p id="err" class="warn" style="display:none"></p>'+btn('sets','Save','go xl');
   else if(t===2)h+=planForm()+btn('sets','Save','go xl')+'<div class="warn" style="margin-top:20px"><b>Ready for a new block?</b><p>This sets the start date to today and restarts the weeks and rewards. Your history stays.</p>'+btn('block','Start a new block today')+'</div>';
-  else h+='<h2>Backup</h2><p>Your records live only on this device. Once a month, copy this text into an email or note to yourself. It includes your weights and measurements, so keep it private.</p><a class="mailbtn go" href="mailto:?subject='+encodeURIComponent('Strong Together backup')+'&body='+encodeURIComponent(JSON.stringify(S))+'">Email the backup to yourself</a><p style="margin-top:14px">Or copy it by hand: tap Select all, then press and hold the text and tap Copy.</p><label class="f">Backup text<textarea id="bk" rows="5">'+esc(JSON.stringify(S))+'</textarea></label>'+btn('selbk','Select all of it')+'<h2 style="margin-top:28px">Restore</h2>'+restHtml()+'<h2 style="margin-top:28px">Erase</h2>'+(sel.wipe?btn('wipe','Yes, erase everything','bad')+btn('nowipe','Keep it','ghost'):btn('askwipe','Erase all records','bad'));
+  else if(t===4)h+=syncHtml();
+  else h+='<h2>Backup</h2><p>'+(Y?'Your records are on this device and, scrambled, in your online copy.':'Your records live only on this device.')+' Once a month, copy this text into an email or note to yourself. It includes your weights and measurements, so keep it private.</p><a class="mailbtn go" href="mailto:?subject='+encodeURIComponent('Strong Together backup')+'&body='+encodeURIComponent(JSON.stringify(S))+'">Email the backup to yourself</a><p style="margin-top:14px">Or copy it by hand: tap Select all, then press and hold the text and tap Copy.</p><label class="f">Backup text<textarea id="bk" rows="5">'+esc(JSON.stringify(S))+'</textarea></label>'+btn('selbk','Select all of it')+'<h2 style="margin-top:28px">Restore</h2>'+restHtml()+'<h2 style="margin-top:28px">Erase</h2>'+(sel.wipe?(Y?'<p>This erases this iPad only and turns off its sync. The other iPad keeps everything.</p>':'')+btn('wipe','Yes, erase everything','bad')+btn('nowipe','Keep it','ghost'):btn('askwipe','Erase all records','bad'));
   return h+'</div>';}
 function val(i){var e=$(i);return e?e.value.replace(/^\s+|\s+$/g,''):undefined;}
 /* keep typed text when the form redraws */
@@ -270,7 +271,7 @@ var ACT={
  habit:function(a){var h=lg(today(),+a('p'),1).h,k=a('k');cheer(+a('p'),function(){h[k]=h[k]?0:1;});},
  ate:function(a){var d=today(),p=+a('p'),k=a('k'),m=lg(d,p,1).m;cheer(p,function(){m[k]=m[k]?0:(mealAt(d,k)?{id:mealAt(d,k),q:portions(d,p)[k]}:1);});},
  walk:function(){sel.walk={m:walkMin()};render();},wcancel:function(){sel.walk=null;render();},wm:function(a){sel.walk.m=Math.max(5,Math.min(240,sel.walk.m+(+a('n'))));render();},
- wsave:function(a){S.wo.push({d:today(),t:'walk',w:who(a('w')),m:sel.walk.m});sel.walk=null;save();render();toast('Logged. Every minute counts.');},
+ wsave:function(a){S.wo.push({i:newId(),d:today(),t:'walk',w:who(a('w')),m:sel.walk.m});sel.walk=null;save();render();toast('Logged. Every minute counts.');},
  start:function(a){if(S.play){view='today';render();window.scrollTo(0,0);toast('You have a workout in progress. Finish or discard it first.');return;}startPlay(a('t'),+a('w'));},
  resume:function(){P=S.play;if(P.rest&&P.rest<Date.now())P.rest=0;P.hold=0;P.at=Date.now()-(P.ms||0);openPlay();},dropplay:function(){S.play=null;P=null;save();render();},
  pclose:function(){P.ms=Date.now()-P.at;P.hold=0;save();closePlay();},pnext:function(){advance();},pskip:function(){advance();},
@@ -281,13 +282,13 @@ var ACT={
  feel:function(a){P.f=P.f||{};P.f[+a('p')]=+a('v');drawPlay();},
  pdone:function(){if(!P.any){S.play=null;P=null;save();closePlay();toast('No sets were done, so nothing was saved.');return;}
    P.w.forEach(function(p){var x=S.p[p],f=(P.f||{})[p]||0,k;x.vol=Math.max(-2,Math.min(3,(x.vol||0)+f));for(k in S.load[p])if(S.load[p][k]&&!S.load0[p][k])S.load0[p][k]=S.load[p][k];});
-   var before=rewards(),m=Math.max(5,Math.min(Math.round((Date.now()-P.at)/60000),mins(P.t)+25));S.wo.push({d:today(),t:P.t,w:P.w,m:m});S.play=null;P=null;save();view='today';closePlay();window.scrollTo(0,0);
+   var before=rewards(),m=Math.max(5,Math.min(Math.round((Date.now()-P.at)/60000),mins(P.t)+25));S.wo.push({i:newId(),d:today(),t:P.t,w:P.w,m:m});S.play=null;P=null;save();view='today';closePlay();window.scrollTo(0,0);
    var g=rewards().filter(function(r,i){return r.on&&!before[i].on;})[0];toast(g?'Reward earned: '+(g.t||'time to celebrate'):'Workout saved. That is 3 points each.');},
  mday:function(a){mealDay=Math.max(-7,Math.min(13,mealDay+(+a('n'))));sel.food=null;render();},
  swap:function(a){var d=add(today(),mealDay),t=a('t');S.swap[d]=S.swap[d]||{};S.swap[d][t]=(S.swap[d][t]||0)+1;save();render();},
  rec:function(a){view='rec';sel.rec=a('id');render();window.scrollTo(0,0);},shop:function(a){S.shop[a('k')]=S.shop[a('k')]?0:1;save();render();},shopclear:function(){S.shop={};save();render();},
  xadd:function(a){sel.food=+a('p');render();$('fn').focus();},xcancel:function(){sel.food=null;render();},
- xsave:function(a){var k=parseFloat(val('fk'))||0,p=parseFloat(val('fp'))||0,n=val('fn');if(!n&&!k){toast('Type what it was, or the calories.');return;}lg(add(today(),mealDay),+a('p'),1).x.push({n:n,k:Math.max(0,Math.min(5000,k)),p:Math.max(0,Math.min(400,p))});sel.food=null;save();render();},
+ xsave:function(a){var k=parseFloat(val('fk'))||0,p=parseFloat(val('fp'))||0,n=val('fn');if(!n&&!k){toast('Type what it was, or the calories.');return;}lg(add(today(),mealDay),+a('p'),1).x.push({i:newId(),n:n,k:Math.max(0,Math.min(5000,k)),p:Math.max(0,Math.min(400,p))});sel.food=null;save();render();},
  xdel:function(a){lg(add(today(),mealDay),+a('p'),1).x.splice(+a('i'),1);save();render();},
  pp:function(a){progP=+a('p');render();},met:function(a){metric=a('m');render();},
  bsave:function(){var e={d:val('bd'),p:progP},n=0,R={wt:[70,700],neck:[9,30],waist:[18,90],hip:[24,100],chest:[24,90],arm:[6,35],thigh:[10,50]},k,v,L={wt:'weight',hip:'hips',arm:'upper arm'};
@@ -303,10 +304,10 @@ var ACT={
  block:function(){grab();S.plan.start=today();save();render();window.scrollTo(0,0);toast('New block started.');},
  showrest:function(){sel.rest=1;render();},selbk:function(){var b=$('bk');b.focus();b.setSelectionRange(0,b.value.length);toast('Now press and hold the text, then tap Copy.');},
  restore:function(){try{var s=JSON.parse(val('rt'));if(!s||s.v!==1||!s.p||!s.plan||!s.body||!s.log)throw 0;var f=fresh(),k;for(k in f)if(s[k]===undefined)s[k]=f[k];S=s;S.play=null;save();sel={};view='today';render();toast('Backup restored.');}catch(e){toast('That text is not a complete backup. Copy all of it and try again.');}},
- askwipe:function(){sel.wipe=1;render();},nowipe:function(){sel.wipe=0;render();},wipe:function(){S=fresh();save();setupStep=0;sel={};render();window.scrollTo(0,0);}
+ askwipe:function(){sel.wipe=1;render();},nowipe:function(){sel.wipe=0;render();},wipe:function(){Y=null;ySave();S=fresh();save();setupStep=0;sel={};render();window.scrollTo(0,0);}
 };
 function cheer(p,f){var b=good(today(),p);f();save();render();if(!b&&good(today(),p))toast(name(p)+' has a good day on the board.');}
 document.body.addEventListener('click',function(e){var t=e.target;while(t&&t!==document.body&&!(t.getAttribute&&t.getAttribute('data-a')))t=t.parentNode;if(!t||t===document.body||!t.getAttribute)return;var a=ACT[t.getAttribute('data-a')];if(a)a(function(k){return t.getAttribute('data-'+k);});});
 var seen=today();function roll(){if(today()!==seen){seen=today();mealDay=0;if(!P||$('play').className!=='open')if(S.ready&&view!=='set')render();}}
 setInterval(roll,60000);window.addEventListener('pageshow',roll);window.addEventListener('resize',function(){if(view==='prog'&&S.ready)chart();});
-load();render();
+

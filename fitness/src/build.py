@@ -2,7 +2,7 @@
 import os
 h = os.path.dirname(os.path.abspath(__file__))
 r = lambda n: open(os.path.join(h, n), encoding="utf-8").read()
-js = "\n".join(r(n) for n in ("moves.js", "data.js", "app.js"))
+js = "\n".join(r(n) for n in ("nacl-fast.min.js", "moves.js", "data.js", "app.js", "sync.js", "store.js", "main.js"))
 page = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
