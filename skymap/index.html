@@ -1144,12 +1144,12 @@ function saturnRingTilt(st) {
     ctx.lineWidth = 1;
   }
   function drawHoldBanner() {
-    var t1 = '\ud83d\udccc SKY HOLD', t2 = fmtDate(S.t, true) + '   ' + fmtTimeSec(S.t), t3 = 'Stars held as seen ' + fmtDate(S.hold.t0, false) + ', ' + fmtTime(S.hold.t0) + ' (horizon is for that moment). Dotted lines show where things have been.';
+    var t1 = '\ud83d\udccc SKY HOLD', t2 = fmtDate(S.t, true) + '   ' + fmtTimeSec(S.t), tr = S.play ? (S.play > 0 ? '\u25b6\u25b6 ' : '\u25c0\u25c0 ') + SPEEDS[cfg.speed].l : 'paused', t3 = 'Stars held as seen ' + fmtDate(S.hold.t0, false) + ', ' + fmtTime(S.hold.t0) + ' (horizon is for that moment). Dotted lines show where things have been.';
     ctx.font = 'bold 26px Helvetica, Arial, sans-serif';
     var w = Math.max(ctx.measureText(t2).width + 170, 300), bx = (W - w) / 2, bt = $('bottom').offsetTop || (H - 50), by = bt - 64;
     ctx.fillStyle = 'rgba(10,14,34,0.82)'; ctx.fillRect(bx, by, w, 56);
     ctx.strokeStyle = '#4fd1a0'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, w, 56); ctx.lineWidth = 1;
-    ctx.fillStyle = '#4fd1a0'; ctx.font = 'bold 14px Helvetica, Arial, sans-serif'; ctx.fillText(t1, bx + 12, by + 34);
+    ctx.fillStyle = '#4fd1a0'; ctx.font = 'bold 14px Helvetica, Arial, sans-serif'; ctx.fillText(t1, bx + 12, by + 25); ctx.fillStyle = S.play ? '#ffcf3f' : 'rgba(200,210,255,0.7)'; ctx.font = 'bold 13px Helvetica, Arial, sans-serif'; ctx.fillText(tr, bx + 12, by + 44);
     ctx.fillStyle = '#fff'; ctx.font = 'bold 26px Helvetica, Arial, sans-serif'; ctx.fillText(t2, bx + 150, by + 37);
     ctx.font = '12px Helvetica, Arial, sans-serif'; ctx.fillStyle = 'rgba(200,210,255,0.85)';
     var w3 = ctx.measureText(t3).width; ctx.fillStyle = 'rgba(10,14,34,0.7)'; ctx.fillRect(Math.max(0, (W - w3) / 2 - 6), by - 22, Math.min(W, w3 + 12), 18); ctx.fillStyle = 'rgba(200,210,255,0.9)'; ctx.fillText(t3, Math.max(6, (W - w3) / 2), by - 9);
@@ -2280,7 +2280,7 @@ function saturnRingTilt(st) {
     o = ''; for (i = 0; i < SPEEDS.length; i++) o += '<option value="' + i + '">Play ' + SPEEDS[i].l + '</option>'; $('speedSel').innerHTML = o; $('speedSel').value = cfg.speed;
   })();
   $('stepSel').onchange = function () { cfg.step = +this.value; save(); };
-  $('speedSel').onchange = function () { cfg.speed = +this.value; save(); dirty = true; };
+  $('speedSel').onchange = function () { cfg.speed = +this.value; save(); if (!S.play) { S.play = 1; S.live = false; lastTick = 0; } dirty = true; };
   $('bNow').onclick = goLive;
   $('playF').onclick = function () { S.play = S.play > 0 ? 0 : 1; S.live = false; lastTick = 0; dirty = true; };
   $('playB').onclick = function () { S.play = S.play < 0 ? 0 : -1; S.live = false; lastTick = 0; dirty = true; };
@@ -2498,8 +2498,8 @@ function saturnRingTilt(st) {
   var lastTick = 0, lastLive = 0, lastPl = 0, plT = null;
   function loop(ts) {
     if (S.play) {
-      if (lastTick) { var dt = Math.min(0.2, (ts - lastTick) / 1000); S.t += S.play * SPEEDS[cfg.speed].v * dt * 1000; cardKey = cardKey && Math.random() < 0.1 ? '' : cardKey; dirty = true; }
-      lastTick = ts;
+      if (lastTick) { var dt = Math.min(2, Math.max(0, (Date.now() - lastTick) / 1000)); S.t += S.play * SPEEDS[cfg.speed].v * dt * 1000; cardKey = cardKey && Math.random() < 0.1 ? '' : cardKey; dirty = true; }
+      lastTick = Date.now();
     } else if (S.live && Date.now() - lastLive > 1000) { S.t = Date.now(); lastLive = Date.now(); dirty = true; }
     if (dirty) render();
     if (Date.now() - lastPl > 1000) { lastPl = Date.now(); if (plT !== S.t) { plT = S.t; updatePlanets(); drawCardScope(); } }
