@@ -70,39 +70,49 @@ function weekStart(d){return add(d,-((dte(d).getDay()+6)%7));}
 function active(p){var a=weekStart(today()),n=0;S.wo.forEach(function(e){if(e.d>=a&&e.w.indexOf(p)>=0)n+=e.m;});return n;}
 
 /* ---- meals ---- */
-function allowed(t){return Object.keys(MEALS).filter(function(k){var m=MEALS[k],i;if(m[0]!==t)return false;
+function allowed(t){return Object.keys(MEALS).filter(function(k){var m=MEALS[k],i;if(m[0].indexOf(t)<0)return false;
   for(i in m[3]){var g=ING[i][5].split(' ');for(var j=0;j<g.length;j++)if(g[j]&&S.avoid[g[j]])return false;}return true;});}
 /* step by 5 only visits every dinner when the list length is not a multiple of 5 */
 function dinnerFix(a,n){return a.length%5?n*5:n;}
-function quick(k){var m=MEALS[k];return m[2]<=12&&m[4].length<=3&&Object.keys(m[3]).length<=6;}
+function quick(k){var m=MEALS[k];return m[2]<=12&&m[4].length<=3&&Object.keys(m[3]).length<=(k.charAt(0)==='v'?8:6);}
 /* these are best made fresh */
-function keeps(k){return !/^(b2|b4|b5|b10|b12|l6|l11|l12|l13|d2|e2|e5|e6)$/.test(k);}
-function mealAt(d,t){var a=allowed(t),n=Math.abs(diff('2026-01-01',d)),o=(S.swap[d]||{})[t]||0,q;q=a.filter(S.plan.prep?keeps:quick);if(q.length)a=q;if(!a.length)return null;
+function keeps(k){return !/^(b2|b4|b5|b10|b12|l6|l11|l12|l13|l17|v11|v19|d2|e2|e5|e6|e12)$/.test(k);}
+/* eating style. Lower carb is off for the household when anyone answered yes to the health question */
+function flagged(){return !!(+S.p[0].flag||+S.p[1].flag);}
+function style(){var s=S.plan.style||'bal';return s==='lc'&&flagged()?'bal':s;}
+function macro(g){var f=0,c=0,w=0,i;for(i in g){f+=FC[i][0]*g[i];c+=FC[i][1]*g[i];w+=GR[i]*g[i];}return {f:f,c:c,w:w};}
+function fits(k,t){var m=macro(MEALS[k][3]),s=style(),n=nutOf(MEALS[k][3]);if(s==='lc')return m.c<={b:22,l:32,d:32,s:16}[t];if(s==='lf')return m.f<=(t==='s'?3:9)&&m.f*9<=n.k*.25;return true;}
+function menu(t){var a=allowed(t),q,L=[];if(t==='l'||t==='d'){if(S.plan.big)L.push(function(k){return k.charAt(0)==='v';});else if(style()==='bal')L.push(function(k){return k.charAt(0)!=='v';});}
+  L.unshift(function(k){return fits(k,t);});L.push(S.plan.prep?keeps:quick);L.forEach(function(f){q=a.filter(f);if(q.length)a=q;});return a;}
+function mealAt(d,t){var k=mealRaw(d,t),a;if(t==='d'&&k&&k===mealRaw(d,'l')){a=menu('d');k=a[(a.indexOf(k)+1)%a.length];}return k;}
+function mealRaw(d,t){var a=menu(t),n=Math.abs(diff('2026-01-01',d)),o=(S.swap[d]||{})[t]||0,q;if(!a.length)return null;
   if(S.plan.prep&&(t==='b'||t==='l')){q=diff('2026-01-04',d);n=Math.floor(q/7)*2+((q%7+7)%7>3?1:0);n=((n%a.length)+a.length)%a.length;}else if(t==='b'&&!S.plan.prep)n=Math.floor(n/2);if(t==='d')n=S.plan.prep?((Math.floor(diff('2026-01-04',d)/2)*3%a.length)+a.length)%a.length:dinnerFix(a,n);return a[(n+o)%a.length];}
 function nutOf(g){var k=0,p=0,i;for(i in g){k+=ING[i][2]*g[i];p+=ING[i][3]*g[i];}return {k:k,p:p};}
 /* round to something you can measure */
 function stepOf(i){var u=ING[i][1];return i==='egg'?1:/^(bread|tort|corn_t|oz|tbsp)$/.test(i)||u==='oz'||u==='tbsp'||u==='slices'?.5:.25;}
 function rnd(q,i){var s=stepOf(i);return Math.max(s,Math.round(q/s)*s);}
+function isE(i){return EF.indexOf(i)>=0||(i==='oil'&&style()==='lc');}
 /* amounts that bring one meal to P grams of protein and K calories */
 function fit(id,P,K,n){var g=MEALS[id][3],o={},v={k:0,p:0},a={k:0,p:0},e={k:0,p:0},i,x,y,D,c;
-  for(i in g){c=PF.indexOf(i)>=0?a:EF.indexOf(i)>=0?e:v;c.k+=ING[i][2]*g[i]*n;c.p+=ING[i][3]*g[i]*n;}
+  for(i in g){c=PF.indexOf(i)>=0?a:isE(i)?e:v;c.k+=ING[i][2]*g[i]*n;c.p+=ING[i][3]*g[i]*n;}
   function cl(z,lo,hi){return Math.max(lo,Math.min(hi,z));}
   D=a.p*e.k-a.k*e.p;if(a.p&&e.k&&D>1){x=cl(((P-v.p)*e.k-(K-v.k)*e.p)/D,.5,2.2);y=cl((K-v.k-x*a.k)/e.k,.25,2.5);}
   else if(a.p){x=cl((P-v.p)/a.p,.5,2.2);y=1;}else{x=1;y=cl((K-v.k)/(e.k||1),.4,2);}
-  for(i in g)o[i]=rnd(g[i]*n*(PF.indexOf(i)>=0?x:EF.indexOf(i)>=0?y:1),i);if(o.egg)o.egg=Math.min(o.egg,3*n);return o;}
+  for(i in g)o[i]=rnd(g[i]*n*(PF.indexOf(i)>=0?x:isE(i)?y:1),i);if(o.egg)o.egg=Math.min(o.egg,3*n);return o;}
 var SHARE={b:[.25,.25],l:[.3,.3],d:[.32,.33],s:[.13,.12]},TOPS=[['yog',1.5],['cot',1.5],['edam',1],['rot',5],['egg',3],['tofu',9],['tuna',1.5]],plateC={};
 /* the whole day for both people: what to cook, what goes on each plate, and small extras when the meals fall short */
-var SIDES=[['ban',2],['alm',1.5],['apple',2],['pb',3],['bread',3],['rice',1.5],['sweet',2]];
-function plates(d){if(plateC[d])return plateC[d];var T=[target(0),target(1)],R={m:{},top:[[],[]],sum:[{k:0,p:0},{k:0,p:0}]},tn=Math.abs(diff('2026-01-01',d));
+var SIDES={bal:[['ban',2],['alm',1.5],['apple',2],['pb',3],['bread',3],['rice',1.5],['sweet',2]],lc:[['alm',2],['avo',1],['pb',3],['ched',2],['hum',5]],lf:[['ban',2],['apple',2],['berry',2],['rice',1.5],['sweet',2],['pot',1.5]]};
+function plates(d){if(plateC[d])return plateC[d];var T=[target(0),target(1)],R={m:{},mac:[],top:[[],[]],sum:[{k:0,p:0},{k:0,p:0}]},tn=Math.abs(diff('2026-01-01',d));
   /* each meal takes its share of what is still open, so one light meal is made up by the next */
   function goal(p,t){if(!T[p])return null;var o='bld'.indexOf(t),a=0,b=0;'blds'.split('').slice(o).forEach(function(x){a+=SHARE[x][0];b+=SHARE[x][1];});return {p:(T[p].p-R.sum[p].p)*SHARE[t][0]/a,k:(T[p].k-R.sum[p].k)*SHARE[t][1]/b};}
   ['b','l','d'].forEach(function(t){meal(t,goal(0,t),goal(1,t));});var id=mealAt(d,'s'),low=id?nutOf(MEALS[id][3]):{k:0,p:0};
   function pick(L,p){return L.filter(function(x){return ING[x[0]][5].split(' ').every(function(g){return !g||!S.avoid[g];})&&!(id&&MEALS[id][3][x[0]])&&!R.top[p].some(function(u){return u.i===x[0];});});}
   function extra(p,x,q){q=Math.min(x[1],rnd(q,x[0]));R.top[p].push({i:x[0],q:q,k:q*ING[x[0]][2],p:q*ING[x[0]][3]});}
   function got(p){var k=0,g=0;R.top[p].forEach(function(u){k+=u.k;g+=u.p;});return {k:k,p:g};}
-  [0,1].forEach(function(p){if(!T[p])return;var n,sh,c;for(n=0;n<2;n++){sh=T[p].p-R.sum[p].p-low.p*.7-got(p).p;if(sh<(n?9:6))return;c=pick(TOPS,p);if(!c.length&&!n)c=pick([['len',1.25]],p);if(!c.length)return;c=c[tn%c.length];extra(p,c,sh/ING[c[0]][3]);}});
-  meal('s',left(0),left(1));[0,1].forEach(function(p){if(T[p]){var sh=T[p].k-R.sum[p].k-got(p).k,c=pick(SIDES,p);if(sh>90&&c.length){c=c[tn%c.length];extra(p,c,sh/ING[c[0]][2]);sh=T[p].k-R.sum[p].k-got(p).k;c=pick(SIDES,p);if(sh>140&&c.length)extra(p,c[tn%c.length],sh/ING[c[tn%c.length][0]][2]);}}
-    var g=got(p);R.sum[p].k+=g.k;R.sum[p].p+=g.p;});
+  [0,1].forEach(function(p){if(!T[p])return;var n,sh,c;for(n=0;n<2;n++){sh=T[p].p-R.sum[p].p-low.p*.7-got(p).p;if(sh<(n?9:6))return;c=pick(style()==='lf'?TOPS.filter(function(x){return x[0]!=='egg'&&x[0]!=='tofu'&&x[0]!=='edam';}):TOPS,p);if(!c.length)c=pick(TOPS,p);if(!c.length&&!n)c=pick([['len',1.25]],p);if(!c.length)return;c=c[tn%c.length];extra(p,c,sh/ING[c[0]][3]);}});
+  meal('s',left(0),left(1));[0,1].forEach(function(p){if(T[p])for(var z=0,sh,c;z<4;z++){sh=T[p].k-R.sum[p].k-got(p).k;c=pick(SIDES[style()],p);if(sh<(z?130:90)||!c.length)break;c=c[(tn+z)%c.length];extra(p,c,sh/ING[c[0]][2]);}
+    var g=got(p);R.sum[p].k+=g.k;R.sum[p].p+=g.p;
+    var w={f:0,c:0,w:0};function plus(z){w.f+=z.f;w.c+=z.c;w.w+=z.w;}for(var t in R.m)plus(macro(R.m[t].who[p]));R.top[p].forEach(function(u){var z={};z[u.i]=u.q;plus(macro(z));});R.mac[p]=w;});
   function left(p){if(!T[p])return null;var x=got(p);return {p:T[p].p-R.sum[p].p-x.p,k:T[p].k-R.sum[p].k-x.k};}
   function meal(t,A,B){var id=mealAt(d,t);if(!id)return;var g=MEALS[id][3],o={id:id,mix:!!MIX[id],who:[null,null],n:[null,null],share:null,all:{}},G=[A,B],i,b=nutOf(g);
     if(o.mix){var a=[0,1].map(function(p){return G[p]?{p:Math.max(3,G[p].p),k:Math.max(b.k*.5,Math.min(b.k*2,G[p].k))}:b;}),K=a[0].k+a[1].k,f=Math.max(.2,Math.min(.8,Math.round(a[0].k/K*20)/20));
@@ -165,20 +175,23 @@ function stills(){var a=document.querySelectorAll('canvas.still');for(var i=0;i<
 
 function vMeals(){var d=add(today(),mealDay),h='<div class="row" style="margin-bottom:14px">'+btn('mday','&lsaquo; Day before','','data-n="-1"')+'<h2>'+(mealDay===0?'Today':DAY[dte(d).getDay()]+', '+nice(d))+'</h2>'+btn('mday','Next day &rsaquo;','','data-n="1"')+'</div><div class="cols">';
   [0,1].forEach(function(p){var t=target(p),e=eaten(d,p);h+='<div class="card p'+p+'"><h3>'+esc(name(p))+'</h3>';
-    if(t)h+='<p style="margin:6px 0"><span class="big" style="font-size:30px">'+commas(e.k)+'</span> of about '+commas(t.k)+' calories</p><div class="bar"><i style="width:'+Math.min(100,e.k/t.k*100)+'%"></i></div><p style="margin:6px 0"><span class="big" style="font-size:30px">'+Math.round(e.p)+'</span> of '+t.p+' g protein</p><div class="bar"><i style="width:'+Math.min(100,e.p/t.p*100)+'%"></i></div><p class="sm">The plates below add up to '+Math.round(plates(d).sum[p].p)+' g protein and '+commas(Math.round(plates(d).sum[p].k/10)*10)+' calories.'+(t.p-plates(d).sum[p].p>12?' That is short on protein, because of the foods you leave out. A protein powder that suits your diet can fill the gap.':'')+'</p>';
+    if(t)h+='<p style="margin:6px 0"><span class="big" style="font-size:30px">'+commas(e.k)+'</span> of about '+commas(t.k)+' calories</p><div class="bar"><i style="width:'+Math.min(100,e.k/t.k*100)+'%"></i></div><p style="margin:6px 0"><span class="big" style="font-size:30px">'+Math.round(e.p)+'</span> of '+t.p+' g protein</p><div class="bar"><i style="width:'+Math.min(100,e.p/t.p*100)+'%"></i></div><p class="sm">The plates below add up to '+Math.round(plates(d).sum[p].p)+' g protein, '+Math.round(plates(d).mac[p].c)+' g carbs, '+Math.round(plates(d).mac[p].f)+' g fat and '+commas(Math.round(plates(d).sum[p].k/10)*10)+' calories. That is '+r1(plates(d).mac[p].w/453.6)+' lb of food.'+(t.p-plates(d).sum[p].p>12?' That is short on protein, because of the foods you leave out. A protein powder that suits your diet can fill the gap.':'')+'</p>';
     else h+='<p class="sm">'+(S.p[p].flag?'No calorie or protein target, because you noted a health condition. Ask your doctor or a dietitian what is right for you.':'Add age, height and weight in Settings to see a target.')+'</p>';
     lg(d,p).x.forEach(function(x,i){h+='<p class="sm">'+esc(x.n||'Extra')+', '+(+x.k||0)+' cal '+btn('xdel','Remove','ghost','data-p="'+p+'" data-i="'+i+'"')+'</p>';});
     h+=sel.food===p?'<label class="f">What was it?<input id="fn"></label><div class="half"><label class="f">Calories<input id="fk" type="number" min="0"></label><label class="f">Protein, g<input id="fp" type="number" min="0"></label></div>'+btn('xsave','Add','go','data-p="'+p+'"')+btn('xcancel','Cancel','ghost'):btn('xadd','Add something else','','data-p="'+p+'"');
     h+='</div>';});
-  var R=plates(d);h+='</div><div class="chips" style="margin-top:0">'+btn('cook','Quick, no prep',S.plan.prep?'':'on','data-n="0"')+btn('cook','Prep for the week',S.plan.prep?'on':'','data-n="1"')+'</div><div class="row" style="margin-bottom:14px"><h2>Your plates</h2>'+'<div>'+(S.plan.prep?btn('go','Prep list','lime','data-v="prep"')+' ':'')+btn('go','Grocery list','go','data-v="shop"')+'</div></div>';
+  var R=plates(d);h+='</div><div class="chips" style="margin-top:0">'+btn('cook','Quick, no prep',S.plan.prep?'':'on','data-n="0"')+btn('cook','Prep for the week',S.plan.prep?'on':'','data-n="1"')+'</div><div class="chips" style="margin-top:-8px">'+[['bal','Balanced'],['lc','Lower carb'],['lf','Lower fat']].map(function(x){return btn('style',x[1],style()===x[0]?'on':'','data-s="'+x[0]+'"');}).join('')+btn('big',(S.plan.big?'&#10003; ':'')+'Big bowls',S.plan.big?'on':'','aria-pressed="'+!!S.plan.big+'"')+'</div>'+styleNote()+'<div class="row" style="margin-bottom:14px"><h2>Your plates</h2>'+'<div>'+(S.plan.prep?btn('go','Prep list','lime','data-v="prep"')+' ':'')+btn('go','Grocery list','go','data-v="shop"')+'</div></div>';
   ['b','l','d','s'].forEach(function(t){var o=R.m[t];h+='<div class="card">';
     if(!o)h+='<b>'+MEAL_T[t]+'</b><br>None of the built-in meals fit everything you avoid. Use your own and add it above.';
     else{h+='<div class="row"><div><span class="mut">'+MEAL_T[t]+', '+MEALS[o.id][2]+' min</span><h3>'+MEALS[o.id][1]+'</h3></div><div style="flex:none">'+btn('rec','How to make it','go','data-id="'+o.id+'" data-t="'+t+'"')+' '+btn('swap','Swap','','data-t="'+t+'"')+'</div></div>'+plateHtml(R,t);}
     h+='</div>';});
   return h+'<p class="mut">A kitchen scale makes this easy: go by the grams. Meat and fish marked raw are weighed before cooking and lose about a quarter of their weight in the pan. Rice, quinoa, beans and lentils are weighed cooked. Protein and calories are estimates from typical values. Check labels if either of you has an allergy.</p>';}
+function styleNote(){var s=style(),o='';if(s==='lc')o='Lower carb: more protein and vegetables, with little bread, rice or pasta. ';if(s==='lf')o='Lower fat: lean protein, fruit, potatoes and grains, with little oil or cheese. ';
+  if(S.plan.big)o+='Big bowls: lunch and dinner are huge bowls or egg white wraps, packed with low calorie vegetables and lean protein. Season freely with vinegar, lemon, herbs and hot sauce. If this is a lot more fiber than usual, start with half and drink plenty of water. ';
+  return o?'<p class="sm">'+o+'</p>':'';}
 function gm(q,i){var g=q*GR[i];return g<20?Math.round(g):Math.round(g/5)*5;}
 function near(q){return q<.25?'under \u00bc':fr(Math.round(q*4)/4);}
-function line(i,q){var u=ING[i][1];return '<b>'+near(q)+unit(q,u)+(RAW[i]?' raw':'')+'</b> <span class="mut" style="white-space:nowrap">('+gm(q,i)+' g)</span>';}
+function line(i,q){var u=ING[i][1];return '<b>'+near(q)+unit(Math.round(q*4)/4,u)+(RAW[i]?' raw':'')+'</b> <span class="mut" style="white-space:nowrap">('+gm(q,i)+' g)</span>';}
 function short(u){return near(u.q)+unit(u.q,ING[u.i][1])+' '+ING[u.i][0].split(',')[0].toLowerCase().replace('greek','Greek');}
 function sorted(g){return Object.keys(g).sort(function(a,b){function k(i){return PF.indexOf(i)>=0?0:EF.indexOf(i)>=0?1:2;}return k(a)-k(b)||g[b]*ING[b][2]-g[a]*ING[a][2];});}
 function plateHtml(R,t){var o=R.m[t],h='<div class="cols plates">';
@@ -338,7 +351,7 @@ var ACT={
    var g=rewards().filter(function(r,i){return r.on&&!before[i].on;})[0];toast(g?'Reward earned: '+(g.t||'time to celebrate'):'Workout saved. That is 3 points each.');},
  mday:function(a){mealDay=Math.max(-7,Math.min(13,mealDay+(+a('n'))));sel.food=null;render();},
  swap:function(a){var d=add(today(),mealDay),t=a('t');S.swap[d]=S.swap[d]||{};S.swap[d][t]=(S.swap[d][t]||0)+1;save();render();},
- rec:function(a){view='rec';sel.t=a('t');render();window.scrollTo(0,0);},cook:function(a){S.plan.prep=+a('n');save();render();},shop:function(a){S.shop[a('k')]=S.shop[a('k')]?0:1;save();render();},shopclear:function(){S.shop={};save();render();},
+ rec:function(a){view='rec';sel.t=a('t');render();window.scrollTo(0,0);},style:function(a){if(a('s')==='lc'&&flagged()){toast('Lower carb is off, because one of you noted a health condition. Ask your doctor about it first.');return;}S.plan.style=a('s');save();render();},big:function(){S.plan.big=S.plan.big?0:1;save();render();},cook:function(a){S.plan.prep=+a('n');save();render();},shop:function(a){S.shop[a('k')]=S.shop[a('k')]?0:1;save();render();},shopclear:function(){S.shop={};save();render();},
  xadd:function(a){sel.food=+a('p');render();$('fn').focus();},xcancel:function(){sel.food=null;render();},
  xsave:function(a){var k=parseFloat(val('fk'))||0,p=parseFloat(val('fp'))||0,n=val('fn');if(!n&&!k){toast('Type what it was, or the calories.');return;}lg(add(today(),mealDay),+a('p'),1).x.push({i:newId(),n:n,k:Math.max(0,Math.min(5000,k)),p:Math.max(0,Math.min(400,p))});sel.food=null;save();render();},
  xdel:function(a){lg(add(today(),mealDay),+a('p'),1).x.splice(+a('i'),1);save();render();},
