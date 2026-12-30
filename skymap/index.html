@@ -2057,8 +2057,38 @@ function saturnRingTilt(st) {
       g.closePath(); g.fill(); g.restore();
     }
   }
+  // Live Sun: load NASA's picture in the background; show the stored photo until (or unless) it arrives
+  var SUNLIVE = { slot: -1, st: 'idle', okUrl: '' };
+  function sunLiveCheck() {
+    var slot = Math.floor(Date.now() / 600000);
+    if (SUNLIVE.slot === slot && SUNLIVE.st !== 'fail') return;
+    if (SUNLIVE.slot === slot && SUNLIVE.st === 'fail' && Date.now() - SUNLIVE.failT < 60000) return;
+    SUNLIVE.slot = slot; SUNLIVE.st = 'loading';
+    var urls = [NASA_PHOTOS.sun[0] + '?t=' + slot, 'https://umbra.gsfc.nasa.gov/images/latest_aia_171_tn.gif?t=' + slot], k = 0;
+    function tryNext() {
+      if (k >= urls.length) { SUNLIVE.st = SUNLIVE.okUrl ? 'ok' : 'fail'; SUNLIVE.failT = Date.now(); refreshSunImgs(); return; }
+      var url = urls[k++], im = new Image(), done = false;
+      var to = setTimeout(function () { if (!done) { done = true; tryNext(); } }, 12000);
+      im.onload = function () { if (done) return; done = true; clearTimeout(to); if (im.width > 10) { SUNLIVE.st = 'ok'; SUNLIVE.okUrl = url; SUNLIVE.okT = Date.now(); SUNLIVE.img = im; refreshSunImgs(); } else tryNext(); };
+      im.onerror = function () { if (done) return; done = true; clearTimeout(to); tryNext(); };
+      im.src = url;
+    }
+    tryNext();
+  }
+  function sunInner() {
+    var live = !!SUNLIVE.okUrl, cap;
+    if (live) cap = 'LIVE from NASA\u2019s Solar Dynamics Observatory (fetched ' + fmtTime(SUNLIVE.okT) + '; it refreshes every 10 minutes). Dark spots are sunspots.';
+    else if (SUNLIVE.st === 'loading') cap = 'Stored NASA SDO photo while today\u2019s live picture loads\u2026';
+    else cap = 'Stored NASA SDO photo (2010). The live NASA picture could not be reached from this iPad right now; it will try again.';
+    return '<img src="' + (live ? SUNLIVE.okUrl : 'img/sun.jpg') + '"><p class="sub2">' + cap + '</p>';
+  }
+  function refreshSunImgs() {
+    var l = document.getElementsByClassName('sunwrap'), i;
+    for (i = 0; i < l.length; i++) l[i].innerHTML = sunInner();
+  }
   function photoHtml(b) {
     if (b === 'moon') return moonPhotoHtml();
+    if (b === 'sun') { sunLiveCheck(); return '<div class="nasa sunwrap">' + sunInner() + '</div>'; }
     var ph = NASA_PHOTOS[b]; if (!ph) return '';
     var src = ph[0] + (b === 'sun' ? '?t=' + Math.floor(Date.now() / 600000) : '');
     var fb = ph[2] ? "if(!this.fb){this.fb=1;this.src='" + ph[2] + "';return;}" : '';
